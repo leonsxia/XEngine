@@ -10,6 +10,7 @@ class InspectorCamera {
     target = new Vector3();
     damping = true;
     dampingSpeed = 1.5;
+    dampingScale = 0.2;
     icFollowPlayer = false;
     _currentArea = null;
 
@@ -189,8 +190,12 @@ class InspectorCamera {
 
             this.camera.getWorldDirection(_v0);
             direction = _v0.add(_v1);
-            // direction.add(_v2.sub(direction).normalize().multiplyScalar(dampingSpeed * delta));
-            const alpha = dampingSpeed * delta / direction.distanceTo(_v2);
+            // direction.add(_v2.sub(direction).normalize().multiplyScalar(dampingSpeed * delta));            
+            // const alpha = dampingSpeed * delta / direction.distanceTo(_v2);
+
+            // damping slowdown
+            // direction.add(_v2.sub(direction).multiplyScalar(dampingSpeed * delta * this.dampingScale));
+            const alpha = dampingSpeed * delta * this.dampingScale;
             direction.lerp(_v2, alpha);
 
         }
