@@ -39,11 +39,9 @@ class InspectorCamera {
         this.#player = player;
         this.#control = control;
 
-        const inspectorRooms = rooms.filter(r => r.isInspectorRoom);
+        this.inspectorRooms = rooms.filter(r => r.isInspectorRoom);
 
-        for (let i = 0, il = inspectorRooms.length; i < il; i++) {
-
-            const room = inspectorRooms[i];
+        for (const room of this.inspectorRooms) {
 
             this.roomAreas[room.roomId] = { 
                 areas: new Array(...room.areas),
@@ -208,6 +206,8 @@ class InspectorCamera {
     }
 
     tick(delta) {
+
+        if (!this.roomAreas[this.attachTo.currentRoom.roomId]) return;
 
         this.checkIntersection(delta);
 
