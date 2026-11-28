@@ -57,7 +57,7 @@ class BoxCube extends ObstacleBase {
 
         // create last for changing line color
         this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.frontFace.line?.material.color.setHex(green);
+        this.frontFace.line?.material.color.set(green);
 
         this.walls = [this.frontFace, this.backFace, this.leftFace, this.rightFace];
 

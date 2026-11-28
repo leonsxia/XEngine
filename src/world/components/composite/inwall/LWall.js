@@ -84,7 +84,7 @@ class LWall extends InWallObjectBase {
 
         // create last for changing line color
         this.outWallS = createWallFunction(outWallSSpecs, `${name}_outS`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
-        this.outWallS.line?.material.color.setHex(green);
+        this.outWallS.line?.material.color.set(green);
 
         this.walls = [this.outWallT, this.outWallS, this.inWallT, this.inWallS, this.sideWallT, this.sideWallS];
 

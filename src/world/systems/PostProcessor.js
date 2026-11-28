@@ -442,7 +442,7 @@ class PostProcessor {
                     this.outlinePass.edgeGlow = edgeGlow;
                     this.outlinePass.edgeThickness = edgeThickness;
                     this.outlinePass.pulsePeriod = pulsePeriod;
-                    this.outlinePass.hiddenEdgeColor.setHex(white);
+                    this.outlinePass.hiddenEdgeColor.set(white);
                     this.outlinePass.usePatternTexture = usePatternTexture;
                     this.outlinePass.enabled = enabled;
                 }

@@ -652,7 +652,7 @@ class BasicObject extends EventDispatcher {
 
     resetTextureColor() {
 
-        this.material.color.setHex(white);
+        this.material.color.set(white);
 
     }
 

@@ -49,7 +49,7 @@ class Sphere extends BasicObject {
 
         }
 
-        this.material.specular.setHex(specular);
+        this.material.specular.set(specular);
         
     }
 

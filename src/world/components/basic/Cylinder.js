@@ -56,7 +56,7 @@ class Cylinder extends BasicObject {
 
         if (diffuse) {
 
-            material.color.setHex(white);
+            material.color.set(white);
             diffuse.isCap = true;
             this.setTexture(diffuse, true).setCapRotation(diffuse);
 

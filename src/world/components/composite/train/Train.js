@@ -196,19 +196,19 @@ class Train extends Moveable2D {
     }
 
     setBoundingBoxHelperColor(color) {
-        this.boundingBoxHelper.material.color.setHex(color);
-        this.boundingBoxWireMesh.material.color.setHex(color);
+        this.boundingBoxHelper.material.color.set(color);
+        this.boundingBoxWireMesh.material.color.set(color);
         return this;
     }
 
     setBFColor(color, face) {
         const find = this.boundingFaceMesh.find(bf => bf.name === face);
-        if (find) find.material.color.setHex(color);
+        if (find) find.material.color.set(color);
         return this;
     }
 
     resetBFColor(color) {
-        this.boundingFaceMesh.forEach(bf => bf.material.color.setHex(color));
+        this.boundingFaceMesh.forEach(bf => bf.material.color.set(color));
         return this;
     }
 

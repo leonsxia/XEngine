@@ -722,7 +722,7 @@ class CreatureBase extends CustomizedCreatureTofu {
         if (this._inSightTargets.length > 0) {
 
             this.isNoticed = true;
-            this.sovBoundingSphereMesh.material.color.setHex(AICodes.targetInRange);
+            this.sovBoundingSphereMesh.material.color.set(AICodes.targetInRange);
 
         }
         
@@ -736,7 +736,7 @@ class CreatureBase extends CustomizedCreatureTofu {
         if (this._inSightTargets.length === 0) {
 
             this.onInSightTargetsCleared();
-            this.sovBoundingSphereMesh.material.color.setHex(BS);
+            this.sovBoundingSphereMesh.material.color.set(BS);
 
         }
 

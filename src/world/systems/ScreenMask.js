@@ -1,10 +1,10 @@
-import { Mesh, PlaneGeometry, ShaderMaterial, Uniform } from 'three';
+import { Mesh, PlaneGeometry, ShaderMaterial, Uniform, Color } from 'three';
 import { animate, linear } from 'animejs';
-import { Color } from 'three';
+import { screenMask } from '../components/basic/colorBase';
 
 const screenMaskCssId = '#screen-mask';
-const screenMaskFadeInColor = '#202020';
-const screenMaskFadeOutColor = '#202020';
+const screenMaskFadeInColor = screenMask.fadeIn;
+const screenMaskFadeOutColor = screenMask.fadeOut;
 
 export default class ScreenMask {
 

@@ -63,7 +63,7 @@ class CollisionBox extends CollisionBase {
         }
 
         this.front = this.ignoreFace('front') ? null : createPlaneFunction(frontBackSpecs, `${this.name}_front`, [0, 0, this.depth * .5], 0, false, false, showArrow);
-        this.front?.line?.material.color.setHex(green);
+        this.front?.line?.material.color.set(green);
 
         this.addWalls();
 

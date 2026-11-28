@@ -1219,7 +1219,7 @@ class TofuBase extends Moveable2D {
 
         const find = this.activeBoundingFace.find(bf => bf.name.includes(face));
 
-        if (find) find.material.color.setHex(color);
+        if (find) find.material.color.set(color);
 
         return this;
 
@@ -1231,18 +1231,18 @@ class TofuBase extends Moveable2D {
 
             if (this.isRotating && !this.attacking) {
 
-                this.boundingFaceMesh.forEach(bf => bf.material.color.setHex(BF2));
+                this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF2));
 
             } else {
 
-                this.boundingFaceMesh.forEach(bf => bf.material.color.setHex(BF));
+                this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF));
 
             }
 
         } else {
 
-            this.boundingFaceMesh.forEach(bf => bf.material.color.setHex(BF));
-            this.boundingFace2Mesh.forEach(bf2 => bf2.material.color.setHex(BF2));
+            this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF));
+            this.boundingFace2Mesh.forEach(bf2 => bf2.material.color.set(BF2));
 
         }
 
@@ -1252,7 +1252,7 @@ class TofuBase extends Moveable2D {
 
     setBoundingBoxHelperColor(color) {
 
-        this.boundingBoxHelper.material.color.setHex(color);
+        this.boundingBoxHelper.material.color.set(color);
 
         return this;
 
@@ -1260,7 +1260,7 @@ class TofuBase extends Moveable2D {
 
     setBoundingBoxWireColor(color) {
 
-        this.boundingBoxWireMesh.material.color.setHex(color);
+        this.boundingBoxWireMesh.material.color.set(color);
 
         return this;
 

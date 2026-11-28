@@ -108,7 +108,7 @@ class CylinderPillar extends InWallObjectBase {
         }
 
         this.face1 = createWallFunction(pSpecs1, `${name}_face1`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.face1.line?.material.color.setHex(green);
+        this.face1.line?.material.color.set(green);
 
         this.walls = [this.face1, this.face2, this.face3, this.face4, this.face5, this.face6, this.face7, this.face8];
 

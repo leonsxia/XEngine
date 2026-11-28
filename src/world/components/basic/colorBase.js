@@ -1,40 +1,44 @@
-const basic = 0xcccccc;
-const white = 0xffffff;
-const black = 0x000000;
-const yankeesBlue = 0x0C2340;
-const violetBlue = 0x324AB2;
-const independence = 0x4C516D;
-const spaceCadet = 0x1E2952;
-const deepSkyBlue = 0x00BFFF;
-const lightSkyBlue = 0xb3ecff;
-const TVNoise = 0xc9ecfd;
-const green = 0x00ff00;
-const red = 0xff0000;
-const blue = 0x0000ff;
-const yellow = 0xffff00;
-const orange = 0xffa500;
-const khaki = 0xF0E68C;
-const seaSaltLight = 0x4b6cb7;
-const seaSaltHeavy = 0x182848;
-const moonlitAsteroidHeavier = 0x111111;
-const moonlitAsteroidLight = 0x2c5364;
-const moonlitAsteroidMedium = 0x203A43;
-const moonlitAsteroidHeavy = 0x0F2027;
-const BB = 0xffffff;
-const BS = 0xFFC72C;
-const BF = 0xFFD700;
-const BF2 = 0xFF6347;
-const BBW = 0x00ff00;
-const intersect = 0xFF2400;
-const specular = 0x111111;
+const basic = '#cccccc';
+const white = '#ffffff';
+const black = '#000000';
+const yankeesBlue = '#0C2340';
+const violetBlue = '#324AB2';
+const independence = '#4C516D';
+const spaceCadet = '#1E2952';
+const deepSkyBlue = '#00BFFF';
+const lightSkyBlue = '#b3ecff';
+const TVNoise = '#c9ecfd';
+const green = '#00ff00';
+const red = '#ff0000';
+const blue = '#0000ff';
+const yellow = '#ffff00';
+const orange = '#ffa500';
+const khaki = '#F0E68C';
+const seaSaltLight = '#4b6cb7';
+const seaSaltHeavy = '#182848';
+const moonlitAsteroidHeavier = '#111111';
+const moonlitAsteroidLight = '#2c5364';
+const moonlitAsteroidMedium = '#203A43';
+const moonlitAsteroidHeavy = '#0F2027';
+const BB = '#ffffff';
+const BS = '#FFC72C';
+const BF = '#FFD700';
+const BF2 = '#FF6347';
+const BBW = '#00ff00';
+const intersect = '#FF2400';
+const specular = '#111111';
 
 // ui
-const labelBackground = 0x555555;
-const labelForbidden = 0xFF0800;
+const labelBackground = '#555555';
+const labelForbidden = '#FF0800';
+const screenMask = {
+    fadeIn: '#202020',
+    fadeOut: '#202020'
+}
 
 // AI color codes
 const AI = {
-    targetInRange: 0xFF2400
+    targetInRange: '#FF2400'
 };
 
 function hexToRGBA(hex, opacity = 1) {
@@ -127,6 +131,7 @@ export {
     specular,
     labelBackground,
     labelForbidden,
+    screenMask,
     AI,
     colorStr,
     colorHex,

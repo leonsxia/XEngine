@@ -120,7 +120,7 @@ class Room {
 
             this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true, showArrow);
             this.frontWall.isWall = true;
-            this.frontWall.line?.material.color.setHex(green);
+            this.frontWall.line?.material.color.set(green);
             this.walls.push(this.frontWall);
             this.group.add(this.frontWall.mesh);
             this.bindWallEvents(this.frontWall);
