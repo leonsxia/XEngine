@@ -278,11 +278,12 @@ class World {
             loadScene.render();
 
             container.prepend(this.renderer.domElement);
-            screenMask.screenMaskFadeOut(() => loadScene.render(),
-                () => {
-                    loadScene.render();
-                }
-            );
+            screenMask.screenMaskFadeOut(null, () => {
+
+                // bring editor alive when screen mask fade out completed.
+                loadScene.editor.alive();
+
+            });
 
             const end = Date.now();
             systemLogger.log(`render in ${(end - start) * .001} s`);

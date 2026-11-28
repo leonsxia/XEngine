@@ -318,7 +318,7 @@ export default class MenuPanel extends Panel {
             .options(TEXTURE_ANISOTROPY)
             .name('Anisotropy')
             .listen()
-            .onChange(value => $scene.changeTextureAnisotropy.call($scene, value));
+            .onChange(value => $scene.changeTextureAnisotropy.call($scene, value, true));
 
     }
 

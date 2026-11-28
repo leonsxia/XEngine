@@ -102,6 +102,8 @@ export default class Editor {
         // clear temple folder in ObjectsPanel
         this.panels[GUI_CONFIG.PANEL_TITLES.OBJECTS_CONTROL].folder = null;
 
+        return this;
+
     }
 
     /**
@@ -113,6 +115,8 @@ export default class Editor {
         this.guiMaker.showAt(title);
         this.currentRightPanel = title;
 
+        return this;
+
     }
 
     /**
@@ -122,6 +126,8 @@ export default class Editor {
 
         this.guiMaker.showAt(GUI_CONFIG.PANEL_TITLES.MENU);
         this.guiMaker.showAt(this.currentRightPanel);
+
+        return this;
 
     }
 
@@ -137,6 +143,8 @@ export default class Editor {
         // remove stats and hide all guis
         this.guiMaker.suspend();
 
+        return this;
+
     }
 
     /**
@@ -145,6 +153,7 @@ export default class Editor {
     reset() {
 
         this.guiMaker.reset();
+        return this;
 
     }
 
@@ -156,6 +165,8 @@ export default class Editor {
 
         this.recover();
         this.guiMaker.addStats();
+
+        return this;
 
     }
 

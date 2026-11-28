@@ -112,6 +112,9 @@ class WorldScene1 extends WorldScene  {
         this.selectedTone = TONE_MAPPING[toneMapping];
         this.selectedToneExposure = toneMappingExposure;
 
+        // set textures anisotropy
+        this.changeTextureAnisotropy(1);
+
         // setup cameras
         this.defaultCamera.position = position;
 

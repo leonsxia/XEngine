@@ -25,6 +25,7 @@ import { GLOBALS } from '../systems/globals.js';
 import { toneMappingStr } from '../systems/renderer.js';
 import { countObjects, systemLogger } from '../World.js';
 import { loadedHDRTextures, setTextureAnisotropy } from '../systems/resources/helpers/TextureHelper.js';
+import { infosDomElements } from '../systems/htmlElements.js';
 
 // let renderTimes = 0;
 
@@ -188,7 +189,7 @@ class WorldScene {
 
     async init() {
 
-        this.initBasic();
+        await this.initBasic();
 
         if (this.loaded) return;
 
@@ -322,17 +323,13 @@ class WorldScene {
 
                         if (val) {
 
-                            this.loop.stop();
-                            this.pauseAudio();
-                            this.staticRendering = true;
+                            this.pause();
                             // pass stats from editor to item viewer
                             player.pda.stats = this.editor.guiMaker.stats;
 
                         } else {
                             // restor stats from item viewer to current scene
-                            this.loop.start(this.editor.guiMaker.stats);
-                            this.unpauseAudio();
-                            this.staticRendering = false;
+                            this.unpause();
 
                         }
 
@@ -481,7 +478,7 @@ class WorldScene {
             });
 
             // setup editor
-            this.editor = new Editor(this);
+            this.editor = new Editor(this).suspend();
             this.controls.initPanels(this.editor.guiMaker);
 
         }
@@ -498,7 +495,7 @@ class WorldScene {
 
     }
 
-    initBasic() {
+    async initBasic() {
 
         const { enablePicker = false, enableShadow = false } = this.setup;        
 
@@ -529,19 +526,44 @@ class WorldScene {
 
             }
 
-            // bring editor back alive
-            this.editor.alive();
-
             // set tone mapping to current selected
             this.renderer.toneMapping = this.selectedTone;
             this.renderer.toneMappingExposure = this.selectedToneExposure;
 
             if (this.textureAnisotropy !== this.world.customized.currentTextureAnisotropy) {
 
-                this.world.customized.currentTextureAnisotropy = this.textureAnisotropy;
                 this.changeTextureAnisotropy(this.textureAnisotropy);
 
             }
+
+            const changeAnisotropyPromise = new Promise((resolve, reject) => {
+
+                try {
+
+                    if (infosDomElements) infosDomElements.msg.textContent = 'updating textures...'; 
+
+                    setTimeout(() => {
+
+                        /**
+                         * render will cost time when anisotropy changed
+                         * so make sure this operation is captured
+                         */                        
+                        this.render();
+                        console.log('anisotropy changed');
+                        resolve(this.textureAnisotropy);
+
+                    }, 50);
+
+                } catch (e) {
+
+                    reject(e);
+
+                }
+
+            });
+
+            await changeAnisotropyPromise;
+            console.log('anisotropy done');
 
         }
 
@@ -585,11 +607,27 @@ class WorldScene {
 
         this.disablePlayerPda();
         this.staticRendering = true;
-        this.controls.setDamping(false);        
+        this.controls.setDamping(false);
         this.loop.stop();
         if (setPause) this.#paused = true;
 
         this.stopAudio();
+
+    }
+
+    pause() {
+
+        this.loop.stop();
+        this.pauseAudio();
+        this.staticRendering = true;
+
+    }
+
+    unpause() {
+
+        this.loop.start(this.editor.guiMaker.stats);
+        this.unpauseAudio();
+        this.staticRendering = false;
 
     }
 
@@ -2350,11 +2388,43 @@ class WorldScene {
 
     }
 
-    changeTextureAnisotropy(level) {
+    changeTextureAnisotropy(level, ease = false) {
 
-        setTextureAnisotropy(level);
-        this.textureAnisotropy = parseInt(level);
-        this.world.customized.currentTextureAnisotropy = parseInt(level);
+        const changeAnisotropy = () => {
+
+            setTextureAnisotropy(level);
+            this.textureAnisotropy = parseInt(level);
+            this.world.customized.currentTextureAnisotropy = parseInt(level);
+
+        };
+
+        if (ease) {
+
+            let staticRender = this.staticRendering;
+            if (!staticRender) this.pause();
+            
+            this.world.screenMask.screenMaskFadeIn(null, () => {
+
+                changeAnisotropy();
+                /**
+                 * updated textures will reload to GPU during rendering,
+                 * this will cost some time, the system will stuck a while.
+                 */
+                this.render();
+
+                this.world.screenMask.screenMaskFadeOut(null, () => {
+
+                    if (!staticRender) this.unpause();
+
+                });
+
+            });
+
+        } else {
+
+            changeAnisotropy();
+
+        }
 
     }
 
