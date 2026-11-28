@@ -45,6 +45,7 @@ import { AnimationLoop } from "./systems/AnimationLoop";
 import { Loop } from "./systems/Loop";
 
 import { isObjectVisible } from "./components/utils/objectHelper";
+import ScreenMask from "./systems/ScreenMask";
 
 const config = {
     scenes,
@@ -107,6 +108,7 @@ function countObjects(scene, specs = { visibleOnly: false }) {
 
 }
 
+const screenMask = new ScreenMask();
 const systemLogger = new Logger(DEBUG, 'World');
 
 let instance = null;
@@ -156,6 +158,8 @@ class World {
 
         });
         this._worldLooper = new Loop(this);
+
+        this.screenMask = screenMask;
 
         const inputConifg = {
             dispatcher: this.controlEventDispatcher,
@@ -245,6 +249,7 @@ class World {
         this.currentScene?.suspend(); // stop looping, hide gui but not reset, disable controls
         
         container.innerHTML = '';
+        screenMask.addScreenMask();
 
         if (infosDomElements) {
 
@@ -254,7 +259,7 @@ class World {
         }
 
         const loadScene = this.worldScenes.find(s => s.name === name);
-        
+
         await loadScene.init();
 
         // need to resize current loaded scene in case that size has changed on last scene
@@ -273,6 +278,11 @@ class World {
             loadScene.render();
 
             container.prepend(this.renderer.domElement);
+            screenMask.screenMaskFadeOut(() => loadScene.render(),
+                () => {
+                    loadScene.render();
+                }
+            );
 
             const end = Date.now();
             systemLogger.log(`render in ${(end - start) * .001} s`);
@@ -282,7 +292,7 @@ class World {
             systemLogger.log(`all objects: ${objects}, vertices: ${vertices}, triangles: ${triangles}`);
 
             if (infosDomElements) {
-                
+
                 infosDomElements.msg.textContent = 'render complete!';
 
             }

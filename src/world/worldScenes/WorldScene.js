@@ -287,6 +287,8 @@ class WorldScene {
         this.interaction.attachTo = this;
         this.interaction.delegates.changeRoom = this.changeRoom.bind(this);
         this.interaction.delegates.changeCamera = this.changeCamera.bind(this);
+        this.interaction.delegates.beforeEntryChanged = this.beforeEntryChanged.bind(this);
+        this.interaction.delegates.afterEntryChanged = this.afterEntryChanged.bind(this);
         this.updatableQueue.add(this.interaction);
 
         // anime mixer
@@ -579,13 +581,13 @@ class WorldScene {
 
     }
 
-    stop() {
+    stop(setPause = true) {
 
         this.disablePlayerPda();
         this.staticRendering = true;
         this.controls.setDamping(false);        
         this.loop.stop();
-        this.#paused = true;
+        if (setPause) this.#paused = true;
 
         this.stopAudio();
 
@@ -790,6 +792,31 @@ class WorldScene {
         this.controls.defControl.target.copy(allTargets[roomSequence]);
         this.camera.position.copy(allCameraPos[roomSequence]);
         this.controls.defControl.update();
+
+    }
+
+    beforeEntryChanged(onComplete) {
+        
+        // this.scene.add(this.world.screenMask.mesh);
+        this.stop(false);
+        this.world.screenMask.screenMaskFadeIn(() => this.render(), () => {
+
+            onComplete?.();
+        
+        });
+
+    }
+
+    afterEntryChanged() {
+        
+        this.render();
+        this.loop.tick();
+        this.world.screenMask.screenMaskFadeOut(() => this.render(), () => {
+
+            // this.world.screenMask.mesh.removeFromParent();
+            this.start();
+
+        });
 
     }
 

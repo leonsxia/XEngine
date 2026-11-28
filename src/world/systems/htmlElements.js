@@ -1,7 +1,7 @@
 import { KEYS, PDA_HINT_GROUP, PDA_MENU_NAMES, PDA_OPERATE_MENU_LIST } from "./ui/uiConstants";
 
 const container = document.querySelector('#scene-container');
-const header = document.querySelector('#sceneTitle');
+const header = document.querySelector('#scene-title');
 const msg = document.querySelector('#msg');
 const version = document.querySelector('#version');
 const infosDomElements = {

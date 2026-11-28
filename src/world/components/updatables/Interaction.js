@@ -57,12 +57,23 @@ class Interaction extends UpdatableBase {
 
                     if (targetEntry.roomSequence !== thisEntry.roomSequence) {
 
-                        thisEntry.onEntryChanged.push(() => {
+                        thisEntry.onEntryChanged.push((onComplete) => {
 
-                            this.delegates['changeRoom']?.(thisEntry.roomSequence);
-                            this.delegates['changeCamera']?.(thisEntry.roomSequence);
+                            this.delegates['beforeEntryChanged']?.(() => {
+
+                                this.delegates['changeRoom']?.(thisEntry.roomSequence);
+                                this.delegates['changeCamera']?.(thisEntry.roomSequence);
+
+                                onComplete?.();
+                                this.delegates['afterEntryChanged']?.();
+
+                            });
 
                         });
+
+                    } else {
+
+                        thisEntry.onEntryChanged.push((onComplete) => onComplete?.());
 
                     }
 

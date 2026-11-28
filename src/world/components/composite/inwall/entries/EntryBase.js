@@ -123,6 +123,15 @@ class EntryBase extends ObstacleBase {
 
     setTargetPositionOrientation(target) {
 
+        const applyTransform = () => {
+
+            const targetPos = this.destinationPosition;
+            const tarPosY = targetPos.y - this.height / 2 + target.height / 2;
+            target.setPosition([targetPos.x, tarPosY, targetPos.z], true);
+            target.group.setRotationFromQuaternion(_q1);
+
+        };
+
         if (this.transportType === entryType.self) {
 
             const targetDirection = this.getTargetDirection(target);
@@ -137,25 +146,28 @@ class EntryBase extends ObstacleBase {
 
                 this.transportTo = entrySide.front;
 
-            }            
+            }
+
+            applyTransform();
 
         } else {
 
-            this.doEntryChangedEvents();
+            this.doEntryChangedEvents(() => {
 
-            this.group.getWorldQuaternion(_q1);
-            if (this.transportTo === entrySide.back) {
+                this.group.getWorldQuaternion(_q1);
+                if (this.transportTo === entrySide.back) {
 
-                _q1.premultiply(_q2.setFromAxisAngle(_up, Math.PI));
+                    _q1.premultiply(_q2.setFromAxisAngle(_up, Math.PI));
 
-            }
+                }
+
+                applyTransform();
+
+            });
 
         }
 
-        const targetPos = this.destinationPosition;
-        const tarPosY = targetPos.y - this.height / 2 + target.height / 2;
-        target.setPosition([targetPos.x, tarPosY, targetPos.z], true);
-        target.group.setRotationFromQuaternion(_q1);
+        
 
     }
 
@@ -264,12 +276,12 @@ class EntryBase extends ObstacleBase {
 
     }
 
-    doEntryChangedEvents() {
+    doEntryChangedEvents(onComplete) {
 
         for (let i = 0, il = this.onEntryChanged.length; i < il; i++) {
 
             const event = this.onEntryChanged[i];
-            event.call(this);
+            event.call(this, onComplete);
 
         }
 

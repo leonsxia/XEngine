@@ -47,19 +47,19 @@ h1 {
     position: absolute;
 }
 
-#leftPanel {
+#left-panel {
     position: absolute;
     top: 45px;
     z-index: 1;
 }
 
-#leftPanel ul {
+#left-panel ul {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-#leftPanel li {
+#left-panel li {
     text-align: left;
     margin: 5px 0 0 0;  
 }
