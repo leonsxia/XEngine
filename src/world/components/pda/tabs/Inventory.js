@@ -290,8 +290,7 @@ class Inventory extends TabPanel {
 
                 removeElementClass(itemViwerEl, ELEMENT_CLASS.VISIBLE);
                 addElementClass(itemViwerEl, ELEMENT_CLASS.HIDDEN);
-                pdaItemViewer.removeItem();
-                pdaItemViewer.stop();
+                this.stopItemViewer();
                 this._attachTo._hints.applyHintInventoryBase();
 
             }
@@ -1613,6 +1612,13 @@ class Inventory extends TabPanel {
     resetItemViewerState() {
 
         pdaItemViewer.resetState(true);
+
+    }
+
+    stopItemViewer() {
+
+        pdaItemViewer.removeItem();
+        pdaItemViewer.stop();
 
     }
 
