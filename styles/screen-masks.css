@@ -1,3 +1,44 @@
+:root {
+    /* scales */
+    --scale: 1.2;
+    --calculated-unit: calc(var(--scale) * var(--calculated-vw));
+    --scale-down: 25.6;
+    --scale-x: calc(80 / var(--scale-down));
+    --scale-y: calc(80 / var(--scale-down));
+    /* roller base div */
+    --lds-roller-width: calc(var(--calculated-unit) * var(--scale-x));
+    --lds-roller-height: calc(var(--calculated-unit) * var(--scale-y));
+    --lds-roller-transform-origin: calc(var(--lds-roller-width) * 0.5) calc(var(--lds-roller-height) * 0.5);
+    /* dot */
+    --lds-roller-dot-scale: calc(7.2 / var(--scale-down));
+    --lds-roller-dot-diameter: calc(var(--calculated-unit) * var(--lds-roller-dot-scale));
+    --lds-roller-dot-margin: calc(0px - var(--lds-roller-dot-diameter) * 0.5);
+    /* dot 1 */
+    --lds-roller-dot-1-top: calc(calc(62.62742 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-1-left: calc(calc(62.62742 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 2 */
+    --lds-roller-dot-2-top: calc(calc(67.71281 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-2-left: calc(calc(56 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 3 */
+    --lds-roller-dot-3-top: calc(calc(70.90963 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-3-left: calc(calc(48.28221 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 4 */
+    --lds-roller-dot-4-top: calc(calc(72 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-4-left: calc(calc(40 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 5 */
+    --lds-roller-dot-5-top: calc(calc(70.90963 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-5-left: calc(calc(31.71779 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 6 */
+    --lds-roller-dot-6-top: calc(calc(67.71281 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-6-left: calc(calc(24 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 7 */
+    --lds-roller-dot-7-top: calc(calc(62.62742 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-7-left: calc(calc(17.37258 / var(--scale-down)) * var(--calculated-unit));
+    /* dot 8 */
+    --lds-roller-dot-8-top: calc(calc(56 / var(--scale-down)) * var(--calculated-unit));
+    --lds-roller-dot-8-left: calc(calc(12.28719 / var(--scale-down)) * var(--calculated-unit));
+}
+
 #screen-mask {
     position: absolute;
     width: 100%;
@@ -6,7 +47,7 @@
     opacity: 1;
 }
 
-.lds-roller {    
+.lds-roller {
     /* change color here */
     color: #EE204D
 }
@@ -20,98 +61,98 @@
 .lds-roller {
     display: inline-block;
     position: absolute;
-    bottom:calc(var(--calculated-vw) * 2.3);
+    bottom: calc(var(--calculated-vw) * 2.3);
     left: calc(var(--calculated-vw) * 2.3);
-    width: 80px;
-    height: 80px;
-}
+    width: var(--lds-roller-width);
+    height: var(--lds-roller-height);
 
-.lds-roller div {
-    animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-    transform-origin: 40px 40px;
-}
+    div {
+        animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        transform-origin: var(--lds-roller-transform-origin);
+    }
 
-.lds-roller div:after {
-    content: " ";
-    display: block;
-    position: absolute;
-    width: 7.2px;
-    height: 7.2px;
-    border-radius: 50%;
-    background: currentColor;
-    margin: -3.6px 0 0 -3.6px;
-}
+    div::after {
+        content: " ";
+        display: block;
+        position: absolute;
+        width: var(--lds-roller-dot-diameter);
+        height: var(--lds-roller-dot-diameter);
+        border-radius: 50%;
+        background: currentColor;
+        margin: var(--lds-roller-dot-margin) 0 0 var(--lds-roller-dot-margin);
+    }
 
-.lds-roller div:nth-child(1) {
-    animation-delay: -0.036s;
-}
+    div:nth-child(1) {
+        animation-delay: -0.036s;
+    }
 
-.lds-roller div:nth-child(1):after {
-    top: 62.62742px;
-    left: 62.62742px;
-}
+    div:nth-child(1)::after {
+        top: var(--lds-roller-dot-1-top);
+        left: var(--lds-roller-dot-1-left);
+    }
 
-.lds-roller div:nth-child(2) {
-    animation-delay: -0.072s;
-}
+    div:nth-child(2) {
+        animation-delay: -0.072s;
+    }
 
-.lds-roller div:nth-child(2):after {
-    top: 67.71281px;
-    left: 56px;
-}
+    div:nth-child(2):after {
+        top: var(--lds-roller-dot-2-top);
+        left: var(--lds-roller-dot-2-left);
+    }
 
-.lds-roller div:nth-child(3) {
-    animation-delay: -0.108s;
-}
+    div:nth-child(3) {
+        animation-delay: -0.108s;
+    }
 
-.lds-roller div:nth-child(3):after {
-    top: 70.90963px;
-    left: 48.28221px;
-}
+    div:nth-child(3):after {
+        top: var(--lds-roller-dot-3-top);
+        left: var(--lds-roller-dot-3-left);
+    }
 
-.lds-roller div:nth-child(4) {
-    animation-delay: -0.144s;
-}
+    div:nth-child(4) {
+        animation-delay: -0.144s;
+    }
 
-.lds-roller div:nth-child(4):after {
-    top: 72px;
-    left: 40px;
-}
+    div:nth-child(4):after {
+        top: var(--lds-roller-dot-4-top);
+        left: var(--lds-roller-dot-4-left);
+    }
 
-.lds-roller div:nth-child(5) {
-    animation-delay: -0.18s;
-}
+    div:nth-child(5) {
+        animation-delay: -0.18s;
+    }
 
-.lds-roller div:nth-child(5):after {
-    top: 70.90963px;
-    left: 31.71779px;
-}
+    div:nth-child(5):after {
+        top: var(--lds-roller-dot-5-top);
+        left: var(--lds-roller-dot-5-left);
+    }
 
-.lds-roller div:nth-child(6) {
-    animation-delay: -0.216s;
-}
+    div:nth-child(6) {
+        animation-delay: -0.216s;
+    }
 
-.lds-roller div:nth-child(6):after {
-    top: 67.71281px;
-    left: 24px;
-}
+    div:nth-child(6):after {
+        top: var(--lds-roller-dot-6-top);
+        left: var(--lds-roller-dot-6-left);
+    }
 
-.lds-roller div:nth-child(7) {
-    animation-delay: -0.252s;
-}
+    div:nth-child(7) {
+        animation-delay: -0.252s;
+    }
 
-.lds-roller div:nth-child(7):after {
-    top: 62.62742px;
-    left: 17.37258px;
-}
+    div:nth-child(7):after {
+        top: var(--lds-roller-dot-7-top);
+        left: var(--lds-roller-dot-7-left);
+    }
 
-.lds-roller div:nth-child(8) {
-    animation-delay: -0.288s;
-}
+    div:nth-child(8) {
+        animation-delay: -0.288s;
+    }
 
-.lds-roller div:nth-child(8):after {
-    top: 56px;
-    left: 12.28719px;
+    div:nth-child(8):after {
+        top: var(--lds-roller-dot-8-top);
+        left: var(--lds-roller-dot-8-left);
+    }
 }
 
 @keyframes lds-roller {
