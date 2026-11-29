@@ -44,10 +44,6 @@ const IMAGES = [{
 }, {
     name: IMAGE_NAMES.ECG, src: 'assets/images/pda/ecg.svg'
 }, {
-    name: IMAGE_NAMES.WECHAT_PAY, src: 'assets/images/others/wechat_pay.JPG'
-}, {
-    name: IMAGE_NAMES.ALIPAY, src: 'assets/images/others/alipay.JPG'
-}, {
     name: IMAGE_NAMES.WECHAT, src: 'assets/images/others/wechat.JPG'
 }, {
     name: IMAGE_NAMES.BILIBILI, src: 'assets/images/others/bilibili.JPG'
