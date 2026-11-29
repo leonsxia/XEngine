@@ -191,20 +191,6 @@
                         },
                         {
                             "index": 1,
-                            "content": "If you like this game, please feel free to make a donation. I'll be very happy...<i class='fa-solid fa-face-kiss'></i><br><div style='display:flex;justify-content:center;'><img width='35%' src={0}>&nbsp<img width='35%' src={1}></div>",
-                            "placeholder": [
-                                {
-                                    "type": "image",
-                                    "src": "WECHAT_PAY"
-                                },
-                                {
-                                    "type": "image",
-                                    "src": "ALIPAY"
-                                }
-                            ]
-                        },
-                        {
-                            "index": 2,
                             "content": "Please contact me if you have any thoughts.<br><i class='fa-solid fa-envelope'></i>: <a href=mailto:{0}>leon_s_xia@126.com</a>&nbsp<i class='fa-brands fa-google'></i>: <a href=mailto:{1}>leon.s.xia@gmail.com</a><br><i class='fa-brands fa-weixin'></i>: LeonPontifex&nbsp<i class='fa-brands fa-bilibili'></i>: <a href={2} target='_blank'>【LeonPontifex的个人空间-哔哩哔哩】</a><br><div style='display:flex;justify-content:center;'><img width='34%' src={3}>&nbsp<img width='34%' src={4}></div>",
                             "placeholder": [
                                 {
