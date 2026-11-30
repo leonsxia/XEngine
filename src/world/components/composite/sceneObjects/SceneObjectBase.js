@@ -18,6 +18,8 @@ class SceneObjectBase {
     group;
     GLTFs = [];
 
+    oldMaterils = [];
+
     _scale = [1, 1, 1];
 
     specs;
@@ -46,6 +48,16 @@ class SceneObjectBase {
         this.setPickLayers();
         this.setCanBeIgnored();
         this.setSceneModelFlags();
+
+    }
+
+    disposeOldMaterials() {
+
+        for (const material of this.oldMaterils) {
+
+            material.dispose();
+
+        }
 
     }
 
@@ -341,6 +353,11 @@ class SceneObjectBase {
         this.onRapierInstanceAdded = undefined;
 
     }
+
+    /**
+     * tick can be impletement by children
+     */
+    tick() {}
 
 }
 

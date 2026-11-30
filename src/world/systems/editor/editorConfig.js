@@ -57,6 +57,7 @@ const GUI_CONFIG = {
     SCENE: 'Scene',
     SCENE_HDR: 'HDR',
     SCENE_TEXTURE: 'Textures',
+    SCENE_EFFECT_MATERIAL: 'Effect Materials',
     AUDIO: 'Audio',
     RAPIER: 'Rapier Physics',
     PLAYER_CONTROL: 'Player Control',

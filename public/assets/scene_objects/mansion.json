@@ -479,6 +479,10 @@
             "rightMap": "WOOD_156",
             "rightNormal": "WOOD_156_NORMAL",
             "roughness": 0.5,
+            "effectMaterial": {
+                "type": "MUTATED_SKIN",
+                "computeTangents": true
+            },
             "ignoreWalls": [0],
             "repeatU": 2.8,
             "repeatV": 1.5,
@@ -1696,10 +1700,14 @@
                     "type": "CollisionOBBPlane",
                     "width": 23,
                     "height": 7,
-                    "map": "CONCRETE_165",
-                    "normalMap": "CONCRETE_165_NORMAL",
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
                     "roughness": 0.5,
                     "metalness": 0.3,
+                    "effectMaterial": {
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true
+                    },
                     "name": "room1_front_wall",
                     "repeatU": 1.3,
                     "repeatV": 1,

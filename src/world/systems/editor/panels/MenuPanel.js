@@ -312,6 +312,7 @@ export default class MenuPanel extends Panel {
 
         }
 
+        // textures
         folders.folder_scene_textures = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_TEXTURE);
         folders.folder_scene_textures
             .add({ level: $scene.textureAnisotropy ?? 1 }, 'level')
@@ -319,6 +320,36 @@ export default class MenuPanel extends Panel {
             .name('Anisotropy')
             .listen()
             .onChange(value => $scene.changeTextureAnisotropy.call($scene, value, true));
+
+        // materials
+        for (const room of $scene.rooms) {
+
+            if (room.effectMaterials.length) {
+
+                if (!folders.folder_scene_effect_materials) {
+
+                    folders.folder_scene_effect_materials = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_EFFECT_MATERIAL);
+
+                }
+                const currentFolder = folders[`folder_scene_effect_materials_${room.name}`]
+                                    = folders.folder_scene_effect_materials.addFolder(`${room.name}`);
+                
+                currentFolder
+                    .add({ 'effect level': 1 }, 'effect level', 0, 1, .001)
+                    .listen()
+                    .changeFn = event => {
+
+                        for (const material of room.effectMaterials) {
+
+                            material.wrapper.levelScale = event.value;
+
+                        }
+
+                    };
+
+            }
+
+        }
 
     }
 

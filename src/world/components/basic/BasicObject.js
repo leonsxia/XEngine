@@ -1,11 +1,12 @@
 import { PlaneGeometry, BoxGeometry, SphereGeometry, CircleGeometry, CylinderGeometry, CapsuleGeometry, MeshPhongMaterial, SRGBColorSpace, Vector3, MeshBasicMaterial, MathUtils, EventDispatcher, Quaternion, MeshStandardMaterial, DoubleSide } from 'three';
 // import { NearestFilter, LinearFilter, NearestMipMapNearestFilter, NearestMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipMapLinearFilter } from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createTriangleGeometry, createStairsSideGeometry, createStairsFrontGeometry, createStairsTopGeometry, getTerrainGeometry } from '../utils/geometryHelper';
 import { loadSingleTexture } from '../../systems/resources/helpers/TextureHelper';
-import { basicMaterials } from './basicMaterial';
 import { white } from './colorBase';
 import { REPEAT_WRAPPING } from '../utils/constants';
 import { PLANE, BOX, SPHERE, CIRCLE, CYLINDER, TRIANGLE, STAIRS_SIDE, STAIRS_FRONT, STAIRS_TOP, WATER_PLANE, TERRAIN, CAPSULE } from '../utils/constants';
+import EffectMaterials from '../effects/EffectMaterials';
 
 const _v1 = new Vector3();
 const _v2 = new Vector3();
@@ -99,6 +100,14 @@ class BasicObject extends EventDispatcher {
                 break;
         }
 
+        const { computeTangents = false } = this.specs.effectMaterial ?? {};
+        if (computeTangents) {
+
+            this.geometry = mergeVertices(this.geometry);
+            this.geometry.computeTangents();
+
+        }
+
         this.setupMaterials('material');
 
     }
@@ -178,39 +187,32 @@ class BasicObject extends EventDispatcher {
 
     setupMaterials(...materials) {
 
-        const { needMaterial = true, transparent = false, useBasicMaterial = false, useStandardMaterial = false, color } = this.specs;
+        const { needMaterial = true, transparent = false, useBasicMaterial = false, useStandardMaterial = false, effectMaterial = null, color = white } = this.specs;
 
         for (let i = 0, il = materials.length; i < il; i++) {
 
             if (needMaterial) {
 
-                if (color) {
+                if (effectMaterial) {
 
-                    if (useBasicMaterial) {
+                    const { type } = effectMaterial;
+                    effectMaterial.color = color;
+                    effectMaterial.transparent = transparent;
 
-                        this[materials[i]] = new MeshBasicMaterial({ color: color });
+                    this.specs.useStandardMaterial = false;
+                    this[materials[i]] = new EffectMaterials[type](effectMaterial).instance;
 
-                    } else if (useStandardMaterial) {
+                } else if (useBasicMaterial) {
 
-                        this[materials[i]] = new MeshStandardMaterial({ color: color });
+                    this[materials[i]] = new MeshBasicMaterial({ color: color });
 
-                    } else {
+                } else if (useStandardMaterial) {
 
-                        this[materials[i]] = new MeshPhongMaterial({ color: color });
-
-                    }
+                    this[materials[i]] = new MeshStandardMaterial({ color: color });
 
                 } else {
 
-                    if (useStandardMaterial) {
-
-                        this[materials[i]] = basicMaterials.standard.clone();
-
-                    } else {
-
-                        this[materials[i]] = basicMaterials.basic.clone();
-
-                    }
+                    this[materials[i]] = new MeshPhongMaterial({ color: color });
 
                 }
 

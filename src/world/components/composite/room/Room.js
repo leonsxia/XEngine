@@ -43,6 +43,10 @@ class Room {
     cObjects = [];
     terrains = [];
 
+    _visibleWalls = [];
+    _effectMaterialCompounds = [];
+    _effectMaterials = [];
+
     navigationMesh;
     zone;
 
@@ -67,12 +71,13 @@ class Room {
         const { frontMap, backMap, leftMap, rightMap } = this.specs;
         const { frontNormal, backNormal, leftNormal, rightNormal } = this.specs;
         const { frontArm, backArm, leftArm, rightArm } = this.specs;
+        const { effectMaterial } = this.specs;
 
-        const frontSpecs = this.makePlaneConfig({ width, height, map: frontMap, normalMap: frontNormal, armMap: frontArm });
-        const backSpecs = this.makePlaneConfig({ width, height, map: backMap, normalMap: backNormal, armMap: backArm });
+        const frontSpecs = this.makePlaneConfig({ width, height, map: frontMap, normalMap: frontNormal, armMap: frontArm, effectMaterial });
+        const backSpecs = this.makePlaneConfig({ width, height, map: backMap, normalMap: backNormal, armMap: backArm, effectMaterial });
 
-        const leftSpecs = this.makePlaneConfig({ width: depth, height, map: leftMap, normalMap: leftNormal, armMap: leftArm });
-        const rightSpecs = this.makePlaneConfig({ width: depth, height, map: rightMap, normalMap: rightNormal, armMap: rightArm });
+        const leftSpecs = this.makePlaneConfig({ width: depth, height, map: leftMap, normalMap: leftNormal, armMap: leftArm, effectMaterial });
+        const rightSpecs = this.makePlaneConfig({ width: depth, height, map: rightMap, normalMap: rightNormal, armMap: rightArm, effectMaterial });
         this.name = name;
         this.group = new Group();
         this.group.isRoom = true;
@@ -455,6 +460,11 @@ class Room {
             if (this.physics === PHYSICS_TYPES.RAPIER && isRapierObject(g)) {
 
                 this.compounds.push(g);
+                if (g.hasEffectMaterials) {
+
+                    this._effectMaterialCompounds.push(g);
+
+                }
 
             }
 
@@ -695,9 +705,59 @@ class Room {
 
     }
 
+    get visibleWalls() {
+
+        if (this._visibleWalls.length === 0) {
+
+            this._visibleWalls = this.walls.concat(...this.insideWalls);
+
+        }
+
+        return this._visibleWalls;
+
+    }
+
+    get effectMaterials() {
+
+        if (this._effectMaterials.length === 0) {
+
+            const effectMatWalls = this.visibleWalls.filter(wall => wall.material.isEffectMaterial);
+            const effectMatCompounds = [];
+            for (const object of this._effectMaterialCompounds) {
+
+                effectMatCompounds.push(...object.effectMaterials);
+
+            }
+
+            this._effectMaterials.push(...effectMatWalls.map(wall => wall.material), ...effectMatCompounds);
+
+        }
+
+        return this._effectMaterials;
+
+    }
+
     tick(delta, elapsed) {
 
-        this.#logger.log(`room tick: delta: ${delta}, elapsed: ${elapsed}`);
+        // this.#logger.log(`room tick: delta: ${delta}, elapsed: ${elapsed}`);
+        
+        // update walls effect materials
+        for (const wall of this.visibleWalls) {
+
+            if (wall.material.isEffectMaterial) {
+
+                wall.material.wrapper.update(delta, elapsed);
+
+            }
+
+        }
+
+        // update compound objects effect materials
+        for (const object of this._effectMaterialCompounds) {
+
+            object.tick(delta, elapsed);
+
+        }
 
     }
 

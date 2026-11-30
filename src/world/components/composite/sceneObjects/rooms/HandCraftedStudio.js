@@ -2,6 +2,7 @@ import { Vector3 } from 'three';
 import { LightingSceneBase } from "../LightingSceneBase";
 import { GLTFModel, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
+import EffectMaterials, { EffectMaterialTypes } from '../../../effects/EffectMaterials';
 
 const GLTF_SRC = 'scene_objects/rooms/hand_crafted_studio_1-2k/hand_crafted_studio.gltf';
 const gltfIgnoreShadowCastList = [    
@@ -13,6 +14,8 @@ const gltfIgnoreShadowCastList = [
 ]
 
 class HandCraftedStudio extends LightingSceneBase {
+
+    hasEffectMaterials = true;
 
     _width = 4.67;
     _height = 3.21;
@@ -60,6 +63,8 @@ class HandCraftedStudio extends LightingSceneBase {
 
         await super.init();
 
+        this.setMaterials();
+
         const lampBulb = this.GLTFs[0].meshes.find(m => m.name === 'Lamp_Bulb_Low');
         lampBulb.material = lampBulb.material.clone();
         lampBulb.alwaysVisible = true;
@@ -92,6 +97,56 @@ class HandCraftedStudio extends LightingSceneBase {
             currentPosition: new Vector3()
         });
         this.update(false);
+
+    }
+
+    setMaterials() {
+
+        const { effectMaterial } = this.specs;
+
+        if (effectMaterial) {
+
+            const { type = EffectMaterialTypes.MutatedSkinMaterial, roughness = 1, metalness = 1, uniforms = { uEffectLevel: 0.6 } } = effectMaterial;
+
+            this.mainWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Wall_Low');
+            this.rearWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Rear_Low');
+
+            // main wall material
+            this.oldMaterials = [];
+            this.effectMaterials = [];
+            const mainWallMat = this.mainWall.material;
+            const mutatedMainWallMatConfig = {
+                roughness, metalness, uniforms,
+                map: mainWallMat.map,
+                normalMap: mainWallMat.normalMap,
+                aoMap: mainWallMat.aoMap,
+                roughnessMap: mainWallMat.roughnessMap,
+                metalnessMap: mainWallMat.metalnessMap
+            };
+            const mutatedMainWallMaterial = new EffectMaterials[type](mutatedMainWallMatConfig).instance;
+            this.oldMaterials.push(mainWallMat);
+            this.effectMaterials.push(mutatedMainWallMaterial);
+            this.mainWall.material = mutatedMainWallMaterial;
+
+            // main rear wall material
+            const rearWallMat = this.rearWall.material;
+            const mutatedRearWallMatConfig = {
+                roughness, metalness, uniforms,
+                map: rearWallMat.map,
+                normalMap: rearWallMat.normalMap,
+                aoMap: rearWallMat.aoMap,
+                roughnessMap: rearWallMat.roughnessMap,
+                metalnessMap: rearWallMat.metalnessMap
+            };
+            const mutatedRearWallMaterial = new EffectMaterials[type](mutatedRearWallMatConfig).instance;
+            this.oldMaterials.push(rearWallMat);
+            this.effectMaterials.push(mutatedRearWallMaterial);
+            this.rearWall.material = mutatedRearWallMaterial;
+
+            // dispose old useless materials
+            this.disposeOldMaterials();
+
+        }
 
     }
 
@@ -188,6 +243,16 @@ class HandCraftedStudio extends LightingSceneBase {
             this._mainRear,
             this._floor
         );
+
+    }
+
+    tick(delta, elapsed) {
+
+        for (const effectMaterial of this.effectMaterials) {
+
+            effectMaterial.wrapper.tick(delta, elapsed);
+
+        }
 
     }
 

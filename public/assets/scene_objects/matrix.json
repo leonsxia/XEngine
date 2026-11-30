@@ -1949,6 +1949,12 @@
                     "type": "HandCraftedStudio",
                     "src": "HAND_CRAFTED_STUDIO",
                     "name": "safe_room_2_hand_crafted_studio",
+                    "effectMaterial": {
+                        "uniforms": {
+                            "uEffectLevel": 1,
+                            "uDensity": 1
+                        }
+                    },
                     "scale": [
                         1,
                         1,
