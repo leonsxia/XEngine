@@ -1,6 +1,6 @@
-import { UpdatableBase } from "./UpdatableBase";
+import UpdatableBase from "./UpdatableBase";
 
-class AnimeMixer extends UpdatableBase {
+export default class AnimeMixer extends UpdatableBase {
 
     players = [];
     enemies = [];
@@ -48,6 +48,4 @@ class AnimeMixer extends UpdatableBase {
 
     }
 
-}
-
-export { AnimeMixer };
+};

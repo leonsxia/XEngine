@@ -1,10 +1,10 @@
 import { Logger } from "../../systems/Logger";
 import { getIntersectionTarget } from "../utils/objectHelper";
-import { UpdatableBase } from "./UpdatableBase";
+import UpdatableBase from "./UpdatableBase";
 
 const DEBUG = false;
 
-class Combat extends UpdatableBase {
+export default class Combat extends UpdatableBase {
 
     players = [];
     enemies = [];
@@ -111,7 +111,7 @@ class Combat extends UpdatableBase {
                 for (let j = 0, jl = attackOn.length; j < jl; j++) {
 
                     const on = attackOn[j];
-                    let realTarget = null;
+                    let realTarget;
 
                     if (on.isCreature) {
 
@@ -155,6 +155,4 @@ class Combat extends UpdatableBase {
 
     }
 
-}
-
-export { Combat };
+};

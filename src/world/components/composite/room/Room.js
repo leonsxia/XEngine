@@ -695,6 +695,12 @@ class Room {
 
     }
 
+    tick(delta, elapsed) {
+
+        this.#logger.log(`room tick: delta: ${delta}, elapsed: ${elapsed}`);
+
+    }
+
 }
 
 export { Room };

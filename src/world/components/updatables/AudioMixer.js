@@ -1,6 +1,6 @@
-import { UpdatableBase } from "./UpdatableBase";
+import UpdatableBase from "./UpdatableBase";
 
-class AudioMixer extends UpdatableBase {
+export default class AudioMixer extends UpdatableBase {
 
     players = [];
     enemies = [];
@@ -63,5 +63,3 @@ class AudioMixer extends UpdatableBase {
     }
 
 }
-
-export { AudioMixer };

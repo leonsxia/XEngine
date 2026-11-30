@@ -1,4 +1,4 @@
-class UpdatableBase {
+export default class UpdatableBase {
 
     _attachTo;
     _concats = [];
@@ -49,6 +49,4 @@ class UpdatableBase {
 
     }
 
-}
-
-export { UpdatableBase };
+};
