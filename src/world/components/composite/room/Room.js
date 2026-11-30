@@ -1,7 +1,7 @@
 import { Object3D, Group } from 'three';
 import { createCollisionPlane, createCollisionOBBPlane } from '../../physics/collisionHelper';
 import { green } from '../../basic/colorBase';
-import { REPEAT_WRAPPING, CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER, OBSTACLE_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
+import { REPEAT_WRAPPING, CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER, OBSTACLE_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
 import { Logger } from '../../../systems/Logger';
 import { isRapierObject } from '../../utils/objectHelper';
 import { GLOBALS } from '../../../systems/globals';
@@ -73,11 +73,23 @@ class Room {
         const { frontArm, backArm, leftArm, rightArm } = this.specs;
         const { effectMaterial } = this.specs;
 
-        const frontSpecs = this.makePlaneConfig({ width, height, map: frontMap, normalMap: frontNormal, armMap: frontArm, effectMaterial });
-        const backSpecs = this.makePlaneConfig({ width, height, map: backMap, normalMap: backNormal, armMap: backArm, effectMaterial });
+        const frontSpecs = this.makePlaneConfig({
+            width, height, map: frontMap, normalMap: frontNormal, armMap: frontArm, 
+            effectMaterial: effectMaterial ? Object.assign({ name: `front_wall` }, effectMaterial) : undefined 
+        });
+        const backSpecs = this.makePlaneConfig({
+            width, height, map: backMap, normalMap: backNormal, armMap: backArm,
+            effectMaterial: effectMaterial ? Object.assign({ name: `back_wall` }, effectMaterial) : undefined
+        });
 
-        const leftSpecs = this.makePlaneConfig({ width: depth, height, map: leftMap, normalMap: leftNormal, armMap: leftArm, effectMaterial });
-        const rightSpecs = this.makePlaneConfig({ width: depth, height, map: rightMap, normalMap: rightNormal, armMap: rightArm, effectMaterial });
+        const leftSpecs = this.makePlaneConfig({
+            width: depth, height, map: leftMap, normalMap: leftNormal, armMap: leftArm,
+            effectMaterial: effectMaterial ? Object.assign({ name: `left_wall` }, effectMaterial) : undefined
+        });
+        const rightSpecs = this.makePlaneConfig({
+            width: depth, height, map: rightMap, normalMap: rightNormal, armMap: rightArm,
+            effectMaterial: effectMaterial ? Object.assign({ name: `right_wall` }, effectMaterial) : undefined
+        });
         this.name = name;
         this.group = new Group();
         this.group.isRoom = true;
@@ -231,7 +243,7 @@ class Room {
             this.#logger.log(`${wall.name}: ${event.message}`);
             wall.setLayers(CAMERA_RAY_LAYER);
             wall.setLayers(PLAYER_CAMERA_RAY_LAYER);
-            wall.setLayers(PLAYER_CAMERA_TRANSPARENT_LAYER);
+            // wall.setLayers(PLAYER_CAMERA_TRANSPARENT_LAYER);
             wall.setLayers(TOFU_AIM_LAYER);
             wall.setLayers(TOFU_FOCUS_LAYER);
 
@@ -722,6 +734,7 @@ class Room {
         if (this._effectMaterials.length === 0) {
 
             const effectMatWalls = this.visibleWalls.filter(wall => wall.material.isEffectMaterial);
+            const effectMatCeilings = this.ceilings.filter(ceiling => ceiling.material.isEffectMaterial);
             const effectMatCompounds = [];
             for (const object of this._effectMaterialCompounds) {
 
@@ -729,11 +742,37 @@ class Room {
 
             }
 
-            this._effectMaterials.push(...effectMatWalls.map(wall => wall.material), ...effectMatCompounds);
+            this._effectMaterials.push(
+                ...effectMatWalls.map(wall => wall.material),
+                ...effectMatCeilings.map(ceiling => ceiling.material),
+                ...effectMatCompounds);
 
         }
 
         return this._effectMaterials;
+
+    }
+
+    setEffectMaterialGui(folder) {
+
+        folder
+            .add({ 'effect level': 1 }, 'effect level', 0, 1, .001)
+            .listen()
+            .changeFn = event => {
+
+                for (const material of this.effectMaterials) {
+
+                    material.wrapper.levelScale = event.value;
+
+                }
+
+            };
+
+        for (const material of this.effectMaterials) {
+
+            material.wrapper.setGui(folder);
+
+        }
 
     }
 
@@ -747,6 +786,17 @@ class Room {
             if (wall.material.isEffectMaterial) {
 
                 wall.material.wrapper.update(delta, elapsed);
+
+            }
+
+        }
+
+        // update ceilings effect materials
+        for (const ceiling of this.ceilings) {
+
+            if (ceiling.material.isEffectMaterial) {
+
+                ceiling.material.wrapper.update(delta, elapsed);
 
             }
 

@@ -1951,8 +1951,17 @@
                     "name": "safe_room_2_hand_crafted_studio",
                     "effectMaterial": {
                         "uniforms": {
-                            "uEffectLevel": 1,
-                            "uDensity": 1
+                            "uPositionFrequency": 0.553,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.426,
+                            "uWarpPositionFrequency": 4.169,
+                            "uWarpTimeFrequency": 0.319,
+                            "uWarpStrength": 0.426,
+                            "colorA": "#f78f18",
+                            "colorB": "#7d1908",
+                            "uEffectLevel": 0.876,
+                            "uFadeout": 0.021,
+                            "uDensity": 0.713
                         }
                     },
                     "scale": [

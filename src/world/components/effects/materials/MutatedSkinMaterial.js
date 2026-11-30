@@ -18,30 +18,42 @@ export default class MutatedSkinMaterial extends CustomMaterial {
 
     setMaterialProps() {
 
+        const { colorA = '#e6b084', colorB = '#f40b0b' } = this.specs.uniforms ?? {};
         this.props = {
-            colorA: '#e6b084',
-            colorB: '#f40b0b'
+            colorA,
+            colorB
         };
 
     }
 
     setUniforms() {
 
-        this.specs.uniforms = this.specs.uniforms ?? { uEffectLevel: 0.6, uDensity: 0.65 };
-        const { uEffectLevel, uDensity } = this.specs.uniforms;
+        this.specs.uniforms = this.specs.uniforms ?? {};
+        this.specs.uniforms.uEffectLevel = this.specs.uniforms.uEffectLevel ?? 0.6;
+        const {
+            uPositionFrequency = 1.053,
+            uTimeFrequency = 0.255,
+            uStrength = 0.673,
+            uWarpPositionFrequency = 1.853,
+            uWarpTimeFrequency = 0.29,
+            uWarpStrength = 1.14,
+            uEffectLevel,
+            uFadeout = 0,
+            uDensity = 1
+        } = this.specs.uniforms;
 
         this.uniforms = {
             uTime: new Uniform(0),
-            uPositionFrequency: new Uniform(1.053),
-            uTimeFrequency: new Uniform(0.255),
-            uStrength: new Uniform(0.673),
-            uWarpPositionFrequency: new Uniform(1.853),
-            uWarpTimeFrequency: new Uniform(0.29),
-            uWarpStrength: new Uniform(1.14),
+            uPositionFrequency: new Uniform(uPositionFrequency),
+            uTimeFrequency: new Uniform(uTimeFrequency),
+            uStrength: new Uniform(uStrength),
+            uWarpPositionFrequency: new Uniform(uWarpPositionFrequency),
+            uWarpTimeFrequency: new Uniform(uWarpTimeFrequency),
+            uWarpStrength: new Uniform(uWarpStrength),
             uColorA: new Uniform(new Color(this.props.colorA)),
             uColorB: new Uniform(new Color(this.props.colorB)),
             uEffectLevel: new Uniform(uEffectLevel * this.levelScale),
-            uFadeout: new Uniform(0),
+            uFadeout: new Uniform(uFadeout),
             uDensity: new Uniform(uDensity)
         };
 
@@ -111,6 +123,26 @@ export default class MutatedSkinMaterial extends CustomMaterial {
         }
 
         this.instance.wrapper = this;
+
+    }
+
+    setGui(parentFolder) {
+
+        const folder = parentFolder.addFolder(this.name).close();
+        folder.addColor(this.instance, 'color');
+        folder.add(this.instance, 'roughness', 0, 1, .001);
+        folder.add(this.instance, 'metalness', 0, 1, .001);
+        folder.add(this.uniforms.uPositionFrequency, 'value', 0, 2, .001).name('uPositionFrequency');
+        folder.add(this.uniforms.uTimeFrequency, 'value', 0, 2, .001).name('uTimeFrequency');
+        folder.add(this.uniforms.uStrength, 'value', 0, 2, .001).name('uStrength');
+        folder.add(this.uniforms.uWarpPositionFrequency, 'value', 0, 15, .001).name('uWarpPositionFrequency');
+        folder.add(this.uniforms.uWarpTimeFrequency, 'value', 0, 2, .001).name('uWarpTimeFrequency');
+        folder.add(this.uniforms.uWarpStrength, 'value', 0, 5, .001).name('uWarpStrength');
+        folder.addColor(this.props, 'colorA').changeFn = event => this.uniforms.uColorA.value.set(event.value);
+        folder.addColor(this.props, 'colorB').changeFn = event => this.uniforms.uColorB.value.set(event.value);
+        folder.add(this.uniforms.uEffectLevel, 'value', 0, 1, .001).name('uEffectLevel');
+        folder.add(this.uniforms.uFadeout, 'value', 0, 1, .001).name('uFadeout');
+        folder.add(this.uniforms.uDensity, 'value', 0, 1, .001).name('uDensity');
 
     }
     

@@ -132,7 +132,7 @@ class InWallObjectBase {
     makePlaneConfig(specs) {
 
         const { height } = specs;
-        const { baseSize = height, mapRatio, lines = false, transparent = true } = this.specs;
+        const { baseSize = height, mapRatio, lines = false, transparent = false } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
 
         specs.lines = lines;
@@ -157,7 +157,7 @@ class InWallObjectBase {
             if (!this.specs.ignoreAimTest) obj.setLayers(TOFU_AIM_LAYER);
             if (!this.specs.ignoreFocusTest) obj.setLayers(TOFU_FOCUS_LAYER);
 
-            const { transparent = true } = obj.specs;
+            const { transparent = false } = obj.specs;
 
             if (transparent) {
 

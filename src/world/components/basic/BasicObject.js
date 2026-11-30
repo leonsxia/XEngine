@@ -195,7 +195,8 @@ class BasicObject extends EventDispatcher {
 
                 if (effectMaterial) {
 
-                    const { type } = effectMaterial;
+                    const { name, type } = effectMaterial;
+                    effectMaterial.name = name ?? this.specs.name;
                     effectMaterial.color = color;
                     effectMaterial.transparent = transparent;
 

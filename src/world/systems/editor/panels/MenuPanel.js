@@ -20,7 +20,7 @@ export default class MenuPanel extends Panel {
         // initialize menu panel
         this.scope.panel_menu = this.guiMaker.addGui({
             title: GUI_CONFIG.PANEL_TITLES.MENU,
-            width: 220,
+            width: 300,
             styles: {
                 left: '0',
                 top: '70px'
@@ -292,7 +292,7 @@ export default class MenuPanel extends Panel {
         // HDR
         if ($scope.setup.envHDR?.enabled) {
             
-            folders.folder_scene_hdr = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_HDR);
+            folders.folder_scene_hdr = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_HDR).close();
             folders.folder_scene_hdr
                 .add($scene.scene, 'backgroundRotationX', - 184, 180, .01)
                 .listen()
@@ -313,7 +313,7 @@ export default class MenuPanel extends Panel {
         }
 
         // textures
-        folders.folder_scene_textures = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_TEXTURE);
+        folders.folder_scene_textures = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_TEXTURE).close();
         folders.folder_scene_textures
             .add({ level: $scene.textureAnisotropy ?? 1 }, 'level')
             .options(TEXTURE_ANISOTROPY)
@@ -331,21 +331,11 @@ export default class MenuPanel extends Panel {
                     folders.folder_scene_effect_materials = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_EFFECT_MATERIAL);
 
                 }
-                const currentFolder = folders[`folder_scene_effect_materials_${room.name}`]
+                const folder = folders[`folder_scene_effect_materials_${room.name}`]
                                     = folders.folder_scene_effect_materials.addFolder(`${room.name}`);
                 
-                currentFolder
-                    .add({ 'effect level': 1 }, 'effect level', 0, 1, .001)
-                    .listen()
-                    .changeFn = event => {
-
-                        for (const material of room.effectMaterials) {
-
-                            material.wrapper.levelScale = event.value;
-
-                        }
-
-                    };
+                folder.close();
+                room.setEffectMaterialGui(folder);
 
             }
 

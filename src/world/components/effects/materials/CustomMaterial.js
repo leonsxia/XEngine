@@ -13,6 +13,7 @@ export default class CustomMaterial {
     constructor(specs) {
 
         this.specs = specs;
+        this.name = specs.name;
 
         this.setMaterialProps();
         this.setUniforms();
@@ -54,6 +55,9 @@ export default class CustomMaterial {
         this.instance = new MeshStandardMaterial(this.specs);
 
     }
+
+    // implemented by children
+    setGui() {}
 
     // implemented by children
     tick() {}

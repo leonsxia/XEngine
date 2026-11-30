@@ -106,7 +106,13 @@ class HandCraftedStudio extends LightingSceneBase {
 
         if (effectMaterial) {
 
-            const { type = EffectMaterialTypes.MutatedSkinMaterial, roughness = 1, metalness = 1, uniforms = { uEffectLevel: 0.6 } } = effectMaterial;
+            const {
+                type = EffectMaterialTypes.MutatedSkinMaterial,
+                roughness = 1, metalness = 1,
+                uniforms = {
+                    uEffectLevel: 0.6
+                }
+            } = effectMaterial;
 
             this.mainWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Wall_Low');
             this.rearWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Rear_Low');
@@ -116,6 +122,7 @@ class HandCraftedStudio extends LightingSceneBase {
             this.effectMaterials = [];
             const mainWallMat = this.mainWall.material;
             const mutatedMainWallMatConfig = {
+                name: `main_wall`,
                 roughness, metalness, uniforms,
                 map: mainWallMat.map,
                 normalMap: mainWallMat.normalMap,
@@ -131,6 +138,7 @@ class HandCraftedStudio extends LightingSceneBase {
             // main rear wall material
             const rearWallMat = this.rearWall.material;
             const mutatedRearWallMatConfig = {
+                name: `rear_wall`,
                 roughness, metalness, uniforms,
                 map: rearWallMat.map,
                 normalMap: rearWallMat.normalMap,
