@@ -2,6 +2,7 @@ import GuiMaker from './GuiMaker.js';
 import MenuPanel from './panels/MenuPanel.js';
 import LightsPanel from './panels/LightsPanel.js';
 import ObjectsPanel from './panels/ObjectsPanel.js';
+import ScenePanel from './panels/ScenePanel.js';
 import { DEFAULT_BLOOM } from '../PostProcessor.js';
 import { GUI_CONFIG } from './editorConfig.js';
 
@@ -47,6 +48,9 @@ export default class Editor {
 
         // initialize right objects control panel
         this.panels[GUI_CONFIG.PANEL_TITLES.OBJECTS_CONTROL] = new ObjectsPanel(this);
+
+        // initialize scene control panel
+        this.panels[GUI_CONFIG.PANEL_TITLES.SCENE_CONTROL] = new ScenePanel(this);
 
         // bind controls change events
         this.bindChangeEvents();
@@ -125,6 +129,7 @@ export default class Editor {
     recover() {
 
         this.guiMaker.showAt(GUI_CONFIG.PANEL_TITLES.MENU);
+        this.guiMaker.showAt(GUI_CONFIG.PANEL_TITLES.SCENE_CONTROL);
         this.guiMaker.showAt(this.currentRightPanel);
 
         return this;

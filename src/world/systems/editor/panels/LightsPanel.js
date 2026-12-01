@@ -25,7 +25,7 @@ export default class LightsPanel extends Panel {
         // initialize lights panel
         this.scope.panel_lights = this.guiMaker.addGui({
             title: GUI_CONFIG.PANEL_TITLES.LIGHT_CONTROL,
-            width: 280,
+            width: 310,
             styles: {
                 right: '0'
             }

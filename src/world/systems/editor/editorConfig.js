@@ -46,7 +46,8 @@ const GUI_CONFIG = {
     PANEL_TITLES : {
         MENU: 'Menu', 
         LIGHT_CONTROL: 'Lights Control', 
-        OBJECTS_CONTROL: 'Objects Control'
+        OBJECTS_CONTROL: 'Objects Control',
+        SCENE_CONTROL: 'Scene Control'
     },
     SELECT_WORLD_CONTROL: 'Select World',
     MENU_ACTIONS: 'Actions',

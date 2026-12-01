@@ -1023,10 +1023,10 @@
                             "uWarpPositionFrequency": 7.964,
                             "uWarpTimeFrequency": 0.266,
                             "uWarpStrength": 0.294,
-                            "colorA": "#e8d245",
-                            "colorB": "#0f6111",
+                            "colorA": "#541f0d",
+                            "colorB": "#2f5205",
                             "uEffectLevel": 0.894,
-                            "uFadeout": 0.143,
+                            "uFadeout": 0.315,
                             "uDensity": 0.894
                         }
                     },
@@ -1170,10 +1170,10 @@
                             "uWarpPositionFrequency": 7.964,
                             "uWarpTimeFrequency": 0.266,
                             "uWarpStrength": 0.294,
-                            "colorA": "#e8d245",
-                            "colorB": "#0f6111",
+                            "colorA": "#541f0d",
+                            "colorB": "#2f5205",
                             "uEffectLevel": 0.894,
-                            "uFadeout": 0.143,
+                            "uFadeout": 0.315,
                             "uDensity": 0.894
                         }
                     },

@@ -1952,14 +1952,14 @@
                     "effectMaterial": {
                         "walls": {
                             "uniforms": {
-                                "uPositionFrequency": 2.052,
+                                "uPositionFrequency": 2.384,
                                 "uTimeFrequency": 0.139,
                                 "uStrength": 0.181,
-                                "uWarpPositionFrequency": 15,
+                                "uWarpPositionFrequency": 11,
                                 "uWarpTimeFrequency": 0.335,
                                 "uWarpStrength": 0.119,
-                                "colorA": "#f7d918",
-                                "colorB": "#244106",
+                                "colorA": "#f7bb18",
+                                "colorB": "#861313",
                                 "uEffectLevel": 0.876,
                                 "uFadeout": 0.021,
                                 "uDensity": 1
@@ -1970,14 +1970,14 @@
                                 "uPositionFrequency": 2.052,
                                 "uTimeFrequency": 0.139,
                                 "uStrength": 0.181,
-                                "uWarpPositionFrequency": 15,
+                                "uWarpPositionFrequency": 11,
                                 "uWarpTimeFrequency": 0.335,
                                 "uWarpStrength": 0.119,
-                                "colorA": "#f7d918",
-                                "colorB": "#244106",
+                                "colorA": "#f7bb18",
+                                "colorB": "#861313",
                                 "uEffectLevel": 0.876,
-                                "uFadeout": 0.021,
-                                "uDensity": 1
+                                "uFadeout": 0.497,
+                                "uDensity": 0.447
                             }
                         }                        
                     },
