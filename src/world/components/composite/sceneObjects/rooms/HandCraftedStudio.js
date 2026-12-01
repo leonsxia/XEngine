@@ -15,8 +15,6 @@ const gltfIgnoreShadowCastList = [
 
 class HandCraftedStudio extends LightingSceneBase {
 
-    hasEffectMaterials = true;
-
     _width = 4.67;
     _height = 3.21;
     _depth = 4.57;

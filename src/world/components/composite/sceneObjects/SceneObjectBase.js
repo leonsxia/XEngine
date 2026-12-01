@@ -62,6 +62,12 @@ class SceneObjectBase {
 
     }
 
+    get hasEffectMaterials() {
+
+        return this.specs.effectMaterial !== undefined;
+
+    }
+
     get position() {
 
         return this.group.position;
