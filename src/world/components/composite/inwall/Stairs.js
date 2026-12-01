@@ -60,14 +60,16 @@ class Stairs extends Slope {
 
         ));
 
+        this.setEffectMaterials();
+
     }
 
     createSideFaces() {
 
         const { name, sideMap, sideNormal, sideArm } = this.specs;
         const { receiveShadow = true, castShadow = true } = this.specs;
-        const leftSideSpecs = this.makePlaneConfig({ name: `${name}_left_side`, width: this._depth, height: this._height, stepHeight: this.#stepHeight, steps: this.#steps, lastStepHeight: this.#lastStepHeight, stepDepth: this.#stepDepth, map: sideMap, normalMap: sideNormal, armMap: sideArm, leftHanded: true, color: basic });
-        const rightSideSpecs = this.makePlaneConfig({ name: `${name}_right_side`, width: this._depth, height: this._height, stepHeight: this.#stepHeight, steps: this.#steps, lastStepHeight: this.#lastStepHeight, stepDepth: this.#stepDepth, map: sideMap, normalMap: sideNormal, armMap: sideArm, leftHanded: false, color: basic });
+        const leftSideSpecs = this.makePlaneConfig({ name: `${name}_left_side`, matName: `left`, customMat: true, width: this._depth, height: this._height, stepHeight: this.#stepHeight, steps: this.#steps, lastStepHeight: this.#lastStepHeight, stepDepth: this.#stepDepth, map: sideMap, normalMap: sideNormal, armMap: sideArm, leftHanded: true, color: basic });
+        const rightSideSpecs = this.makePlaneConfig({ name: `${name}_right_side`, matName: `right`, customMat: true, width: this._depth, height: this._height, stepHeight: this.#stepHeight, steps: this.#steps, lastStepHeight: this.#lastStepHeight, stepDepth: this.#stepDepth, map: sideMap, normalMap: sideNormal, armMap: sideArm, leftHanded: false, color: basic });
 
         const leftSide = this.stepLeftSide = new StairsSidePlane(leftSideSpecs);
         const rightSide = this.stepRightSide = new StairsSidePlane(rightSideSpecs);
@@ -106,6 +108,13 @@ class Stairs extends Slope {
 
     }
 
+    setEffectMaterials() {
+
+        if (this.stepLeftSide.material.isEffectMaterial) this.effectMaterials.push(this.stepLeftSide.material);
+        if (this.stepRightSide.material.isEffectMaterial) this.effectMaterials.push(this.stepRightSide.material);
+
+    }
+
     update(needToUpdateOBBnRay = true) {
 
         const width = this._width * this.scale[0];   
@@ -121,6 +130,25 @@ class Stairs extends Slope {
         this.stepTop.setScaleWithTexUpdate([this.scale[0], this.scale[2], this.scale[1]]);
 
         super.update(needToUpdateOBBnRay);
+
+        this.updateEffectMaterials();
+
+    }
+
+    updateEffectMaterials() {
+
+        if (this.hasEffectMaterials) {
+
+            const stepLeftSideMat = this.stepLeftSide.material;
+            const stepRightSideMat = this.stepRightSide.material;
+
+            if (stepLeftSideMat.isEffectMaterial && stepLeftSideMat.wrapper.isMutatedSkinMaterial)
+                stepLeftSideMat.uniforms.uScale.value.set(this.scale[2], this.scale[1], 1);
+
+            if (stepRightSideMat.isEffectMaterial && stepRightSideMat.wrapper.isMutatedSkinMaterial)
+                stepRightSideMat.uniforms.uScale.value.set(this.scale[2], this.scale[1], 1);
+
+        }
 
     }
 

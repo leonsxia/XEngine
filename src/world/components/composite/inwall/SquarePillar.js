@@ -31,13 +31,13 @@ class SquarePillar extends InWallObjectBase {
 
         this._scale = new Array(...scale);
 
-        const frontSpecs = this.makePlaneConfig({ width: this._width, height: this._height, map: frontMap, normalMap: frontNormal, armMap: frontArm });
-        const backSpecs = this.makePlaneConfig({ width: this._width, height: this._height, map: backMap, normalMap: backNormal, armMap: backArm });
+        const frontSpecs = this.makePlaneConfig({ width: this._width, height: this._height, map: frontMap, normalMap: frontNormal, armMap: frontArm, matName: 'front', customMat: true });
+        const backSpecs = this.makePlaneConfig({ width: this._width, height: this._height, map: backMap, normalMap: backNormal, armMap: backArm, matName: 'back', customMat: true });
 
-        const leftSpecs = this.makePlaneConfig({ width: this._depth, height: this._height, map: leftMap, normalMap: leftNormal, armMap: leftArm });
-        const rightSpecs = this.makePlaneConfig({ width: this._depth, height: this._height, map: rightMap, normalMap: rightNormal, armMap: rightArm });
-        const topSpecs = this.makePlaneConfig({ width: this._width, height: this._depth, color: yankeesBlue, map: topMap, normalMap: topNormal, armMap: topArm });
-        const bottomSpecs = this.makePlaneConfig({ width: this._width, height: this._depth, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm });
+        const leftSpecs = this.makePlaneConfig({ width: this._depth, height: this._height, map: leftMap, normalMap: leftNormal, armMap: leftArm, matName: 'left', customMat: true });
+        const rightSpecs = this.makePlaneConfig({ width: this._depth, height: this._height, map: rightMap, normalMap: rightNormal, armMap: rightArm, matName: 'right', customMat: true });
+        const topSpecs = this.makePlaneConfig({ width: this._width, height: this._depth, color: yankeesBlue, map: topMap, normalMap: topNormal, armMap: topArm, matName: 'top', customMat: true });
+        const bottomSpecs = this.makePlaneConfig({ width: this._width, height: this._depth, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm, matName: 'bottom', customMat: true });
 
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
@@ -97,6 +97,8 @@ class SquarePillar extends InWallObjectBase {
             this.topFace.init(),
             this.bottomFace.init()
         ]);
+
+        this.setEffectMaterials();
 
     }
 
@@ -170,6 +172,41 @@ class SquarePillar extends InWallObjectBase {
         if (needToUpdateOBBnRay) {
 
             this.updateOBBs();
+
+        }
+        
+        this.updateEffectMaterials();
+
+    }
+
+    updateEffectMaterials() {
+
+        if (this.hasEffectMaterials) {
+
+            const frontMat = this.frontFace.material;
+            const backMat = this.backFace.material;
+            const leftMat = this.leftFace.material;
+            const rightMat = this.rightFace.material;
+            const topMat = this.topFace.material;
+            const bottomMat = this.bottomFace.material;
+
+            if (frontMat.isEffectMaterial && frontMat.wrapper.isMutatedSkinMaterial)
+                frontMat.uniforms.uScale.value.set(this.scale[0], this.scale[1], 1);
+
+            if (backMat.isEffectMaterial && backMat.wrapper.isMutatedSkinMaterial)
+                backMat.uniforms.uScale.value.set(this.scale[0], this.scale[1], 1);
+
+            if (leftMat.isEffectMaterial && leftMat.wrapper.isMutatedSkinMaterial)
+                leftMat.uniforms.uScale.value.set(this.scale[2], this.scale[1], 1);
+
+            if (rightMat.isEffectMaterial && rightMat.wrapper.isMutatedSkinMaterial)
+                rightMat.uniforms.uScale.value.set(this.scale[2], this.scale[1], 1);
+
+            if (topMat.isEffectMaterial && topMat.wrapper.isMutatedSkinMaterial)
+                topMat.uniforms.uScale.value.set(this.scale[0], this.scale[2], 1);
+
+            if (bottomMat.isEffectMaterial && bottomMat.wrapper.isMutatedSkinMaterial)
+                bottomMat.uniforms.uScale.value.set(this.scale[0], this.scale[2], 1);
 
         }
 

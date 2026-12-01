@@ -278,16 +278,6 @@ class HandCraftedStudio extends LightingSceneBase {
 
     }
 
-    tick(delta, elapsed) {
-
-        for (const effectMaterial of this.effectMaterials) {
-
-            effectMaterial.wrapper.tick(delta, elapsed);
-
-        }
-
-    }
-
 }
 
 export { HandCraftedStudio };

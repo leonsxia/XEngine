@@ -103,7 +103,9 @@ class BasicObject extends EventDispatcher {
         const { computeTangents = false } = this.specs.effectMaterial ?? {};
         if (computeTangents) {
 
+            const parameters = this.geometry.parameters;
             this.geometry = mergeVertices(this.geometry);
+            this.geometry.parameters = parameters;
             this.geometry.computeTangents();
 
         }

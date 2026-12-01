@@ -364,9 +364,17 @@ class SceneObjectBase {
     }
 
     /**
-     * tick can be impletement by children
+     * tick can be inherited and implemented by children
      */
-    tick() {}
+    tick(delta, elapsed) {
+
+        for (const effectMaterial of this.effectMaterials) {
+
+            effectMaterial.wrapper.tick(delta, elapsed);
+
+        }
+
+    }
 
 }
 
