@@ -18,7 +18,8 @@ class SceneObjectBase {
     group;
     GLTFs = [];
 
-    oldMaterils = [];
+    oldMaterials = [];
+    effectMaterials = [];
 
     _scale = [1, 1, 1];
 
@@ -53,7 +54,7 @@ class SceneObjectBase {
 
     disposeOldMaterials() {
 
-        for (const material of this.oldMaterils) {
+        for (const material of this.oldMaterials) {
 
             material.dispose();
 
@@ -301,7 +302,9 @@ class SceneObjectBase {
 
     }
 
-    // Rapier physics function
+    /**
+     * Rapier physics function
+     */
     rapierInstances = [];
     // events
     onRapierInstanceRemoved;

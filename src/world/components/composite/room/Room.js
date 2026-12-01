@@ -472,11 +472,13 @@ class Room {
             if (this.physics === PHYSICS_TYPES.RAPIER && isRapierObject(g)) {
 
                 this.compounds.push(g);
-                if (g.hasEffectMaterials) {
 
-                    this._effectMaterialCompounds.push(g);
+            }
 
-                }
+            // add effect material objects
+            if (g.hasEffectMaterials) {
+
+                this._effectMaterialCompounds.push(g);
 
             }
 
@@ -733,7 +735,7 @@ class Room {
 
         if (this._effectMaterials.length === 0) {
 
-            const effectMatWalls = this.visibleWalls.filter(wall => wall.material.isEffectMaterial);
+            const effectMatWalls = this.visibleWalls.filter(wall => wall.isWall && wall.material.isEffectMaterial);
             const effectMatCeilings = this.ceilings.filter(ceiling => ceiling.material.isEffectMaterial);
             const effectMatCompounds = [];
             for (const object of this._effectMaterialCompounds) {
@@ -753,24 +755,56 @@ class Room {
 
     }
 
-    setEffectMaterialGui(folder) {
-
-        folder
-            .add({ 'effect level': 1 }, 'effect level', 0, 1, .001)
-            .listen()
-            .changeFn = event => {
-
-                for (const material of this.effectMaterials) {
-
-                    material.wrapper.levelScale = event.value;
-
-                }
-
-            };
+    setEffectMaterialLevel(level) {
 
         for (const material of this.effectMaterials) {
 
-            material.wrapper.setGui(folder);
+            material.wrapper.levelScale = level;
+
+        }
+
+    }
+
+    setEffectMaterialGui(folder) {
+
+        this.specs.levelScale = this.specs.levelScale ?? 0;
+        folder
+            .add(this.specs, 'levelScale', 0, 1, .001)
+            .name('effect material level')
+            .listen()
+            .changeFn = event => this.setEffectMaterialLevel(event.value);
+
+
+        this.setEffectMaterialLevel(this.specs.levelScale);
+
+        for (const wall of this.visibleWalls) {
+
+            if (wall.isWall && wall.material.isEffectMaterial) {
+
+                wall.material.wrapper.setGui(folder);
+
+            }
+
+        }
+
+        for (const ceiling of this.ceilings) {
+
+            if (ceiling.material.isEffectMaterial) {
+
+                ceiling.material.wrapper.setGui(folder);
+
+            }
+
+        }
+
+        for (const object of this._effectMaterialCompounds) {
+
+            const objectFolder = folder.addFolder(object.name).close();
+            for (const material of object.effectMaterials) {
+
+                material.wrapper.setGui(objectFolder);
+
+            }
 
         }
 

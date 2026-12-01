@@ -106,50 +106,76 @@ class HandCraftedStudio extends LightingSceneBase {
 
         if (effectMaterial) {
 
-            const {
-                type = EffectMaterialTypes.MutatedSkinMaterial,
-                roughness = 1, metalness = 1,
-                uniforms = {
-                    uEffectLevel: 0.6
-                }
-            } = effectMaterial;
+            /**
+             * walls
+             */            
+            {
+                const {
+                    type = EffectMaterialTypes.MutatedSkinMaterial,
+                    roughness = 1, metalness = 1,
+                    uniforms
+                } = effectMaterial.walls;
 
-            this.mainWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Wall_Low');
-            this.rearWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Rear_Low');
+                this.mainWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Wall_Low');
+                this.rearWall = this.GLTFs[0].meshes.find(m => m.name === 'Room_Main_Rear_Low');
+                this.floor = this.GLTFs[0].meshes.find(m => m.name === 'Room_Floor_Low');
 
-            // main wall material
-            this.oldMaterials = [];
-            this.effectMaterials = [];
-            const mainWallMat = this.mainWall.material;
-            const mutatedMainWallMatConfig = {
-                name: `main_wall`,
-                roughness, metalness, uniforms,
-                map: mainWallMat.map,
-                normalMap: mainWallMat.normalMap,
-                aoMap: mainWallMat.aoMap,
-                roughnessMap: mainWallMat.roughnessMap,
-                metalnessMap: mainWallMat.metalnessMap
-            };
-            const mutatedMainWallMaterial = new EffectMaterials[type](mutatedMainWallMatConfig).instance;
-            this.oldMaterials.push(mainWallMat);
-            this.effectMaterials.push(mutatedMainWallMaterial);
-            this.mainWall.material = mutatedMainWallMaterial;
+                // main wall material
+                const mainWallMat = this.mainWall.material;
+                const mutatedMainWallMatConfig = {
+                    name: `main_wall`,
+                    roughness, metalness, uniforms,
+                    map: mainWallMat.map,
+                    normalMap: mainWallMat.normalMap,
+                    aoMap: mainWallMat.aoMap,
+                    roughnessMap: mainWallMat.roughnessMap,
+                    metalnessMap: mainWallMat.metalnessMap
+                };
+                const mutatedMainWallMaterial = new EffectMaterials[type](mutatedMainWallMatConfig).instance;
+                this.oldMaterials.push(mainWallMat);
+                this.effectMaterials.push(mutatedMainWallMaterial);
+                this.mainWall.material = mutatedMainWallMaterial;
 
-            // main rear wall material
-            const rearWallMat = this.rearWall.material;
-            const mutatedRearWallMatConfig = {
-                name: `rear_wall`,
-                roughness, metalness, uniforms,
-                map: rearWallMat.map,
-                normalMap: rearWallMat.normalMap,
-                aoMap: rearWallMat.aoMap,
-                roughnessMap: rearWallMat.roughnessMap,
-                metalnessMap: rearWallMat.metalnessMap
-            };
-            const mutatedRearWallMaterial = new EffectMaterials[type](mutatedRearWallMatConfig).instance;
-            this.oldMaterials.push(rearWallMat);
-            this.effectMaterials.push(mutatedRearWallMaterial);
-            this.rearWall.material = mutatedRearWallMaterial;
+                // main rear wall material
+                const rearWallMat = this.rearWall.material;
+                const mutatedRearWallMatConfig = {
+                    name: `rear_wall`,
+                    roughness, metalness, uniforms,
+                    map: rearWallMat.map,
+                    normalMap: rearWallMat.normalMap,
+                    aoMap: rearWallMat.aoMap,
+                    roughnessMap: rearWallMat.roughnessMap,
+                    metalnessMap: rearWallMat.metalnessMap
+                };
+                const mutatedRearWallMaterial = new EffectMaterials[type](mutatedRearWallMatConfig).instance;
+                this.oldMaterials.push(rearWallMat);
+                this.effectMaterials.push(mutatedRearWallMaterial);
+                this.rearWall.material = mutatedRearWallMaterial;
+            }
+            
+            // floor material
+            {
+                const {
+                    type = EffectMaterialTypes.MutatedSkinMaterial,
+                    roughness = 1, metalness = 1,
+                    uniforms
+                } = effectMaterial.floor;
+
+                const floorMat = this.floor.material;
+                const mutatedFloorMatConfig = {
+                    name: `floor`,
+                    roughness, metalness, uniforms,
+                    map: floorMat.map,
+                    normalMap: floorMat.normalMap,
+                    aoMap: floorMat.aoMap,
+                    roughnessMap: floorMat.roughnessMap,
+                    metalnessMap: floorMat.metalnessMap
+                };
+                const mutatedFloorMaterial = new EffectMaterials[type](mutatedFloorMatConfig).instance;
+                this.oldMaterials.push(floorMat);
+                this.effectMaterials.push(mutatedFloorMaterial);
+                this.floor.material = mutatedFloorMaterial;
+            }
 
             // dispose old useless materials
             this.disposeOldMaterials();

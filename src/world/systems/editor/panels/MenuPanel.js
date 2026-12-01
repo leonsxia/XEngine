@@ -20,7 +20,7 @@ export default class MenuPanel extends Panel {
         // initialize menu panel
         this.scope.panel_menu = this.guiMaker.addGui({
             title: GUI_CONFIG.PANEL_TITLES.MENU,
-            width: 300,
+            width: 310,
             styles: {
                 left: '0',
                 top: '70px'

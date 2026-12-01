@@ -1,4 +1,4 @@
-import { NoColorSpace, SRGBColorSpace, Uniform } from 'three';
+import { NoColorSpace, SRGBColorSpace, Uniform, Vector3 } from 'three';
 import CustomShaderMaterial from 'three-custom-shader-material/vanilla';
 import CustomMaterial from './CustomMaterial';
 import vertexShader from '../shaders/customMaterial/mutatedSkin/vertex.glsl';
@@ -39,7 +39,8 @@ export default class MutatedSkinMaterial extends CustomMaterial {
             uWarpStrength = 1.14,
             uEffectLevel,
             uFadeout = 0,
-            uDensity = 1
+            uDensity = 1,
+            uScale = new Vector3(1, 1, 1)
         } = this.specs.uniforms;
 
         this.uniforms = {
@@ -54,7 +55,8 @@ export default class MutatedSkinMaterial extends CustomMaterial {
             uColorB: new Uniform(new Color(this.props.colorB)),
             uEffectLevel: new Uniform(uEffectLevel * this.levelScale),
             uFadeout: new Uniform(uFadeout),
-            uDensity: new Uniform(uDensity)
+            uDensity: new Uniform(uDensity),
+            uScale: new Uniform(uScale)
         };
 
     }
@@ -87,6 +89,7 @@ export default class MutatedSkinMaterial extends CustomMaterial {
 
         this.instance.isEffectMaterial = true;
 
+        // textures can be assigned later in BasicObject
         if (map?.isTexture) {
 
             map.colorSpace = SRGBColorSpace;
@@ -129,20 +132,20 @@ export default class MutatedSkinMaterial extends CustomMaterial {
     setGui(parentFolder) {
 
         const folder = parentFolder.addFolder(this.name).close();
-        folder.addColor(this.instance, 'color');
-        folder.add(this.instance, 'roughness', 0, 1, .001);
-        folder.add(this.instance, 'metalness', 0, 1, .001);
-        folder.add(this.uniforms.uPositionFrequency, 'value', 0, 2, .001).name('uPositionFrequency');
-        folder.add(this.uniforms.uTimeFrequency, 'value', 0, 2, .001).name('uTimeFrequency');
-        folder.add(this.uniforms.uStrength, 'value', 0, 2, .001).name('uStrength');
-        folder.add(this.uniforms.uWarpPositionFrequency, 'value', 0, 15, .001).name('uWarpPositionFrequency');
-        folder.add(this.uniforms.uWarpTimeFrequency, 'value', 0, 2, .001).name('uWarpTimeFrequency');
-        folder.add(this.uniforms.uWarpStrength, 'value', 0, 5, .001).name('uWarpStrength');
-        folder.addColor(this.props, 'colorA').changeFn = event => this.uniforms.uColorA.value.set(event.value);
-        folder.addColor(this.props, 'colorB').changeFn = event => this.uniforms.uColorB.value.set(event.value);
-        folder.add(this.uniforms.uEffectLevel, 'value', 0, 1, .001).name('uEffectLevel');
-        folder.add(this.uniforms.uFadeout, 'value', 0, 1, .001).name('uFadeout');
-        folder.add(this.uniforms.uDensity, 'value', 0, 1, .001).name('uDensity');
+        folder.addColor(this.instance, 'color').listen();
+        folder.add(this.instance, 'roughness', 0, 1, .001).listen();
+        folder.add(this.instance, 'metalness', 0, 1, .001).listen();
+        folder.add(this.uniforms.uPositionFrequency, 'value', 0, 15, .001).name('uPositionFrequency').listen();
+        folder.add(this.uniforms.uTimeFrequency, 'value', 0, 2, .001).name('uTimeFrequency').listen();
+        folder.add(this.uniforms.uStrength, 'value', 0, 2, .001).name('uStrength').listen();
+        folder.add(this.uniforms.uWarpPositionFrequency, 'value', 0, 15, .001).name('uWarpPositionFrequency').listen();
+        folder.add(this.uniforms.uWarpTimeFrequency, 'value', 0, 2, .001).name('uWarpTimeFrequency').listen();
+        folder.add(this.uniforms.uWarpStrength, 'value', 0, 5, .001).name('uWarpStrength').listen();
+        folder.addColor(this.props, 'colorA').listen().changeFn = event => this.uniforms.uColorA.value.set(event.value);
+        folder.addColor(this.props, 'colorB').listen().changeFn = event => this.uniforms.uColorB.value.set(event.value);
+        folder.add(this.uniforms.uEffectLevel, 'value', 0, 1, .001).name('uEffectLevel').listen();
+        folder.add(this.uniforms.uFadeout, 'value', 0, 1, .001).name('uFadeout').listen();
+        folder.add(this.uniforms.uDensity, 'value', 0, 1, .001).name('uDensity').listen();
 
     }
     

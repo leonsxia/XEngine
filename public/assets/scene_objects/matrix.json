@@ -409,7 +409,7 @@
                     "display": "Ambient Light",
                     "detail": {
                         "color": [255, 221, 173],
-                        "intensity": 0.217
+                        "intensity": 0.1
                     },
                     "type": "AmbientLight",
                     "debug": true,
@@ -433,7 +433,7 @@
                             0.1,
                             0.1
                         ],
-                        "intensity": 5,
+                        "intensity": 3,
                         "distance": 8,
                         "decay": 2,
                         "shadowCameraAspect": 1,
@@ -1950,19 +1950,36 @@
                     "src": "HAND_CRAFTED_STUDIO",
                     "name": "safe_room_2_hand_crafted_studio",
                     "effectMaterial": {
-                        "uniforms": {
-                            "uPositionFrequency": 0.553,
-                            "uTimeFrequency": 0.255,
-                            "uStrength": 0.426,
-                            "uWarpPositionFrequency": 4.169,
-                            "uWarpTimeFrequency": 0.319,
-                            "uWarpStrength": 0.426,
-                            "colorA": "#f78f18",
-                            "colorB": "#7d1908",
-                            "uEffectLevel": 0.876,
-                            "uFadeout": 0.021,
-                            "uDensity": 0.713
-                        }
+                        "walls": {
+                            "uniforms": {
+                                "uPositionFrequency": 2.052,
+                                "uTimeFrequency": 0.139,
+                                "uStrength": 0.181,
+                                "uWarpPositionFrequency": 15,
+                                "uWarpTimeFrequency": 0.335,
+                                "uWarpStrength": 0.119,
+                                "colorA": "#f7d918",
+                                "colorB": "#244106",
+                                "uEffectLevel": 0.876,
+                                "uFadeout": 0.021,
+                                "uDensity": 1
+                            }
+                        },
+                        "floor": {
+                            "uniforms": {
+                                "uPositionFrequency": 2.052,
+                                "uTimeFrequency": 0.139,
+                                "uStrength": 0.181,
+                                "uWarpPositionFrequency": 15,
+                                "uWarpTimeFrequency": 0.335,
+                                "uWarpStrength": 0.119,
+                                "colorA": "#f7d918",
+                                "colorB": "#244106",
+                                "uEffectLevel": 0.876,
+                                "uFadeout": 0.021,
+                                "uDensity": 1
+                            }
+                        }                        
                     },
                     "scale": [
                         1,
