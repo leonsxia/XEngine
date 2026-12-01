@@ -1,10 +1,10 @@
 import { Logger } from "../../systems/Logger";
 import { entryType } from "../utils/enums";
-import { UpdatableBase } from "./UpdatableBase";
+import UpdatableBase from "./UpdatableBase";
 
 const DEBUG = true;
 
-class Interaction extends UpdatableBase {
+export default class Interaction extends UpdatableBase {
 
     players = [];
     isActive = true;
@@ -239,6 +239,4 @@ class Interaction extends UpdatableBase {
 
     }
 
-}
-
-export { Interaction };
+};

@@ -46,7 +46,8 @@ const GUI_CONFIG = {
     PANEL_TITLES : {
         MENU: 'Menu', 
         LIGHT_CONTROL: 'Lights Control', 
-        OBJECTS_CONTROL: 'Objects Control'
+        OBJECTS_CONTROL: 'Objects Control',
+        SCENE_CONTROL: 'Scene Control'
     },
     SELECT_WORLD_CONTROL: 'Select World',
     MENU_ACTIONS: 'Actions',
@@ -57,6 +58,7 @@ const GUI_CONFIG = {
     SCENE: 'Scene',
     SCENE_HDR: 'HDR',
     SCENE_TEXTURE: 'Textures',
+    SCENE_EFFECT_MATERIAL: 'Effect Materials',
     AUDIO: 'Audio',
     RAPIER: 'Rapier Physics',
     PLAYER_CONTROL: 'Player Control',

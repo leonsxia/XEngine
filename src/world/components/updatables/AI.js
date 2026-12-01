@@ -1,6 +1,6 @@
 import { Layers, Vector3 } from 'three';
 import { Logger } from '../../systems/Logger';
-import { UpdatableBase } from './UpdatableBase';
+import UpdatableBase from './UpdatableBase';
 import { TOFU_FOCUS_LAYER } from '../utils/constants';
 import { pathfinder } from '../utils/pathfinder';
 
@@ -13,7 +13,7 @@ let groupID, path;
 
 const DEBUG = true;
 
-class AI extends UpdatableBase {
+export default class AI extends UpdatableBase {
 
     players = [];
     enemies = [];
@@ -195,6 +195,4 @@ class AI extends UpdatableBase {
 
     }
 
-}
-
-export { AI };
+};

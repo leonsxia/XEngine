@@ -4,6 +4,7 @@ import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
 import { GLOBALS } from '../../../systems/globals';
+import { EffectMaterialTypes } from '../../effects/EffectMaterials';
 
 const _v1 = new Vector3();
 const _v2 = new Vector3();
@@ -34,6 +35,8 @@ class InWallObjectBase {
     specs;
 
     _scale = [1, 1, 1];
+
+    effectMaterials = [];
 
     #logger = new Logger(DEBUG, 'InWallObjectBase');
 
@@ -131,9 +134,10 @@ class InWallObjectBase {
 
     makePlaneConfig(specs) {
 
-        const { height } = specs;
-        const { baseSize = height, mapRatio, lines = false, transparent = true } = this.specs;
+        const { height, matName, customMat = false, map, normalMap } = specs;
+        const { baseSize = height, mapRatio, lines = false, transparent = false } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
+        const { effectMaterial } = this.specs;
 
         specs.lines = lines;
         specs.mapRatio = mapRatio;
@@ -141,6 +145,19 @@ class InWallObjectBase {
         specs.transparent = transparent;
         specs.roughness = roughness;
         specs.metalness = metalness;
+
+        if (customMat && effectMaterial && effectMaterial.type === EffectMaterialTypes.MutatedSkinMaterial && map && normalMap) {
+
+            specs.effectMaterial = Object.assign(
+                {
+                    name: matName,
+                    roughness,
+                    metalness
+                },
+                effectMaterial
+            );
+
+        }
 
         return specs;
 
@@ -157,7 +174,7 @@ class InWallObjectBase {
             if (!this.specs.ignoreAimTest) obj.setLayers(TOFU_AIM_LAYER);
             if (!this.specs.ignoreFocusTest) obj.setLayers(TOFU_FOCUS_LAYER);
 
-            const { transparent = true } = obj.specs;
+            const { transparent = false } = obj.specs;
 
             if (transparent) {
 
@@ -369,6 +386,32 @@ class InWallObjectBase {
 
     }
 
+    get hasEffectMaterials() {
+
+        return this.specs.effectMaterial !== undefined;
+
+    }
+
+    // can be implemented by children
+    setEffectMaterials() {
+
+        for (const wall of this.walls) {
+
+            if (wall.material.isEffectMaterial) this.effectMaterials.push(wall.material);
+
+        }
+
+        for (const topBottom of this.topOBBs.concat(this.bottomOBBs, this.tops, this.bottoms)) {
+
+            if (topBottom.material.isEffectMaterial) this.effectMaterials.push(topBottom.material);
+
+        }
+
+    }
+
+    // can be implemented by children
+    updateEffectMaterials() {}
+
     updateOBBs(needUpdateMatrixWorld = true, needUpdateWalls = true, needUpdateTopBottom = true) {
 
         if (needUpdateWalls) {
@@ -453,6 +496,19 @@ class InWallObjectBase {
     onRapierUpdated() {
 
         this.updateOBBs();
+
+    }
+
+    /**
+     * tick can be inherited and implemented by children
+     */
+    tick(delta, elapsed) {
+
+        for (const effectMaterial of this.effectMaterials) {
+
+            effectMaterial.wrapper.tick(delta, elapsed);
+
+        }
 
     }
 

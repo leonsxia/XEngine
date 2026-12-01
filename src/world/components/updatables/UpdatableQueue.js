@@ -1,4 +1,4 @@
-class UpdatableQueue {
+export default class UpdatableQueue {
 
     constructor() {
 
@@ -24,7 +24,7 @@ class UpdatableQueue {
 
     }
 
-    tick(delta) {
+    tick(delta, elapsed) {
 
         for (let i = 0, il = this.queue.length; i < il; i++) {
 
@@ -32,7 +32,7 @@ class UpdatableQueue {
 
             if (updatable.isActive) {
 
-                updatable.tick(delta);
+                updatable.tick(delta, elapsed);
 
             }
 
@@ -40,6 +40,4 @@ class UpdatableQueue {
 
     }
     
-}
-
-export { UpdatableQueue };
+};

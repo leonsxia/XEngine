@@ -74,6 +74,7 @@ class Loop {
         // only call the getDelta function once per frame
         this._timer.update();
         const delta = this._timer.getDelta();
+        const elapsed = this._timer.getElapsed();
 
         // console.log(
         //     `The last frame rendered in ${delta * 1000} milliseconds`,
@@ -83,7 +84,7 @@ class Loop {
 
             const obj = this.updatables[i];
 
-            obj.tick(delta);
+            obj.tick(delta, elapsed);
 
         }
 

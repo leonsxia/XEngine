@@ -18,6 +18,9 @@ class SceneObjectBase {
     group;
     GLTFs = [];
 
+    oldMaterials = [];
+    effectMaterials = [];
+
     _scale = [1, 1, 1];
 
     specs;
@@ -46,6 +49,22 @@ class SceneObjectBase {
         this.setPickLayers();
         this.setCanBeIgnored();
         this.setSceneModelFlags();
+
+    }
+
+    disposeOldMaterials() {
+
+        for (const material of this.oldMaterials) {
+
+            material.dispose();
+
+        }
+
+    }
+
+    get hasEffectMaterials() {
+
+        return this.specs.effectMaterial !== undefined;
 
     }
 
@@ -289,7 +308,9 @@ class SceneObjectBase {
 
     }
 
-    // Rapier physics function
+    /**
+     * Rapier physics function
+     */
     rapierInstances = [];
     // events
     onRapierInstanceRemoved;
@@ -339,6 +360,19 @@ class SceneObjectBase {
 
         this.onRapierInstanceRemoved = undefined;
         this.onRapierInstanceAdded = undefined;
+
+    }
+
+    /**
+     * tick can be inherited and implemented by children
+     */
+    tick(delta, elapsed) {
+
+        for (const effectMaterial of this.effectMaterials) {
+
+            effectMaterial.wrapper.tick(delta, elapsed);
+
+        }
 
     }
 

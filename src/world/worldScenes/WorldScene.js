@@ -10,16 +10,17 @@ import { PostProcessor, SSAO_OUTPUT } from '../systems/PostProcessor.js';
 import { FXAA, OUTLINE, SSAO, SSAA, BLOOM, WEAPONS, CAMERAS, PHYSICS_TYPES, TONE_MAPPING } from '../components/utils/constants.js';
 import { GUI_CONFIG, GUI_STRINGS } from '../systems/editor/editorConfig.js';
 import Editor from '../systems/editor/Editor.js';
-import { UpdatableQueue } from '../components/updatables/UpdatableQueue.js';
-import { SimplePhysics } from '../components/physics/SimplePhysics.js';
-import { Combat } from '../components/updatables/Combat.js';
-import { Interaction } from '../components/updatables/Interaction.js';
-import { AI } from '../components/updatables/AI.js';
-import { AnimeMixer } from '../components/updatables/AnimeMixer.js';
+import UpdatableQueue from '../components/updatables/UpdatableQueue.js';
+import Combat from '../components/updatables/Combat.js';
+import Interaction from '../components/updatables/Interaction.js';
+import AI from '../components/updatables/AI.js';
+import AnimeMixer from '../components/updatables/AnimeMixer.js';
+import AudioMixer from '../components/updatables/AudioMixer.js';
+import EffectMixer from '../components/updatables/EffectMixer.js';
 import { independence } from '../components/basic/colorBase.js';
 import { InputBase } from '../systems/physicalInputs/InputBase.js';
 import { pdaItemViewer } from '../systems/ItemViewer.js';
-import { AudioMixer } from '../components/updatables/AudioMixer.js';
+import { SimplePhysics } from '../components/physics/SimplePhysics.js';
 import { RapierWorld } from '../components/physics/rapier/RapierWorld.js';
 import { GLOBALS } from '../systems/globals.js';
 import { toneMappingStr } from '../systems/renderer.js';
@@ -297,6 +298,10 @@ class WorldScene {
         this.animeMixer.attachTo = this;
         
         this.updatableQueue.add(this.animeMixer);
+
+        // effect mixer
+        this.effectMixer = new EffectMixer(this);
+        this.updatableQueue.add(this.effectMixer);
 
         // audio mixer
         this.audioMixer = new AudioMixer(this.players, this.enemies);

@@ -20,6 +20,7 @@ export default class ObjectsPanel extends Panel {
         // initialize objects panel
         this.scope.panel_objects = this.guiMaker.addGui({
             title: GUI_CONFIG.PANEL_TITLES.OBJECTS_CONTROL,
+            width: 310,
             styles: {
                 right: '0'
             }
@@ -296,11 +297,25 @@ export default class ObjectsPanel extends Panel {
 
             this.folder.add(target, 'scaleX', min, max, steps)
                 .name('scale.x')
-                .listen();
+                .listen()
+                .changeFn = event => {
+                    if (target.material.uniforms?.uScale) {
+
+                        target.material.uniforms.uScale.value.x = event.value;
+
+                    }
+                };
 
             this.folder.add(target, 'scaleY', min, max, steps)
                 .name('scale.y')
-                .listen();
+                .listen()
+                .changeFn = event => {
+                    if (target.material.uniforms?.uScale) {
+
+                        target.material.uniforms.uScale.value.y = event.value;
+
+                    }
+                };
 
         }
 

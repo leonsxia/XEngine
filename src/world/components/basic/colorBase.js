@@ -1,4 +1,4 @@
-const basic = '#cccccc';
+const basic = '#ffffff';
 const white = '#ffffff';
 const black = '#000000';
 const yankeesBlue = '#0C2340';

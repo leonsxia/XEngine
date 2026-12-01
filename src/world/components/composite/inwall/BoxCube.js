@@ -129,7 +129,7 @@ class BoxCube extends ObstacleBase {
 
     makeBoxConfig(specs) {
         
-        const { baseSize = this._height, mapRatio, lines = false, transparent = true, noRepeat = false } = this.specs;
+        const { baseSize = this._height, mapRatio, lines = false, transparent = false, noRepeat = false } = this.specs;
          const { roughness = 1, metalness = 0 } = this.specs;
 
         specs.lines = lines;

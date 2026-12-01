@@ -5,7 +5,6 @@ import Panel from './Panel.js';
 
 const RESOLUTION_RATIO = { '0.5x': 0.5, '0.8x': 0.8, '1x': 1, '2x': 2 };
 const SCREEN_ASPECT = { '16:9': Resizer.SIZE.WIDE, '4:3': Resizer.SIZE.NORMAL, 'Full': Resizer.SIZE.FULL };
-const TEXTURE_ANISOTROPY = { '1x': 1, '2x': 2, '4x': 4, '8x': 8, '16x': 16 };
 
 export default class MenuPanel extends Panel {
 
@@ -20,7 +19,7 @@ export default class MenuPanel extends Panel {
         // initialize menu panel
         this.scope.panel_menu = this.guiMaker.addGui({
             title: GUI_CONFIG.PANEL_TITLES.MENU,
-            width: 220,
+            width: 310,
             styles: {
                 left: '0',
                 top: '70px'
@@ -51,7 +50,7 @@ export default class MenuPanel extends Panel {
         this.addToneMappingControls();
 
         // 7. add scene settings
-        this.addSceneSettings();
+        // switch to ScenePanel for scene settings
 
         // 8. add audio settings
         this.addAudioSettings();
@@ -278,47 +277,6 @@ export default class MenuPanel extends Panel {
                 $scene.changeToneExposure.call($scene, value);
 
             });
-
-    }
-
-    /**
-     * 7. add scene settings
-     */
-    addSceneSettings() {
-
-        const { $scope, $scene, folders } = this.domain;
-        folders.folder_scene = $scope.panel_menu.addFolder(GUI_CONFIG.SCENE).close();
-
-        // HDR
-        if ($scope.setup.envHDR?.enabled) {
-            
-            folders.folder_scene_hdr = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_HDR);
-            folders.folder_scene_hdr
-                .add($scene.scene, 'backgroundRotationX', - 184, 180, .01)
-                .listen()
-                .name('HDR.rotX');
-            folders.folder_scene_hdr
-                .add($scene.scene, 'backgroundRotationY', - 180, 180, .01)
-                .listen()
-                .name('HDR.rotY');
-            folders.folder_scene_hdr
-                .add($scene.scene, 'backgroundRotationZ', - 180, 180, .01)
-                .listen()
-                .name('HDR.rotZ');
-            folders.folder_scene_hdr
-                .add($scene.scene, 'backgroundIntensity', 0, 5, .01)
-                .listen()
-                .name('HDR.intensity');
-
-        }
-
-        folders.folder_scene_textures = folders.folder_scene.addFolder(GUI_CONFIG.SCENE_TEXTURE);
-        folders.folder_scene_textures
-            .add({ level: $scene.textureAnisotropy ?? 1 }, 'level')
-            .options(TEXTURE_ANISOTROPY)
-            .name('Anisotropy')
-            .listen()
-            .onChange(value => $scene.changeTextureAnisotropy.call($scene, value, true));
 
     }
 

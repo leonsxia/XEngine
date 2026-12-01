@@ -44,7 +44,7 @@
             "bloomStrength": 0.1,
             "bloomRadius": 0.24
         },
-        "toneMapping": "AgX",
+        "toneMapping": "Filmic",
         "physics": "rapier"
     },
     "players": [
@@ -140,7 +140,7 @@
                     "name": "room1_ambientLight",
                     "display": "Ambient Light",
                     "detail": {
-                        "color": [203, 6, 0],
+                        "color": [215, 161, 0],
                         "intensity": 0.1
                     },
                     "type": "AmbientLight",
@@ -247,7 +247,7 @@
                         "color": [253, 182, 58],
                         "position": [0, 1.04, 0],
                         "scale": [0.3, 0.3, 0.3],
-                        "intensity": 20,
+                        "intensity": 50,
                         "distance": 18,
                         "decay": 2,
                         "bias": -0.001
@@ -266,10 +266,10 @@
                     "name": "room1_pointLight5",
                     "display": "Security Light 2",
                     "detail": {
-                        "color": [101, 51, 240],
+                        "color": [240, 142, 51],
                         "position": [0, 1.04, 0],
                         "scale": [0.3, 0.3, 0.3],
-                        "intensity": 20,
+                        "intensity": 5,
                         "distance": 10,
                         "decay": 2,
                         "bias": -0.00113
@@ -288,10 +288,10 @@
                     "name": "room1_pointLight6",
                     "display": "Security Light 3",
                     "detail": {
-                        "color": [22, 195, 19],
+                        "color": [195, 172, 19],
                         "position": [0, 1.04, 0],
                         "scale": [0.3, 0.3, 0.3],
-                        "intensity": 15,
+                        "intensity": 5,
                         "distance": 10,
                         "decay": 2,
                         "bias": 0.001,
@@ -472,14 +472,31 @@
             "navigationMeshSrc": "MANSION_NAV_MESH",
             "frontMap": "METAL_272",
             "frontNormal": "METAL_272_NORMAL",
-            "backMap": "WOOD_186",
-            "backNormal": "WOOD_186_NORMAL",
+            "backMap": "METAL_168",
+            "backNormal": "METAL_168_NORMAL",
             "leftMap": "WOOD_156",
             "leftNormal": "WOOD_156_NORMAL",
             "rightMap": "WOOD_156",
             "rightNormal": "WOOD_156_NORMAL",
             "roughness": 0.5,
-            "ignoreWalls": [0],
+            "effectMaterial": {
+                "type": "MUTATED_SKIN",
+                "computeTangents": true,
+                "uniforms": {
+                    "uPositionFrequency": 0.362,
+                    "uTimeFrequency": 0.255,
+                    "uStrength": 0.787,
+                    "uWarpPositionFrequency": 2.848,
+                    "uWarpTimeFrequency": 0.29,
+                    "uWarpStrength": 1.117,
+                    "colorA": "#ac7516",
+                    "colorB": "#a20b0b",
+                    "uEffectLevel": 0.628,
+                    "uFadeout": 0.34,
+                    "uDensity": 0.66
+                }
+            },
+            "ignoreWalls": [0, 1],
             "repeatU": 2.8,
             "repeatV": 1.5,
             "repeatModeU": 1000,
@@ -995,7 +1012,24 @@
                     "rightMap": "CONCRETE_128",
                     "rightNormal": "CONCRETE_128_NORMAL",
                     "mapRatio": 1.86,
-                    "roughness": 0.5,
+                    "roughness": 0.937,
+                    "effectMaterial": {
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true,
+                        "uniforms": {
+                            "uPositionFrequency": 2.31,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.139,
+                            "uWarpPositionFrequency": 7.964,
+                            "uWarpTimeFrequency": 0.266,
+                            "uWarpStrength": 0.294,
+                            "colorA": "#541f0d",
+                            "colorB": "#2f5205",
+                            "uEffectLevel": 0.894,
+                            "uFadeout": 0.315,
+                            "uDensity": 0.894
+                        }
+                    },
                     "name": "room1_square_pillar_stairs_entry",
                     "invisibles": [4],
                     "isObstacle": true,
@@ -1125,7 +1159,24 @@
                     "sideMap": "CONCRETE_128",
                     "sideNormal": "CONCRETE_128_NORMAL",
                     "mapRatio": 1.8,
-                    "roughness": 0.5,
+                    "roughness": 0.937,
+                    "effectMaterial": {
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true,
+                        "uniforms": {
+                            "uPositionFrequency": 2.31,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.139,
+                            "uWarpPositionFrequency": 7.964,
+                            "uWarpTimeFrequency": 0.266,
+                            "uWarpStrength": 0.294,
+                            "colorA": "#541f0d",
+                            "colorB": "#2f5205",
+                            "uEffectLevel": 0.894,
+                            "uFadeout": 0.315,
+                            "uDensity": 0.894
+                        }
+                    },
                     "name": "room1_Stairs1",
                     "position": [0, -1.655, 0.41],
                     "rotationY": 0
@@ -1678,6 +1729,24 @@
                     "height": 23,
                     "map": "METAL_274",
                     "normalMap": "METAL_274_NORMAL",
+                    "effectMaterial": {
+                        "name": "ceiling",
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true,
+                        "uniforms": {
+                            "uPositionFrequency": 1.149,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.213,
+                            "uWarpPositionFrequency": 4.237,
+                            "uWarpTimeFrequency": 0.191,
+                            "uWarpStrength": 0.319,
+                            "colorA": "#a75c16",
+                            "colorB": "#2d0101",
+                            "uEffectLevel": 0.553,
+                            "uFadeout": 0.351,
+                            "uDensity": 0.521
+                        }
+                    },
                     "roughness": 0.5,
                     "metalness": 0.18,
                     "name": "room1_ceiling",
@@ -1696,10 +1765,28 @@
                     "type": "CollisionOBBPlane",
                     "width": 23,
                     "height": 7,
-                    "map": "CONCRETE_165",
-                    "normalMap": "CONCRETE_165_NORMAL",
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
                     "roughness": 0.5,
                     "metalness": 0.3,
+                    "effectMaterial": {
+                        "name": "front_wall",
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true,
+                        "uniforms": {
+                            "uPositionFrequency": 0.362,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.362,
+                            "uWarpPositionFrequency": 2.848,
+                            "uWarpTimeFrequency": 0.29,
+                            "uWarpStrength": 0.957,
+                            "colorA": "#8c1212",
+                            "colorB": "#b97809",
+                            "uEffectLevel": 0.628,
+                            "uFadeout": 0.298,
+                            "uDensity": 0.872
+                        }
+                    },
                     "name": "room1_front_wall",
                     "repeatU": 1.3,
                     "repeatV": 1,
@@ -1708,6 +1795,41 @@
                     "receiveShadow": true,
                     "position": [0, 0, 11.5],
                     "rotationY": 3.1416
+                },
+                {
+                    "type": "CollisionOBBPlane",
+                    "width": 23,
+                    "height": 7,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0.3,
+                    "effectMaterial": {
+                        "name": "back_wall",
+                        "type": "MUTATED_SKIN",
+                        "computeTangents": true,
+                        "uniforms": {
+                            "uPositionFrequency": 0.362,
+                            "uTimeFrequency": 0.255,
+                            "uStrength": 0.362,
+                            "uWarpPositionFrequency": 2.848,
+                            "uWarpTimeFrequency": 0.29,
+                            "uWarpStrength": 0.957,
+                            "colorA": "#8c1212",
+                            "colorB": "#b97809",
+                            "uEffectLevel": 0.628,
+                            "uFadeout": 0.298,
+                            "uDensity": 0.872
+                        }
+                    },
+                    "name": "room1_back_wall",
+                    "repeatU": 1.3,
+                    "repeatV": 1,
+                    "repeatModeU": 1002,
+                    "repeatModeV": 1002,
+                    "receiveShadow": true,
+                    "position": [0, 0, -11.5],
+                    "rotationY": 0
                 }
             ],
             "insideWalls": []
