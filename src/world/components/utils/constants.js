@@ -71,6 +71,7 @@ const OBBPLANE = 'OBBPlane';
 const COLLISIONPLANE = 'CollisionPlane';
 const COLLISIONOBBPLANE = 'CollisionOBBPlane';
 const BOX = 'Box';
+const ROUNDED_BOX = 'RoundedBox';
 const SPHERE = 'Sphere';
 const CIRCLE = 'Circle';
 const CYLINDER = 'Cylinder';
@@ -310,6 +311,7 @@ export {
     COLLISIONPLANE,
     COLLISIONOBBPLANE,
     BOX,
+    ROUNDED_BOX,
     SPHERE,
     CIRCLE,
     CYLINDER,

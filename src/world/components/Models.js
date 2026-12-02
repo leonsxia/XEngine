@@ -2,6 +2,7 @@ export * as CubeMaker from './basic/cubeMaker.js';
 export * as SphereMaker from './basic/sphereMaker.js';
 export * as MeshGroup from './basic/meshGroup.js';
 export { Box } from './basic/Box.js';
+export { RoundedBox } from './basic/RoundedBox.js';
 export { Sphere } from './basic/Sphere.js';
 export { Plane } from './basic/Plane.js';
 export { WaterPlane } from './basic/WaterPlane.js';

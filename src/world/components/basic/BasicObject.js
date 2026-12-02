@@ -1,11 +1,12 @@
 import { PlaneGeometry, BoxGeometry, SphereGeometry, CircleGeometry, CylinderGeometry, CapsuleGeometry, MeshPhongMaterial, SRGBColorSpace, Vector3, MeshBasicMaterial, MathUtils, EventDispatcher, Quaternion, MeshStandardMaterial, DoubleSide } from 'three';
 // import { NearestFilter, LinearFilter, NearestMipMapNearestFilter, NearestMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipMapLinearFilter } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createTriangleGeometry, createStairsSideGeometry, createStairsFrontGeometry, createStairsTopGeometry, getTerrainGeometry } from '../utils/geometryHelper';
 import { loadSingleTexture } from '../../systems/resources/helpers/TextureHelper';
 import { white } from './colorBase';
 import { REPEAT_WRAPPING } from '../utils/constants';
-import { PLANE, BOX, SPHERE, CIRCLE, CYLINDER, TRIANGLE, STAIRS_SIDE, STAIRS_FRONT, STAIRS_TOP, WATER_PLANE, TERRAIN, CAPSULE } from '../utils/constants';
+import { PLANE, BOX, ROUNDED_BOX, SPHERE, CIRCLE, CYLINDER, TRIANGLE, STAIRS_SIDE, STAIRS_FRONT, STAIRS_TOP, WATER_PLANE, TERRAIN, CAPSULE } from '../utils/constants';
 import EffectMaterials from '../effects/EffectMaterials';
 
 const _v1 = new Vector3();
@@ -38,37 +39,43 @@ class BasicObject extends EventDispatcher {
             case PLANE:
             case WATER_PLANE:
                 {
-                    const { width, height } = specs;
+                    const { width = 1, height = 1 } = specs;
                     this.geometry = new PlaneGeometry(width, height);
                 }
                 break;
             case BOX:
                 {
-                    const { size: { width, height, depth } } = specs;
+                    const { size: { width = 1, height = 1, depth = 1 } } = specs;
                     this.geometry = new BoxGeometry(width, height, depth);
+                }
+                break;
+            case ROUNDED_BOX:
+                {
+                    const { size: { width = 1, height = 1, depth = 1, beval = 2, radius = .1 } } = specs;
+                    this.geometry = new RoundedBoxGeometry(width, height, depth, beval, radius);
                 }
                 break;
             case SPHERE:
                 {
-                    const { size: { radius, widthSegments, heightSegments } } = specs;
+                    const { size: { radius = 1, widthSegments = 32, heightSegments = 16 } } = specs;
                     this.geometry = new SphereGeometry(radius, widthSegments, heightSegments);
                 }
                 break;
             case CIRCLE:
                 {
-                    const { radius, segments } = specs;
+                    const { radius = 1, segments = 32 } = specs;
                     this.geometry = new CircleGeometry(radius, segments);
                 }
                 break;
             case CYLINDER:
                 {
-                    const { radius, height, segments } = specs;
+                    const { radius = 1, height = 1, segments = 32 } = specs;
                     this.geometry = new CylinderGeometry(radius, radius, height, segments);
                 }
                 break;
             case TRIANGLE:
                 {
-                    const { width, height, leftHanded } = specs;
+                    const { width = 1, height = 1, leftHanded = true } = specs;
                     this.geometry = createTriangleGeometry(width, height, leftHanded);
                 }
                 break;

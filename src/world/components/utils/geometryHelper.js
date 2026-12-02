@@ -65,7 +65,7 @@ function createPlaneGeometry(width, height) {
 
 }
 
-function createTriangleGeometry(width, height, leftHanded = true) {
+function createTriangleGeometry(width = 1, height = 1, leftHanded = true) {
 
     const width_half = width * .5;
     const height_half = height * .5;

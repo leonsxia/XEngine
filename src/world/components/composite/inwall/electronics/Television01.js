@@ -1,6 +1,6 @@
 import { Object3D, Vector3 } from 'three';
 import { createOBBBox } from '../../../physics/collisionHelper';
-import { GLTFModel, CollisionBox, Box, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, CollisionBox, RoundedBox, GeometryDesc, MeshDesc } from '../../../Models';
 import { TVNoise } from '../../../basic/colorBase';
 import { LightingObjectBase } from '../lighting/LightingObjectBase';
 import { BOX_GEOMETRY } from '../../../utils/constants';
@@ -13,11 +13,11 @@ class Television01 extends LightingObjectBase {
     _height = .456;
     _depth = .464;
 
-    _screenWidth = .36;
+    _screenWidth = .364;
     _screenHeight = .28;
     _screenDepth = .04;
 
-    _screenX = -.068;
+    _screenX = - 0.066;
     _screenY = .03;
     _screenZ = .196;
     _targetZ = 1;
@@ -35,7 +35,7 @@ class Television01 extends LightingObjectBase {
         const { name, scale = [1, 1, 1], lines = false } = specs;
         const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
-        const { bloomTransparency = .5, bloomIntensity = 10 } = specs;
+        const { bloomTransparency = 1, bloomIntensity = 3 } = specs;
 
         this._scale = new Array(...scale);
 
@@ -46,7 +46,7 @@ class Television01 extends LightingObjectBase {
 
         const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
 
-        const bloomScreenSpecs = { name: `${name}_screen`, size: { width: this._screenWidth, height: this._screenHeight, depth: this._screenDepth }, color: TVNoise, transparent: true };
+        const bloomScreenSpecs = { name: `${name}_screen`, size: { width: this._screenWidth, height: this._screenHeight, depth: this._screenDepth, beval: 3, radius: 0.01 }, color: TVNoise, transparent: true };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -71,7 +71,7 @@ class Television01 extends LightingObjectBase {
         }
 
         // bloom object
-        const bloomScreen = this._bloomScreen = new Box(bloomScreenSpecs);
+        const bloomScreen = this._bloomScreen = new RoundedBox(bloomScreenSpecs);
         this.bloomObjects = [bloomScreen];
         this.setBloomObjectsFather();
         this.setBloomObjectsTransparent(bloomTransparency);
