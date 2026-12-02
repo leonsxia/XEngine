@@ -161,7 +161,7 @@ class InspectorCamera {
 
     }
 
-    updateCamera(area, delta) {
+    updateCamera(area, delta = 0) {
 
         const { box, cameraPosition, cameraTarget } = area;
         let { dampingSpeed } = area;
