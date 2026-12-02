@@ -323,9 +323,9 @@
                     "display": "TV Spot Light",
                     "detail": {
                         "color": [
-                            117,
-                            255,
-                            170
+                            60,
+                            203,
+                            58
                         ],
                         "position": [
                             0,
@@ -862,6 +862,24 @@
             "rightMap": "CONCRETE_132",
             "rightNormal": "CONCRETE_132_NORMAL",
             "mapRatio": 1.5,
+            "effectMaterial": {
+                "type": "MUTATED_SKIN",
+                "computeTangents": true,
+                "roughness": 0.832,
+                "uniforms": {
+                    "uPositionFrequency": 0.308,
+                    "uTimeFrequency": 0.255,
+                    "uStrength": 0.657,
+                    "uWarpPositionFrequency": 1.568,
+                    "uWarpTimeFrequency": 0.29,
+                    "uWarpStrength": 1.036,
+                    "colorA": "#94481e",
+                    "colorB": "#940a0a",
+                    "uEffectLevel": 0.851,
+                    "uFadeout": 0.039,
+                    "uDensity": 0.935
+                }
+            },
             "name": "room1",
             "showArrow": false,
             "enableWallOBBs": false,
@@ -999,7 +1017,10 @@
                     ],
                     "rotationY": 3.8397,
                     "canBeIgnored": true,
-                    "transparent": false
+                    "transparent": false,
+                    "effectMaterial": {
+                        "map": "WES_CRUEL_MELODY"
+                    }
                 },
                 {
                     "type": "HexCylinderPillar",

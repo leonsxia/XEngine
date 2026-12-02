@@ -1,9 +1,11 @@
 import { Object3D, Vector3 } from 'three';
 import { createOBBBox } from '../../../physics/collisionHelper';
 import { GLTFModel, CollisionBox, RoundedBox, GeometryDesc, MeshDesc } from '../../../Models';
-import { TVNoise } from '../../../basic/colorBase';
+import { TVNoise, colorArr } from '../../../basic/colorBase';
 import { LightingObjectBase } from '../lighting/LightingObjectBase';
 import { BOX_GEOMETRY } from '../../../utils/constants';
+import { EffectMaterialTypes } from '../../../effects/EffectMaterials'
+import { loadedTextures } from '../../../../systems/resources/helpers/TextureHelper';
 
 const GLTF_SRC = 'in_room/electronics/Television_01_1k/Television_01_1k.gltf';
 
@@ -34,8 +36,7 @@ class Television01 extends LightingObjectBase {
 
         const { name, scale = [1, 1, 1], lines = false } = specs;
         const { showArrow = false } = specs;
-        const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
-        const { bloomTransparency = 1, bloomIntensity = 3 } = specs;
+        const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;        
 
         this._scale = new Array(...scale);
 
@@ -46,7 +47,7 @@ class Television01 extends LightingObjectBase {
 
         const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
 
-        const bloomScreenSpecs = { name: `${name}_screen`, size: { width: this._screenWidth, height: this._screenHeight, depth: this._screenDepth, beval: 3, radius: 0.01 }, color: TVNoise, transparent: true };
+        
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -70,25 +71,7 @@ class Television01 extends LightingObjectBase {
 
         }
 
-        // bloom object
-        const bloomScreen = this._bloomScreen = new RoundedBox(bloomScreenSpecs);
-        this.bloomObjects = [bloomScreen];
-        this.setBloomObjectsFather();
-        this.setBloomObjectsTransparent(bloomTransparency);
-        this.setBloomObjectsLayers();
-        this.setBloomObjectsVisible(false);
-        this.addBloomObjects();
-        this.setLightingMap('screen', {
-            bloomObject: bloomScreen,
-            intensity: 0,
-            bloomIntensity,
-            lightObject: null,
-            position: new Vector3(this._screenX, this._screenY, this._screenZ),
-            currentPosition: new Vector3(),
-            target: new Vector3(this._screenX, this._screenY, this._targetZ + this._screenZ),
-            currentTarget: new Vector3(),
-            targetObject: new Object3D()
-        });
+        this.setBloomObject();
 
         this.update(false, false);
 
@@ -104,6 +87,70 @@ class Television01 extends LightingObjectBase {
 
         this.setPickLayers();
         this.setCanBeIgnored();
+
+    }
+
+    setBloomObject() {
+
+        const { name } = this.specs;
+        const effectMaterial = this.specs.effectMaterial || {};        
+        const bloomIntensity = this.specs.bloomIntensity ?? (effectMaterial.emissiveIntensity || 3.5);
+
+        effectMaterial.type = EffectMaterialTypes.GlitchNoiseMaterial;
+        effectMaterial.name = `tv_screen_material`;
+
+        if (effectMaterial.map)
+            effectMaterial.map = loadedTextures[effectMaterial.map];
+
+        const bloomScreenSpecs = {
+            name: `${name}_screen`,
+            size: {
+                width: this._screenWidth, height: this._screenHeight, depth: this._screenDepth, beval: 3, radius: 0.01
+            },
+            color: TVNoise,
+            transparent: true,
+            effectMaterial
+        };
+
+        this.specs.effectMaterial = effectMaterial;
+
+        // bloom object
+        const bloomType = 'screen';
+        const bloomScreen = this._bloomScreen = new RoundedBox(bloomScreenSpecs);
+        this.bloomObjects = [bloomScreen];
+        this.setBloomObjectsFather();
+        this.setBloomObjectsLayers();
+        this.setBloomObjectsVisible(false);
+        this.addBloomObjects();
+        this.setLightingMap(bloomType, {
+            bloomObject: bloomScreen,
+            intensity: 0,
+            bloomIntensity,
+            lightObject: null,
+            position: new Vector3(this._screenX, this._screenY, this._screenZ),
+            currentPosition: new Vector3(),
+            target: new Vector3(this._screenX, this._screenY, this._targetZ + this._screenZ),
+            currentTarget: new Vector3(),
+            targetObject: new Object3D()
+        });
+
+        bloomScreen.material.wrapper.on('glitchNoiseMaterial.colorChanged', color => {
+
+            const { light, detail } = this.lightingMap.get(bloomType).lightObject;
+            light.color.set(color);
+            detail.color = colorArr(light.color);
+
+        });
+
+        this.on('customMaterial.changed', bloomObject => {
+
+            const { light } = this.lightingMap.get(bloomType).lightObject;
+            bloomObject.material.wrapper.props.color = `#${light.color.getHexString()}`;
+            bloomObject.material.color.set(light.color);
+
+        });
+
+        this.effectMaterials.push(bloomScreen.material);
 
     }
 
@@ -136,6 +183,14 @@ class Television01 extends LightingObjectBase {
             this.updateOBBs();
 
         }
+
+        this.updateEffectMaterials();
+
+    }
+
+    updateEffectMaterials() {
+
+        this._bloomScreen.material.uniforms.uScale.value.set(this._screenWidth * this.scale[0], this._screenHeight * this.scale[1]);
 
     }
 

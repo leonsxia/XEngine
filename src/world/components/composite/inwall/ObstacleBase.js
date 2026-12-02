@@ -8,6 +8,7 @@ import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
 import { GeometryDesc, MeshDesc } from '../../Models';
 import { GLOBALS } from '../../../systems/globals';
+import { EffectMaterialTypes } from '../../effects/EffectMaterials';
 
 const frontTriggerLayer = new Layers();
 const backTriggerLayer = new Layers();
@@ -93,6 +94,8 @@ class ObstacleBase extends ObstacleMoveable {
     rays = [];
 
     specs;
+
+    effectMaterials = [];
 
     #logger = new Logger(DEBUG, 'ObstacleBase')
 
@@ -735,6 +738,32 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
+    get hasEffectMaterials() {
+
+        return this.specs.effectMaterial !== undefined;
+
+    }
+
+    // can be implemented by children
+    setEffectMaterials() {
+
+        for (const wall of this.walls) {
+
+            if (wall.material.isEffectMaterial) this.effectMaterials.push(wall.material);
+
+        }
+
+        for (const topBottom of this.topOBBs.concat(this.bottomOBBs, this.tops, this.bottoms)) {
+
+            if (topBottom.material.isEffectMaterial) this.effectMaterials.push(topBottom.material);
+
+        }
+
+    }
+
+    // can be implemented by children
+    updateEffectMaterials() {}
+
     setPlaneVisible(show) {
 
         this.walls.forEach(w => w.visible = show);
@@ -759,9 +788,10 @@ class ObstacleBase extends ObstacleMoveable {
 
     makePlaneConfig(specs) {
         
-        const { height } = specs;
+        const { height, matName, customMat = false, map, normalMap } = specs;
         const { baseSize = height, mapRatio, lines = false, transparent = false, noRepeat = false } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
+        const { effectMaterial } = this.specs;
 
         specs.lines = lines;
         specs.mapRatio = mapRatio;
@@ -770,6 +800,23 @@ class ObstacleBase extends ObstacleMoveable {
         specs.noRepeat = noRepeat;
         specs.roughness = roughness;
         specs.metalness = metalness;
+
+        if (customMat && effectMaterial) {
+
+            if (effectMaterial.type === EffectMaterialTypes.MutatedSkinMaterial && map && normalMap) {
+
+                specs.effectMaterial = Object.assign(
+                    {
+                        name: matName,
+                        roughness,
+                        metalness
+                    },
+                    effectMaterial
+                );
+
+            }
+
+        }
 
         return specs;
 
@@ -1139,6 +1186,19 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.updateOBBs();
         this.updateRay(false);
+
+    }
+
+    /**
+     * tick can be inherited and implemented by children
+     */
+    tick(delta, elapsed) {
+
+        for (const effectMaterial of this.effectMaterials) {
+
+            effectMaterial.wrapper.tick(delta, elapsed);
+
+        }
 
     }
 

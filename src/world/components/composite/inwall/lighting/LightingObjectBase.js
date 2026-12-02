@@ -112,6 +112,9 @@ class LightingObjectBase extends ObstacleBase {
         if (isBloomObject(bloomObject)) {
 
             bloomObject.material.color.copy(light.color);
+            
+            if (bloomObject.material.isEffectMaterial)
+                    this.trigger('customMaterial.changed', bloomObject);
 
         }
 
@@ -296,6 +299,9 @@ class LightingObjectBase extends ObstacleBase {
             if (isBloomObject(bloomObj)) {
 
                 bloomObj.material.color.copy(light.color);
+
+                if (bloomObj.material.isEffectMaterial)
+                    this.trigger('customMaterial.changed', bloomObj);
 
             };
 

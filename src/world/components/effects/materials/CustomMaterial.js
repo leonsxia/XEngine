@@ -1,6 +1,7 @@
 import { MeshStandardMaterial } from 'three';
+import EventEmitter from '../../../systems/EventEmitter';
 
-export default class CustomMaterial {
+export default class CustomMaterial extends EventEmitter {
 
     isCustomMaterial = true;
 
@@ -11,6 +12,8 @@ export default class CustomMaterial {
     _levelScale = 1;
 
     constructor(specs) {
+
+        super();
 
         this.specs = specs;
         this.name = specs.name;

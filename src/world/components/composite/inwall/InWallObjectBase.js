@@ -146,16 +146,20 @@ class InWallObjectBase {
         specs.roughness = roughness;
         specs.metalness = metalness;
 
-        if (customMat && effectMaterial && effectMaterial.type === EffectMaterialTypes.MutatedSkinMaterial && map && normalMap) {
+        if (customMat && effectMaterial) {
 
-            specs.effectMaterial = Object.assign(
-                {
-                    name: matName,
-                    roughness,
-                    metalness
-                },
-                effectMaterial
-            );
+            if (effectMaterial.type === EffectMaterialTypes.MutatedSkinMaterial && map && normalMap) {
+
+                specs.effectMaterial = Object.assign(
+                    {
+                        name: matName,
+                        roughness,
+                        metalness
+                    },
+                    effectMaterial
+                );
+
+            }
 
         }
 

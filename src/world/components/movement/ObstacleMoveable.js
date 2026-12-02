@@ -1,10 +1,11 @@
 import { animate, spring } from 'animejs';
 import { Matrix4, Vector3 } from 'three';
+import EventEmitter from '../../systems/EventEmitter';
 
 const _m1 = new Matrix4();
 const _v1 = new Vector3();
 
-class ObstacleMoveable {
+class ObstacleMoveable extends EventEmitter {
 
     #movingLeft = false;
     #movingRight = false;
@@ -35,7 +36,11 @@ class ObstacleMoveable {
     inWaterAnimateBegin = false;
     inWaterAnimateEnd = false;
 
-    constructor() {}
+    constructor() {
+
+        super();
+
+    }
 
     get isMovingForward() {
 

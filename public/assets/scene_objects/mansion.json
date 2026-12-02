@@ -313,7 +313,7 @@
                     "name": "room1_spotLight1",
                     "display": "TV Spot Light",
                     "detail": {
-                        "color": [201, 236, 253],
+                        "color": [201, 89, 89],
                         "position": [0, 0, 0],
                         "target": [0, 0, 0],
                         "intensity": 13,
@@ -730,8 +730,8 @@
                     "color": "#dddddd",
                     "position": [-9.77, 0.44, -7.85],
                     "rotation": [0, 0, 0],
-                    "cameraPosition": [-5.72, 2.76, -10.64],
-                    "cameraTarget": [-9.52, 1.17, -8.98]
+                    "cameraPosition": [-11.24, 2.5, -11.07],
+                    "cameraTarget": [-2.93, -1.09, -2.61]
                 },
                 {
                     "name": "2nd_floor_center_back_side_left",
@@ -1434,7 +1434,14 @@
                     "isObstacle": true,
                     "position": [-7.87, 1.4155167579650882, -7.87],
                     "rotationY": 3.8397,
-                    "physics": { "mass": 50, "friction": 1 }
+                    "physics": { "mass": 50, "friction": 1 },
+                    "effectMaterial": {
+                        "map": "PORTRAIT_1",
+                        "emissiveIntensity": 8.07,
+                        "uniforms": {
+                            "uNoiseScale": 240
+                        }
+                    }
                 },
 
                 {

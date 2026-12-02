@@ -1,5 +1,5 @@
 import { 
-    Box, BoxCube, CylinderPillar, HexCylinderPillar, LWall, Plane, Slope, Stairs, SquarePillar, Sphere,
+    Box, RoundedBox, BoxCube, CylinderPillar, HexCylinderPillar, LWall, Plane, Slope, Stairs, SquarePillar, Sphere,
     ModernCeilingLamp01, SecurityLight, Television01, 
     FancyPictureFrame01, 
     RoundWoodenTable,  VintageGrandfatherClock, WoodenPicnicTable, 
@@ -403,6 +403,7 @@ function isRapierObject(object) {
 function isBloomObject(object) {
 
     if (object instanceof Box ||
+        object instanceof RoundedBox ||
         object instanceof Plane ||
         object instanceof Sphere
     ) {

@@ -1,10 +1,8 @@
-import { NoColorSpace, SRGBColorSpace, Uniform, Vector3 } from 'three';
+import { MeshPhysicalMaterial, Color, NoColorSpace, SRGBColorSpace, Uniform, Vector3 } from 'three';
 import CustomShaderMaterial from 'three-custom-shader-material/vanilla';
 import CustomMaterial from './CustomMaterial';
 import vertexShader from '../shaders/customMaterial/mutatedSkin/vertex.glsl';
 import fragmentShader from '../shaders/customMaterial/mutatedSkin/fragment.glsl';
-import { Color } from 'three';
-import { MeshPhysicalMaterial } from 'three';
 
 export default class MutatedSkinMaterial extends CustomMaterial {
 
@@ -19,9 +17,11 @@ export default class MutatedSkinMaterial extends CustomMaterial {
     setMaterialProps() {
 
         const { colorA = '#e6b084', colorB = '#f40b0b' } = this.specs.uniforms ?? {};
+        const { color = '#ffffff' } = this.specs ?? {};
         this.props = {
             colorA,
-            colorB
+            colorB,
+            color
         };
 
     }
@@ -64,7 +64,6 @@ export default class MutatedSkinMaterial extends CustomMaterial {
     setInstance() {
 
         const {
-            color = '#ffffff', 
             map, normalMap, aoMap, roughnessMap, metalnessMap,
             metalness = 0, roughness = 0.5, 
             transmission = 0, ior = 1.519, thickness = 2.257, transparent = false
@@ -79,7 +78,7 @@ export default class MutatedSkinMaterial extends CustomMaterial {
             // MeshPhysicalMaterial
             metalness,
             roughness,
-            color,
+            color: this.props.color,
             transmission,
             ior,
             thickness,
@@ -132,7 +131,7 @@ export default class MutatedSkinMaterial extends CustomMaterial {
     setGui(parentFolder) {
 
         const folder = parentFolder.addFolder(this.name).close();
-        folder.addColor(this.instance, 'color').listen();
+        folder.addColor(this.props, 'color').listen().changeFn = event => this.instance.color.set(event.value);
         folder.add(this.instance, 'roughness', 0, 1, .001).listen();
         folder.add(this.instance, 'metalness', 0, 1, .001).listen();
         folder.add(this.uniforms.uPositionFrequency, 'value', 0, 15, .001).name('uPositionFrequency').listen();
