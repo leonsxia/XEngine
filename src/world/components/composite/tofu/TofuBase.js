@@ -1092,18 +1092,21 @@ class TofuBase extends Moveable2D {
                 break;
 
         }
+        const navigationLength = this.height * TERRAIN_RAY_LENGTH;
 
         this.leftRay.far = length;
         this.rightRay.far = length;
         this.backLeftRay.far = length;
         this.backRightRay.far = length;
         this.centerRay.far = length;
+        this.navigationRay.far = navigationLength;
 
         this.leftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.rightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.backLeftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.backRightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.centerArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
+        this.navigationArrow.setLength(navigationLength, HEAD_LENGTH, HEAD_WIDTH);
 
         return this;
 
@@ -1307,6 +1310,7 @@ class TofuBase extends Moveable2D {
         this._cachedDepth = this.#d * this.group.scale.z;
 
         this.rapierContainer.scale = this.group.scale;
+        this.updateRayLength();
 
     }
 

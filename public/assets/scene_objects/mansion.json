@@ -113,6 +113,27 @@
             "showBS": false,
             "variant": "standard",
             "ignoreInSightObstacles": true
+        },
+        {
+            "name": "blackWidhow1",
+            "type": "BlackWidow",
+            "src": "BLACK_WIDOW",
+            "currentRoom": "room1",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1.7, 1.7, 1.7],
+            "position": [-9.23, 4.9, 9.23],
+            "rotation": [0, 3.1416, 0],
+            "isActive": true,
+            "sovRadius": 15,
+            "showBS": false,
+            "variant": "descendant",
+            "vel": 0.8,
+            "rotateR": 0.6,
+            "characterControllerSettings": {
+                "autoStepMaxHeight": 0.5
+            },
+            "ignoreInSightObstacles": true
         }
     ],
     "lights": [

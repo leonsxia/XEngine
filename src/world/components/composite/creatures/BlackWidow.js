@@ -100,6 +100,7 @@ class BlackWidow extends CreatureBase {
         const { HPMax = 80 } = specs;
         const { characterControllerSettings } = specs;
         const { physics = {} } = specs;
+        const { ignoreInSightObstacles = false } = specs;
         let width, width2, depth, depth2, height;
         let gltfScale, offsetY;
 
@@ -127,7 +128,8 @@ class BlackWidow extends CreatureBase {
             typeMapping,
             createDefaultBoundingObjects,
             HPMax,
-            characterControllerSettings, physics
+            characterControllerSettings, physics,
+            ignoreInSightObstacles
         };
 
         super(setup);
