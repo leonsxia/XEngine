@@ -37,8 +37,7 @@ void main()
 
     // noise glitch
     float noiseScale = uNoiseScale;
-    float noiseGlitchFrequency = 1.0 / uNoiseGlitchFrequency;
-    float random = random2D(vec2(floor(uTime / noiseGlitchFrequency)));
+    float random = random2D(vec2(floor(uTime * uNoiseGlitchFrequency)));
     vec2 gridUv = vec2(floor((vUv.x * uScale.x + random) * noiseScale) / noiseScale, floor((vUv.y * uScale.y + random) * noiseScale) / noiseScale);
     float noiseStrength = random2D(gridUv);
     noiseStrength *= uNoiseStrength;
