@@ -166,7 +166,7 @@ export default class GltfHelper extends Resource {
 
     }
 
-     setLoaders() {
+    setLoaders() {
 
         this.loaders = {
             gltfLoader: worldGLTFLoader
