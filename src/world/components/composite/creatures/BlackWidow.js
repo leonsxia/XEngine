@@ -50,7 +50,8 @@ const BLACK_WIDOW_TYPES_MAPPING = {
             damageRange: .65,
             damageRadius: Math.PI * 2,
             ammo: new Ammo({ isMeleeWeapon: true, damage: 20, offset0: - 5, offset1: 5 }),
-            isDefault: true
+            isDefault: true,
+            soundFire: SOUND_NAMES.CLAW_ATTACK
         }),
         gltfScale: [.4, .4, .4],
         // offset: [0, -0.925, 0]
@@ -78,7 +79,8 @@ const BLACK_WIDOW_TYPES_MAPPING = {
             damageRange: .45,
             damageRadius: Math.PI * 2,
             ammo: new Ammo({ isMeleeWeapon: true, damage: 8, offset0: - 5, offset1: 3 }),
-            isDefault: true
+            isDefault: true,
+            soundFire: SOUND_NAMES.CLAW_ATTACK
         }),
         gltfScale: [.2, .2,.2],
         offset: [0, -1.85, 0]
