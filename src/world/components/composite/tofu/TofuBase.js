@@ -1112,9 +1112,14 @@ class TofuBase extends Moveable2D {
 
     }
 
-    updateOBB() {
+    updateOBB(needUpdateMatrixWorld = true) {
 
-        this.group.updateWorldMatrix(true, false);
+        if (needUpdateMatrixWorld) {
+
+            this.group.updateWorldMatrix(true, false);
+
+        }
+
         this.boundingBoxMesh.updateMatrixWorld();
         this.pushingOBBBoxMesh.updateMatrixWorld();
 
@@ -1211,7 +1216,8 @@ class TofuBase extends Moveable2D {
 
     updateAccessories(needUpdateMatrixWorld = true) {
         
-        this.updateOBB(needUpdateMatrixWorld);
+        this.group.updateWorldMatrix(true, needUpdateMatrixWorld);
+        this.updateOBB(false);
         this.updateRay(false);
         this.updateWalls(false);
         this.updateBoundingFaces(false);
