@@ -33,6 +33,7 @@ export default class GlitchNoiseMaterial extends CustomMaterial {
             uStripesGlitchFalloff = 1,
             uStripesStrength = 1,
             uStripesFlowSpeedY = 0.5,
+            uStripesFrequency = 0.5,
             uStripesSegments = 4,
             uStripesSharpness = 2,
             uNoiseScale = 130,
@@ -49,6 +50,7 @@ export default class GlitchNoiseMaterial extends CustomMaterial {
             uStripesGlitchFalloff: new Uniform(uStripesGlitchFalloff),
             uStripesStrength: new Uniform(uStripesStrength),
             uStripesFlowSpeedY: new Uniform(uStripesFlowSpeedY),
+            uStripesFrequency: new Uniform(uStripesFrequency),
             uStripesSegments: new Uniform(uStripesSegments),
             uStripesSharpness: new Uniform(uStripesSharpness),
             uNoiseScale: new Uniform(uNoiseScale),
@@ -118,31 +120,35 @@ export default class GlitchNoiseMaterial extends CustomMaterial {
             .listen();
 
         folder.add(this.instance.uniforms.uStripesFlowSpeedY, 'value', 0, 1, .001)
-            .name('stripesFlowSpeedY')
-            .listen()
+            .name('uStripesFlowSpeedY')
+            .listen();
+
+        folder.add(this.instance.uniforms.uStripesFrequency, 'value', 0, 2, .01)
+            .name('uStripesFrequency')
+            .listen();
 
         folder.add(this.instance.uniforms.uStripesSegments, 'value', 1, 25, 1)
-            .name('stripesSegments')
+            .name('uStripesSegments')
             .listen();
 
         folder.add(this.instance.uniforms.uStripesSharpness, 'value', 1, 5, .01)
-            .name('stripesSharpness')
+            .name('uStripesSharpness')
             .listen();
 
         folder.add(this.instance.uniforms.uNoiseScale, 'value', 1, 500, 1)
-            .name('noiseScale')
+            .name('uNoiseScale')
             .listen();
 
         folder.add(this.instance.uniforms.uNoiseGlitchFrequency, 'value', 1, 500, 1)
-            .name('noiseGlitchFrequency')
+            .name('uNoiseGlitchFrequency')
             .listen();
 
         folder.add(this.instance.uniforms.uNoiseStrength, 'value', 0, 1, .01)
-            .name('noiseStrength')
+            .name('uNoiseStrength')
             .listen();
 
         folder.add(this.instance.uniforms.uThreshold, 'value', 0, 1, .01)
-            .name('threshold')
+            .name('uThreshold')
             .listen();
 
         folder.add(this.instance, 'emissiveIntensity', 0, 20, .01)
