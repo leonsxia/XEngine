@@ -16,8 +16,14 @@ export default class MutatedSkinMaterial extends CustomMaterial {
 
     setMaterialProps() {
 
-        const { colorA = '#e6b084', colorB = '#f40b0b' } = this.specs.uniforms ?? {};
-        const { color = '#ffffff' } = this.specs ?? {};
+        const {
+            color = '#ffffff',
+            uniforms: {
+                colorA = '#e6b084',
+                colorB = '#f40b0b'
+            } = {}
+        } = this.specs;
+
         this.props = {
             colorA,
             colorB,
