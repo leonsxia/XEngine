@@ -181,6 +181,7 @@ class TofuBase extends Moveable2D {
         const { enableDefaultCBox = false } = specs;
         const { needAimRay = true, needFocusRay = false, focusHeight = 0, attackHeightRange = [- height * .5, height * .5] } = specs;
         const { ignoreInSightObstacles = false } = specs;
+        const { enableTofuMeshes = true } = specs;
 
         this._size = { width, width2, depth, depth2, height, sovRadius };
         this._collisionSize = collisionSize;
@@ -214,39 +215,48 @@ class TofuBase extends Moveable2D {
         this.group = new Group();
         this.group.isTofu = true;
         this.group.father = this;
-        this.meshes = createMeshes(this._size);
+        this.group.name = name;
         this.boundingFaceGroup = new Group();
+        this.boundingFaceGroup.name = `${name}-bounding-face-group`;
         this.group.add(this.boundingFaceGroup);
 
+        // default collision box
         if (enableDefaultCBox) {
 
             this.createCollisionBox();
 
         }
 
-        const {
-            body, slotLeft, slotRight
-        } = this.meshes;
+        // tofu meshes
+        if (enableTofuMeshes) {
 
-        this.enablePickLayers(body, slotLeft, slotRight);
+            this.meshes = createMeshes(this._size);
+            const {
+                body, slotLeft, slotRight
+            } = this.meshes;
 
-        this.group.add(
-            body, slotLeft, slotRight
-        ).name = name;
+            this.enablePickLayers(body, slotLeft, slotRight);
 
-        this.bodyMesh = body;
-        this.slotMeshes = [slotLeft, slotRight];
+            this.group.add(
+                body, slotLeft, slotRight
+            );
 
+            this.bodyMesh = body;
+            this.slotMeshes = [slotLeft, slotRight];
+
+        }
+
+        // default bounding box & faces
         if (createDefaultBoundingObjects) {
 
             this.boundingObjects = createDefaultBoundingObjectMeshes(this._size);
             const {
                 bbObjects: {
-                boundingBox, boundingBoxWire,
-                frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace,
-                frontBoundingFace2, backBoundingFace2, leftBoundingFace2, rightBoundingFace2
-            },
-            pushingOBBBox
+                    boundingBox, boundingBoxWire,
+                    frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace,
+                    frontBoundingFace2, backBoundingFace2, leftBoundingFace2, rightBoundingFace2
+                },
+                pushingOBBBox
             } = this.boundingObjects;
 
             this.group.add(
@@ -263,10 +273,12 @@ class TofuBase extends Moveable2D {
             
         }
 
+        // sight of view bounding sphere
         const { sovSphere } = createSovBoundingSphereMesh(this._size);
         this.group.add(sovSphere);
         this.sovBoundingSphereMesh = sovSphere;
 
+        // inner sizes
         this.#w = width;
         this.#d = depth;
         this.#h = height;
@@ -784,7 +796,6 @@ class TofuBase extends Moveable2D {
         this.slotMeshes.forEach(slot => {
             
             slot.visible = show;
-            
             this.enablePickLayers(slot);
         
         });
@@ -1215,8 +1226,7 @@ class TofuBase extends Moveable2D {
 
     updateAccessories(needUpdateMatrixWorld = true) {
         
-        this.group.updateWorldMatrix(true, needUpdateMatrixWorld);
-        this.updateOBB(false);
+        this.updateOBB(needUpdateMatrixWorld);
         this.updateRay(false);
         this.updateWalls(false);
         this.updateBoundingFaces(false);

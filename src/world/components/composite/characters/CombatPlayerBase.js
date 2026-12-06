@@ -63,7 +63,7 @@ class CombatPlayerBase extends CustomizedCombatTofu {
         const { soundSetting } = specs;
         const { scale = [1, 1, 1], gltfScale = [1, 1, 1] } = specs;
         const { isActive = true, showBS = false } = specs;
-        const { createDefaultBoundingObjects = true, enableCollision = true } = specs;
+        const { createDefaultBoundingObjects = true, enableCollision = true, enableTofuMeshes = false } = specs;
         const { weaponActionMapping = {}, initialWeaponType, weapons = [] } = specs;
         const { HPMax = 100 } = specs;
 
@@ -71,7 +71,7 @@ class CombatPlayerBase extends CustomizedCombatTofu {
             name, 
             size: { width, width2, depth, depth2, height, sovRadius }, collisionSize, 
             rotateR, vel, turnbackVel, velEnlarge, rotateREnlarge, aimVel, aimTime,
-            createDefaultBoundingObjects, enableCollision,
+            createDefaultBoundingObjects, enableCollision, enableTofuMeshes,
             weaponActionMapping, initialWeaponType, weapons,
             HPMax
         });
@@ -1599,7 +1599,7 @@ class CombatPlayerBase extends CustomizedCombatTofu {
                 } else if (this._delta >= attackStartInterval && this._delta <= attackEndInterval) {
 
                     // this.#weaponLogger.log(`melee attack on: ${this._i}`);
-                    this._meleeWeapon.hittingBox.updateOBB(false);
+                    this._meleeWeapon.hittingBox.updateOBB();
 
                     const on = [];
                     const intersects = this.checkAimRayIntersect(aimObjects);

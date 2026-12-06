@@ -272,7 +272,7 @@ class SoldierFemale extends CombatPlayerBase {
 
         super(setup);
         
-        this.showTofu(false);
+        // this.showTofu(false);
 
     }
 

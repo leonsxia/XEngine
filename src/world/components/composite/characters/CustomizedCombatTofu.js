@@ -212,7 +212,7 @@ class CustomizedCombatTofu extends Tofu {
                 if (!size) return;
 
                 const { width, depth, height } = size;
-                const specs = { width, depth, height, showBB: false, showBBW: false };
+                const specs = { width, depth, height, showBB: false, showBBW: false, name: `${typeMapping.name}_${nick}` };
                 bboxes.set(nick, createBoundingBox(specs));
 
             };

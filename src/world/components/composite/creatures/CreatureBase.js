@@ -51,7 +51,7 @@ class CreatureBase extends CustomizedCreatureTofu {
         const { soundSetting } = specs;
         const { scale = [1, 1, 1], gltfScale = [1, 1, 1] } = specs;
         const { isActive = true, showBS = false, enableCollision = true, typeMapping = {} } = specs;
-        const { createDefaultBoundingObjects = true } = specs;
+        const { createDefaultBoundingObjects = true, enableTofuMeshes = false } = specs;
         const { HPMax = 100 } = specs;
         const { needAimRay = false, needFocusRay = true, focusHeight = 0, attackHeightRange = [- height * .5, height * .5] } = specs;
         const { ignoreInSightObstacles = false } = specs;
@@ -65,7 +65,8 @@ class CreatureBase extends CustomizedCreatureTofu {
             HPMax, needAimRay, needFocusRay, focusHeight, 
             attackHeightRange,
             ignoreInSightObstacles,
-            enablePathHelper
+            enablePathHelper,
+            enableTofuMeshes
         });
 
         this.specs = specs;

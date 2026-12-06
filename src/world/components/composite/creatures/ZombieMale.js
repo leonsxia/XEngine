@@ -229,7 +229,7 @@ class ZombieMale extends CreatureBase {
 
         super(setup);
 
-        this.showTofu(false);
+        // this.showTofu(false);
 
     }
 

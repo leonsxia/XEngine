@@ -171,7 +171,7 @@ function createSovBoundingSphere(specs) {
 
 function createBoundingBox(specs) {
 
-    const { width, height, depth, showBB = false, showBBW = false } = specs;
+    const { name, width, height, depth, showBB = false, showBBW = false } = specs;
 
     const boundingBoxGeometry = new BoxGeometry(width, height, depth);
     const boundingBoxEdgesGeometry = new EdgesGeometry(boundingBoxGeometry);
@@ -181,12 +181,12 @@ function createBoundingBox(specs) {
     boundingBoxGeometry.userData.obb.halfSize.copy( new Vector3(width, height, depth) ).multiplyScalar( 0.5 );
 
     const boundingBoxWire = new LineSegments(boundingBoxEdgesGeometry, basicMaterials.boundingBoxWire.clone());
-    boundingBoxWire.name = 'boundingBoxWire';
+    boundingBoxWire.name = name ? `${name}_boundingBoxWire` : 'boundingBoxWire';
     boundingBoxWire.position.set(0, 0, 0);
     boundingBoxWire.visible = showBBW;
 
     const boundingBox = new Mesh(boundingBoxGeometry, basicMaterials.boundingBox.clone());
-    boundingBox.name = 'boundingBox';
+    boundingBox.name = name ? `${name}_boundingBox` : 'boundingBox';
     boundingBox.position.set(0, 0, 0);
     boundingBox.visible = showBB;
     boundingBox.geometry.computeBoundingBox();

@@ -132,15 +132,18 @@ class CustomizedCreatureTofu extends Tofu {
         const { idleBoundingBoxSize, walkBoundingBoxSize, attackBoundingBoxSize } = this.typeMapping;
         const idleBBSpecs = {
             width: idleBoundingBoxSize.width, depth: idleBoundingBoxSize.depth, height: idleBoundingBoxSize.height,
-            showBB: false, showBBW: false
+            showBB: false, showBBW: false,
+            name: `${this.typeMapping.name}_${this.typeMapping.idle.nick}`
         };
         const walkBBSpecs = {
             width: walkBoundingBoxSize.width, depth: walkBoundingBoxSize.depth, height: walkBoundingBoxSize.height,
-            showBB: false, showBBW: false
+            showBB: false, showBBW: false,
+            name: `${this.typeMapping.name}_${this.typeMapping.walk.nick}`
         };
         const attackBBSpecs = {
             width: attackBoundingBoxSize.width, depth: attackBoundingBoxSize.depth, height: attackBoundingBoxSize.height,
-            showBB: false, showBBW: false
+            showBB: false, showBBW: false,
+            name: `${this.typeMapping.name}_${this.typeMapping.attack.nick}`
         };
 
         this.boundingBoxes.clear();
