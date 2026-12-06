@@ -56,7 +56,7 @@
             "receiveShadow": true,
             "scale": [1, 1, 1],
             "position": [0, 0, 0],
-            "HPMax": 300
+            "HPMax": 200
         }
     ],
     "enemies": [
@@ -75,6 +75,7 @@
             "vel": 0.6,
             "rotateR": 0.5,
             "showBS": false,
+            "HPMax": 250,
             "ignoreInSightObstacles": true
         },
         {
@@ -112,6 +113,7 @@
             "rotateR": 0.5,
             "showBS": false,
             "variant": "standard",
+            "HPMax": 300,
             "ignoreInSightObstacles": true
         },
         {
@@ -133,6 +135,7 @@
             "characterControllerSettings": {
                 "autoStepMaxHeight": 0.5
             },
+            "HPMax": 150,
             "ignoreInSightObstacles": true
         }
     ],
@@ -392,7 +395,10 @@
                     "currentRoom": "room1",
                     "belongTo": "jill",
                     "isPicked": true,
-                    "isArmed": true
+                    "isArmed": true,
+                    "ammo": {
+                        "count": 5
+                    }
                 },
                 {
                     "type": "Pistol1",
@@ -414,7 +420,10 @@
                     "currentRoom": "room1",
                     "belongTo": "jill",
                     "isPicked": true,
-                    "isArmed": false
+                    "isArmed": false,
+                    "ammo": {
+                        "count": 6
+                    }
                 },
                 {
                     "type": "Revolver",
@@ -436,7 +445,10 @@
                     "currentRoom": "room1",
                     "belongTo": "jill",
                     "isPicked": true,
-                    "isArmed": false
+                    "isArmed": false,
+                    "ammo": {
+                        "count": 3
+                    }
                 },
                 {
                     "type": "SMGShort",
@@ -450,15 +462,17 @@
                     "isObstacle": true,
                     "movable": true,
                     "position": [
-                        0,
-                        0,
-                        0
+                        8.33,
+                        4.53096974492073,
+                        -7.21
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "belongTo": "jill",
-                    "isPicked": true,
-                    "isArmed": false
+                    "isPicked": false,
+                    "isArmed": false,
+                    "ammo": {
+                        "count": 15
+                    }
                 },
                 {
                     "type": "Bayonet",
@@ -481,6 +495,175 @@
                     "belongTo": "jill",
                     "isPicked": true,
                     "isArmed": true
+                },
+                {
+                    "type": "PistolAmmoBox",
+                    "src": "PISTOL_AMMO_BOX_ITEM",
+                    "name": "pistol_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -0.92,
+                        4.97186449766159,
+                        -11.18
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 15
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "PistolAmmoBox",
+                    "src": "PISTOL_AMMO_BOX_ITEM",
+                    "name": "pistol_ammo_box_2",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": true,
+                    "belongTo": "jill",
+                    "ammo": {
+                        "count": 10
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "MagnumAmmoBox",
+                    "src": "MAGNUM_AMMO_BOX_ITEM",
+                    "name": "magnum_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -10.9,
+                        4.389039388298988,
+                        -8.45
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 3
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "SMGAmmoBox",
+                    "src": "SMG_AMMO_BOX_ITEM",
+                    "name": "smg_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -4.91,
+                        0.9399999523162842,
+                        5.71
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 30
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitSmall",
+                    "name": "small_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        6.24,
+                        4.53096974492073,
+                        -8.07
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitMedium",
+                    "name": "medium_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -8.07,
+                        4.962083700084686,
+                        -10.99
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitLarge",
+                    "name": "large_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -7.55,
+                        4.79300376304388,
+                        -7.52
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
                 }
             ]
         },

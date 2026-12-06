@@ -28,6 +28,7 @@ class AmmoBoxItem extends PickableItem {
         this.ammo.onCountChanged.push(() => {
 
             this.updateCountInfo();
+            this._available = this.count > 0 ? true : false;
 
         });
 
@@ -42,8 +43,7 @@ class AmmoBoxItem extends PickableItem {
     set count(val) {
 
         this.ammo.count = val > this.capacity ? this.capacity : Math.max(val, 0);
-        this._available = this.count > 0 ? true : false;
-
+        
     }
 
     get ammoType() {
