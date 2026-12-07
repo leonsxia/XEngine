@@ -1347,6 +1347,12 @@ class SceneBuilder {
 
                             }
 
+                            if (find.father.isWeaponItem) {
+
+                                _origin.isArmed = find.father.isArmed;
+
+                            }
+
                         } else {
 
                             const { currentRoom = '', isPicked = false, belongTo, occupiedSlotIdx = -1 } = _target;
@@ -1371,6 +1377,13 @@ class SceneBuilder {
                                 const { itemType, count = 1 } = _target;
                                 find.father.switchItem(itemType);
                                 find.father.count = count;
+
+                            }
+
+                            if (find.father.isWeaponItem) {
+
+                                const { isArmed = false } = _target;
+                                find.father.isArmed = isArmed;
 
                             }
 

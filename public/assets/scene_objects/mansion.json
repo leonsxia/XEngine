@@ -164,8 +164,8 @@
                     "name": "room1_ambientLight",
                     "display": "Ambient Light",
                     "detail": {
-                        "color": [215, 161, 0],
-                        "intensity": 0.1
+                        "color": [255, 255, 255],
+                        "intensity": 0.13
                     },
                     "type": "AmbientLight",
                     "debug": true,
@@ -337,7 +337,7 @@
                     "name": "room1_spotLight1",
                     "display": "TV Spot Light",
                     "detail": {
-                        "color": [201, 89, 89],
+                        "color": [82, 158, 183],
                         "position": [0, 0, 0],
                         "target": [0, 0, 0],
                         "intensity": 13,
@@ -1641,7 +1641,7 @@
                     "physics": { "mass": 50, "friction": 1 },
                     "effectMaterial": {
                         "map": "PORTRAIT_1",
-                        "emissiveIntensity": 8.07,
+                        "emissiveIntensity": 4.35,
                         "uniforms": {
                             "uNoiseScale": 240
                         }

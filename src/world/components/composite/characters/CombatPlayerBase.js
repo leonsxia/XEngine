@@ -208,6 +208,19 @@ class CombatPlayerBase extends CustomizedCombatTofu {
 
                     }
 
+                } else {
+
+                    this.pda.unequipWeaponItem(item);
+                    if (this.armedWeapon === matched) {
+
+                        this.armWeapon();
+
+                    }else if (this._meleeWeapon === matched) {
+
+                        this.armMelee();
+
+                    }
+                    
                 }
 
             }

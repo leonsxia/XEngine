@@ -778,6 +778,13 @@ class Pda {
 
     }
 
+    unequipWeaponItem(item) {
+
+        item.equipInfo.classList.add(ELEMENT_CLASS.HIDE);
+        item.isArmed = false;
+
+    }
+
     findInventoryItems(predication) {
 
         return this._inventory.findItems(predication);
