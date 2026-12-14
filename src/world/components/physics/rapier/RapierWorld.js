@@ -4,6 +4,7 @@ import { RapierHelper } from 'three/addons/helpers/RapierHelper.js';
 import { Logger } from '../../../systems/Logger';
 
 const CHARACTER_CONTROLLER = 'characterController';
+const DEFAULT_MAX_CLIMB_ANGLE = 90;
 const STAIR_OFFSET_MAX = .2;
 // const DOWN_RAY_LENGTH = .52;
 const PICKABLE_DOWN_RAY_LENGTH = 1;
@@ -41,7 +42,6 @@ class RapierWorld {
 
     _debug = false;
 
-    // eslint-disable-next-line no-unused-private-class-members
     #logger = new Logger(DEBUG, 'RapierWorld');
 
     constructor({ players = [], enemies = [], attachTo }) {
@@ -175,7 +175,7 @@ class RapierWorld {
              * set too small will cause the character to get stuck on stairs
              * 90 degrees will make sure no stuck on the border of terrain and walls
              */             
-            maxSlopeClimbAngle = 90,
+            maxSlopeClimbAngle = DEFAULT_MAX_CLIMB_ANGLE,
             minSlopeSlideAngle = 45,
             autoStepMaxHeight = STAIR_OFFSET_MAX, autoStepMinWidth = 0.1
         } = {} } = avatar.specs;
@@ -190,6 +190,33 @@ class RapierWorld {
         characterController.enableAutostep(autoStepMaxHeight, autoStepMinWidth, true);
 
         userData.physics.controller = characterController;
+
+    }
+
+    /**
+     * Update the character controller with new specifications
+     * The specifications containing playerMaxClimbAngle
+     */
+    updateCharacterController(specs) {
+
+        this.#logger.func = 'updateCharacterController';
+
+        const { playerMaxClimbAngle = DEFAULT_MAX_CLIMB_ANGLE } = specs;
+        for (const player of this.players) {
+
+            const meshDesc = player.rapierContainer.getInstanceByName(CHARACTER_CONTROLLER);
+            const userData = meshDesc.userData;
+            const characterController = userData.physics.controller;
+
+            if (characterController) {
+
+                // this.#logger.log(`Character max climb angle(before): ${characterController.maxSlopeClimbAngle() * 180 / Math.PI}`);
+                characterController.setMaxSlopeClimbAngle(playerMaxClimbAngle * Math.PI / 180);
+                // this.#logger.log(`Character max climb angle(after): ${characterController.maxSlopeClimbAngle() * 180 / Math.PI}`);
+
+            }
+
+        }
 
     }
 

@@ -710,6 +710,7 @@
             "enableWallOBBs": false,
             "position": [0, 3.5, 0],
             "rotationY": 0,
+            "playerMaxClimbAngle": 65,
             "areas": [
                 {
                     "name": "1st_floor_front_main_left",
