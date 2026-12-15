@@ -648,7 +648,7 @@ class RapierWorld {
 
                 }
 
-                item.syncRapierWorld(true);
+                item.setNextKinematicTransform();
 
             }
 

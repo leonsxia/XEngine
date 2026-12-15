@@ -780,7 +780,10 @@ class WorldScene {
 
         this.currentRoom = targetRoom;
         this.physics.initPhysics(this.currentRoom);
-        this.physics.updateCharacterController({ playerMaxClimbAngle: this.currentRoom.specs.playerMaxClimbAngle });
+
+        if (this.physics.isRapierWorld)
+            this.physics.updateCharacterController({ playerMaxClimbAngle: this.currentRoom.specs.playerMaxClimbAngle });
+
         this.updatePickables();
 
         this.ai.resetCachedRoomObjects();

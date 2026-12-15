@@ -305,7 +305,7 @@ class PickableItem extends ObstacleBase {
 
         this.group.rotation.y = (this.group.rotation.y + 0.5 * delta) % (2 * Math.PI);
         this.updateOBBs();
-        this.syncRapierWorld(true);
+        this.setNextKinematicTransform();
 
     }
 

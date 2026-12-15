@@ -1269,6 +1269,24 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
+    setNextKinematicTransform() {
+
+        if (this.rapierInstances.length > 0) {
+
+            const { body } = this.group.userData.physics;
+            if (body) {
+
+                this.group.updateWorldMatrix(true, false);
+                this.group.matrixWorld.decompose(_v1, _q1, _v2);
+                body.setNextKinematicTranslation(_v1);
+                body.setNextKinematicRotation(_q1);
+
+            }
+
+        }
+
+    }
+
     // can be inherited by children
     onRapierUpdated() {
 
