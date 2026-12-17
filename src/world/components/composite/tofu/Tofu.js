@@ -326,7 +326,8 @@ class Tofu extends TofuBase {
         target.getWorldPosition(_v2);
         _v3.copy(_v2);
         _v2.y = _v1.y;
-        const distance = _v1.distanceTo(_v2) - target.depth * .5;
+        const targetDiameter = Math.max(target.width, target.depth);
+        const distance = _v1.distanceTo(_v2) - targetDiameter * .5;
         let result = angle <= this.damageRadius * .5 && distance <= this.damageRange;
 
         if (result) {

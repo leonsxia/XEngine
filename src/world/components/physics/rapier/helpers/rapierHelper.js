@@ -5,7 +5,7 @@ import { MeshDesc } from "./MeshDesc";
 function generateRapierCharacterInstance(name, size) {
 
     const { width, depth, height } = size;
-    let meshDesc = null;
+    let meshDesc;
 
     if (Math.max(width, depth, height) === height) {
 

@@ -129,7 +129,7 @@ class BasicObject extends EventDispatcher {
             useStandardMaterial = false
         } = this.specs;
 
-        const [tex, normal, arm, ao, rough, metal] = await Promise.all([
+        const [diffuse, normal, arm, ao, rough, metal] = await Promise.all([
             loadSingleTexture(map, null, true),
             loadSingleTexture(normalMap, null, true),
             loadSingleTexture(armMap, null, true),
@@ -138,11 +138,11 @@ class BasicObject extends EventDispatcher {
             loadSingleTexture(metalMap, null, true)
         ]);
 
-        if (tex) {
+        if (diffuse) {
 
             this.resetTextureColor();
-            this.setTexture(tex, true);
-            this.material.map = tex;
+            this.setTexture(diffuse, true);
+            this.material.map = diffuse;
 
         }
 
