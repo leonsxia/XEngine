@@ -4,8 +4,7 @@ import wasm from 'vite-plugin-wasm';
 import glsl from 'vite-plugin-glsl';
 
 export default defineConfig({
-    server:
-    {
+    server: {
         open: true,
         host: true // Open to local network and display URL
     },
@@ -16,13 +15,11 @@ export default defineConfig({
         // Minimalist plugin to reload the page on file change in ./static/
         {
             name: 'reload-on-static-change',
-            configureServer(server)
-            {
-                server.watcher.on('all', (event, file) =>
-                {
-                    if(normalizePath(file).startsWith(server.config.publicDir))
-                        server.ws.send({ type: 'full-reload' })
-                })
+            configureServer(server) {
+                server.watcher.on('all', (event, file) => {
+                    if (normalizePath(file).startsWith(server.config.publicDir))
+                        server.ws.send({ type: 'full-reload' });
+                });
             }
         }
     ],
