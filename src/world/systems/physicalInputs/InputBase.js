@@ -5,6 +5,7 @@ class InputBase {
     attachTo;
 
     _triggered = false;
+    switched = false;
 
     constructor(specs) {
 
@@ -24,6 +25,16 @@ class InputBase {
 
     set triggered(val) {
 
+        if (val && !this.switched) {
+
+            this.switched = true;
+
+        } else if (!val) {
+
+            this.switched = false;
+
+        }
+
         this._triggered = val;
 
     }
@@ -32,9 +43,9 @@ class InputBase {
 
         const messageType = InputBase.CONTROL_TYPES.XBOX_CONTROLLER;
         this.eventDispatcher.publish(
-            messageType, 
-            InputBase.CONTROL_ACTIONS.find(f => f.CATEGORY === messageType).TYPES.CONNECTED, 
-            this.attachTo.current, 
+            messageType,
+            InputBase.CONTROL_ACTIONS.find(f => f.CATEGORY === messageType).TYPES.CONNECTED,
+            this.attachTo.current,
             false
         );
 
@@ -44,9 +55,9 @@ class InputBase {
 
         const messageType = InputBase.CONTROL_TYPES.XBOX_CONTROLLER;
         this.eventDispatcher.publish(
-            messageType, 
-            InputBase.CONTROL_ACTIONS.find(f => f.CATEGORY === messageType).TYPES.CONNECTED, 
-            this.attachTo.current, 
+            messageType,
+            InputBase.CONTROL_ACTIONS.find(f => f.CATEGORY === messageType).TYPES.CONNECTED,
+            this.attachTo.current,
             true
         );
 

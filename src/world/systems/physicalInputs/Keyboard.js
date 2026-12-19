@@ -1,6 +1,6 @@
-import { CONTROL_TYPES } from "../../components/utils/constants";
-import { Logger } from "../Logger";
-import { InputBase } from "./InputBase";
+import { CONTROL_TYPES } from '../../components/utils/constants';
+import { Logger } from '../Logger';
+import { InputBase } from './InputBase';
 
 const DEBUG = false;
 
@@ -307,6 +307,8 @@ class Keyboard extends InputBase {
                     eventDispatcher.publish(messageType, actions.INVENTORY_INFO, world.current, this.#inventory);
 
                     this.recoverMoveEventFromPda();
+                    // make sure when pda is on the gui and cursor should hide
+                    world.switchInput(CONTROL_TYPES.KEYBOARD);
 
                     break;
 

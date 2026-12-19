@@ -1,6 +1,6 @@
-import { InputBase } from "../InputBase";
-import { Logger } from "../../Logger";
-import { CONTROL_TYPES } from "../../../components/utils/constants";
+import { InputBase } from '../InputBase';
+import { Logger } from '../../Logger';
+import { CONTROL_TYPES } from '../../../components/utils/constants';
 
 const DEBUG = false;
 
@@ -46,7 +46,7 @@ class XBoxController extends InputBase {
 
         this.#logger.func = 'bindGamepadEvents';
 
-        window.addEventListener("gamepadconnected", (e) => {
+        window.addEventListener('gamepadconnected', (e) => {
 
             const gp = navigator.getGamepads()[e.gamepad.index];
 
@@ -58,7 +58,7 @@ class XBoxController extends InputBase {
 
         });
 
-        window.addEventListener("gamepaddisconnected", (e) => {
+        window.addEventListener('gamepaddisconnected', (e) => {
 
             const gp = e.gamepad;
 

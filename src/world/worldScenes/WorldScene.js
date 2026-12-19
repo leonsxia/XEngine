@@ -410,24 +410,15 @@ class WorldScene {
         // initialize pickables
         {
 
-            for (let i = 0, il = this.pickables.length; i < il; i++) {
-
-                const pickableItem = this.pickables[i];
-                this.subscribeEvents(pickableItem, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
-
-            }
+            this.switchPickableEvents(true);
 
         }
 
         // initialize entries
         {
 
-            for (let i = 0, il = this.entries.length; i < il; i++) {
+            this.switchEntryEvents(true);
 
-                const entry = this.entries[i];
-                this.subscribeEvents(entry, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
-
-            }
         }
 
         // setup cameras, must after player setup complete
@@ -435,8 +426,7 @@ class WorldScene {
 
             this.thirdPersonCamera = new ThirdPersonCamera({ defaultCamera: this.defaultCamera, attachTo: this });
             this.thirdPersonCamera.setup({ player: this.player, control: this.controls.defControl });
-            this.subscribeEvents(this.thirdPersonCamera, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
-            this.subscribeEvents(this.thirdPersonCamera, InputBase.CONTROL_TYPES.TPC);
+            this.switchTpcEvents(true);
 
         }
 
@@ -540,6 +530,8 @@ class WorldScene {
                 this.changeTextureAnisotropy(this.textureAnisotropy);
 
             }
+
+            this.switchEvents(true);
 
             const changeAnisotropyPromise = new Promise((resolve, reject) => {
 
@@ -743,6 +735,8 @@ class WorldScene {
 
         this.editor?.reset();
 
+        this.switchEvents(false);
+
         // must disable default orbit control after gui reest, 
         // the gui will disable all cameras which will enable default camera again
         this.controls.enableDefControl(false);
@@ -761,6 +755,8 @@ class WorldScene {
         this.picker.reset();
 
         this.editor?.suspend();
+
+        this.switchEvents(false);
 
         // must disable current scene default control, otherwise it will jump backward to last scene
         this.controls.enableDefControl(false);
@@ -917,6 +913,9 @@ class WorldScene {
         // this.#renderer.forceContextLoss();
     }
 
+    /**
+     * Events
+     */
     subscribeEvents(obj, controlType) {
 
         const actionTypes = this.controlEventDispatcher.getActionTypes(controlType);
@@ -966,7 +965,73 @@ class WorldScene {
             }
 
         }
-        
+
+    }
+
+    switchPickableEvents(on) {
+
+        const eventFunc = on ? this.subscribeEvents : this.unsubscribeEvents;
+        for (let i = 0, il = this.pickables.length; i < il; i++) {
+
+            const pickableItem = this.pickables[i];
+            eventFunc.call(this, pickableItem, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
+
+        }
+
+    }
+
+    switchEntryEvents(on) {
+
+        const eventFunc = on ? this.subscribeEvents : this.unsubscribeEvents;
+        for (let i = 0, il = this.entries.length; i < il; i++) {
+
+            const entry = this.entries[i];
+            eventFunc.call(this, entry, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
+
+        }
+
+    }
+
+    switchTpcEvents(on) {
+
+        const { enableTPC } = this.setup;
+        if (enableTPC) {
+
+            const eventFunc = on ? this.subscribeEvents : this.unsubscribeEvents;
+            eventFunc.call(this, this.thirdPersonCamera, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
+            eventFunc.call(this, this.thirdPersonCamera, InputBase.CONTROL_TYPES.TPC);
+
+        }
+
+    }
+
+    switchPlayerEvents(on) {
+
+        if (this.player) {
+
+            const eventFunc = on ? this.subscribeEvents : this.unsubscribeEvents;
+            eventFunc.call(this, this.player, this.setup.moveType);
+            eventFunc.call(this, this.player, InputBase.CONTROL_TYPES.MOUSE);
+            
+            if (this.player.pda) {
+
+                eventFunc.call(this, this.player.pda, InputBase.CONTROL_TYPES.PDA);
+                eventFunc.call(this, this.player.pda, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
+                eventFunc.call(this, this.player.pda, InputBase.CONTROL_TYPES.MOUSE);
+
+            }
+
+        }
+
+    }
+    
+    switchEvents(on) {
+    
+        this.switchPickableEvents(on);
+        this.switchEntryEvents(on);
+        this.switchTpcEvents(on);
+        this.switchPlayerEvents(on);
+
     }
     
     changeResolution(ratio) {
@@ -1029,17 +1094,8 @@ class WorldScene {
                 this.player.resetAnimation?.();
                 this.player.DAW?.stopAll();
 
-                this.unsubscribeEvents(this.player, this.setup.moveType);
-                this.unsubscribeEvents(this.player, InputBase.CONTROL_TYPES.MOUSE);
-
                 this.disablePlayerPda();
-                if (this.player.pda) {
-                    
-                    this.unsubscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.PDA);
-                    this.unsubscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
-                    this.unsubscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.MOUSE);
-
-                }
+                this.switchPlayerEvents(false);
 
                 const oldPlayerBoxHelper = this.scene.getObjectByName(this.player.boundingBoxHelper.name);
                 if (oldPlayerBoxHelper) this.scene.remove(oldPlayerBoxHelper);
@@ -1065,15 +1121,7 @@ class WorldScene {
                 
             }
 
-            this.subscribeEvents(this.player, this.setup.moveType);
-            this.subscribeEvents(this.player, InputBase.CONTROL_TYPES.MOUSE);
-            if (this.player.pda) {
-
-                this.subscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.PDA);
-                this.subscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.XBOX_CONTROLLER);
-                this.subscribeEvents(this.player.pda, InputBase.CONTROL_TYPES.MOUSE);
-
-            }
+            this.switchPlayerEvents(true);
 
         }
 

@@ -1,6 +1,6 @@
-import { CONTROL_TYPES } from "../../components/utils/constants";
-import { Logger } from "../Logger";
-import { InputBase } from "./InputBase";
+import { CONTROL_TYPES } from '../../components/utils/constants';
+import { Logger } from '../Logger';
+import { InputBase } from './InputBase';
 
 const DEBUG = false;
 

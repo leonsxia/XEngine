@@ -1,51 +1,51 @@
-import { container, infosDomElements } from "./systems/htmlElements";
-import { scenes, buildLevels } from "./worldScenes/levels/levelBuilder";
+import { container, infosDomElements } from './systems/htmlElements';
+import { scenes, buildLevels } from './worldScenes/levels/levelBuilder';
 
-import { createRenderer } from "./systems/renderer";
-import { Picker } from "./systems/Picker";
-import { ControlEventDispatcher } from "./systems/ControlEventDispatcher";
+import { createRenderer } from './systems/renderer';
+import { Picker } from './systems/Picker';
+import { ControlEventDispatcher } from './systems/ControlEventDispatcher';
 
 /**
  * resources
  */
 // textures
-import { RESOURCE_TYPE } from "./systems/resources/configs/resources";
-import { TEXTURES, HDR_TEXTURES, TEXTURE_NAMES } from "./systems/resources/configs/textures";
-import TextureHelper, { loadedTextures } from "./systems/resources/helpers/TextureHelper";
+import { RESOURCE_TYPE } from './systems/resources/configs/resources';
+import { TEXTURES, HDR_TEXTURES, TEXTURE_NAMES } from './systems/resources/configs/textures';
+import TextureHelper, { loadedTextures } from './systems/resources/helpers/TextureHelper';
 
 // images
-import { IMAGES, XBOX_CONTROLLER_ICONS } from "./systems/ui/uiConstants";
-import ImageHelper from "./systems/resources/helpers/ImageHelper";
+import { IMAGES, XBOX_CONTROLLER_ICONS } from './systems/ui/uiConstants';
+import ImageHelper from './systems/resources/helpers/ImageHelper';
 
 // jsons
-import { JSONS } from "./systems/resources/configs/documentary";
-import JsonHelper from "./systems/resources/helpers/JsonHelper";
+import { JSONS } from './systems/resources/configs/documentary';
+import JsonHelper from './systems/resources/helpers/JsonHelper';
 
 // shaders
-import { SHADERS } from "./systems/resources/configs/shaders";
-import ShaderHelper from "./systems/resources/helpers/ShaderHelper";
+import { SHADERS } from './systems/resources/configs/shaders';
+import ShaderHelper from './systems/resources/helpers/ShaderHelper';
 
 // sounds
-import { SOUNDS } from "./systems/resources/configs/sounds";
-import AudioHelper from "./systems/resources/helpers/AudioHelper";
+import { SOUNDS } from './systems/resources/configs/sounds';
+import AudioHelper from './systems/resources/helpers/AudioHelper';
 
 // gltf models
-import { GLTFS } from "./systems/resources/configs/gltfs";
-import GltfHelper, { initPickableModels } from "./systems/resources/helpers/GltfHelper";
+import { GLTFS } from './systems/resources/configs/gltfs';
+import GltfHelper, { initPickableModels } from './systems/resources/helpers/GltfHelper';
 
-import { SceneBuilder } from "./worldScenes/builder/SceneBuilder";
-import { CONTROL_TYPES, PHYSICS_TYPES } from "./components/utils/constants";
-import { Logger } from "./systems/Logger";
-import { InputBase } from "./systems/physicalInputs/InputBase";
-import { XBoxController } from "./systems/physicalInputs/gamepad/XBoxController";
-import { Keyboard } from "./systems/physicalInputs/Keyboard";
-import { Mouse } from "./systems/physicalInputs/Mouse";
-import { pdaItemViewer } from "./systems/ItemViewer";
-import { AnimationLoop } from "./systems/AnimationLoop";
-import { Loop } from "./systems/Loop";
+import { SceneBuilder } from './worldScenes/builder/SceneBuilder';
+import { CONTROL_TYPES, PHYSICS_TYPES } from './components/utils/constants';
+import { Logger } from './systems/Logger';
+import { InputBase } from './systems/physicalInputs/InputBase';
+import { XBoxController } from './systems/physicalInputs/gamepad/XBoxController';
+import { Keyboard } from './systems/physicalInputs/Keyboard';
+import { Mouse } from './systems/physicalInputs/Mouse';
+import { pdaItemViewer } from './systems/ItemViewer';
+import { AnimationLoop } from './systems/AnimationLoop';
+import { Loop } from './systems/Loop';
 
-import { isObjectVisible } from "./components/utils/objectHelper";
-import ScreenMask from "./systems/ScreenMask";
+import { isObjectVisible } from './components/utils/objectHelper';
+import ScreenMask from './systems/ScreenMask';
 
 const config = {
     scenes,
@@ -410,26 +410,48 @@ class World {
 
         if (!this.currentScene) return;
 
+        const switchXBoxController = (on) => {
+
+            if (on && !this._xboxController.switched) {
+
+                systemLogger.log('xbox controller switched on');
+                this._xboxController.triggered = true;
+                this._xboxController.connectXboxController();
+
+            } else if (!on && this._xboxController.switched) {
+
+                systemLogger.log('xbox controller switched off');
+                this._xboxController.triggered = false;
+                this._xboxController.disconnectXboxController();
+
+            }
+
+        }
+
         switch(type) {
 
             case CONTROL_TYPES.KEYBOARD:
+
                 this._keyboard.triggered = true;
-                if (this.currentScene.isPdaOn) this._mouse.triggered = false;
-                this._xboxController.triggered = false;
-                this._xboxController.disconnectXboxController();
+
+                if (this.currentScene.isPdaOn)
+                    this._mouse.triggered = false;
+
+                switchXBoxController(false);
+
                 break;
 
             case CONTROL_TYPES.MOUSE:
+
                 this._mouse.triggered = true;
-                this._xboxController.triggered = false;
-                this._xboxController.disconnectXboxController();
+                switchXBoxController(false);
                 break;
 
             case CONTROL_TYPES.XBOX:
+
                 this._keyboard.triggered = false;
                 this._mouse.triggered = false;
-                this._xboxController.triggered = true;
-                this._xboxController.connectXboxController();
+                switchXBoxController(true);
                 break;
 
         }
