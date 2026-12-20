@@ -120,7 +120,9 @@ class ThirdPersonCamera {
 
         this._targetObject3D.add(this._pointerObject3D);
 
-        this.bindEvents();
+        this._onMousemove = this.mousemoveEvent.bind(this);
+        this._onMousedown = this.mousedownEvent.bind(this);
+        this._onPointerlockchange = this.pointerLockChangeEvent.bind(this);
 
     }
 
@@ -136,6 +138,11 @@ class ThirdPersonCamera {
 
             this._pointerObject3D.position.set(0, 0, 0);
             this.updateObjectsNeedChecked();
+            this.connect();
+
+        } else {
+
+            this.disconnect();
 
         }
 
@@ -249,32 +256,40 @@ class ThirdPersonCamera {
 
     }
 
-    bindEvents() {
+    connect() {
 
-        const mousedownEvent = () => {
-
-            if (!this.attachTo.isRunning || !this._enabled || this.attachTo.isPdaOn) return;
-
-            this.enablePointerLock();
-
-        };
-
-        const pointerLockChangeEvent = () => {
-
-            const now = performance.now();
-            if (!document.pointerLockElement) {
-
-                this._pointerLockDeactivateAt = now;
-
-            }
-
-        };
-
-        container.addEventListener('mousemove', this.mousemoveEvent.bind(this));
-        container.addEventListener('mousedown', mousedownEvent);
-        document.addEventListener('pointerlockchange', pointerLockChangeEvent);
+        container.addEventListener('mousemove', this._onMousemove);
+        container.addEventListener('mousedown', this._onMousedown);
+        document.addEventListener('pointerlockchange', this._onPointerlockchange);
 
     }
+
+    disconnect() {
+
+        container.removeEventListener('mousemove', this._onMousemove);
+        container.removeEventListener('mousedown', this._onMousedown);
+        document.removeEventListener('pointerlockchange', this._onPointerlockchange);
+
+    }
+
+    mousedownEvent = () => {
+
+        if (!this.attachTo.isRunning || !this._enabled || this.attachTo.isPdaOn) return;
+
+        this.enablePointerLock();
+
+    };
+
+    pointerLockChangeEvent = () => {
+
+        const now = performance.now();
+        if (!document.pointerLockElement) {
+
+            this._pointerLockDeactivateAt = now;
+
+        }
+
+    };
 
     mousemoveEvent(event) {
 

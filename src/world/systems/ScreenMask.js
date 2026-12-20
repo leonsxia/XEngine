@@ -101,7 +101,7 @@ export default class ScreenMask {
 
     }
 
-    screenMaskFadeOut(onBegin, onUpdate, onComplete) {
+    screenMaskFadeOut(onUpdate, onComplete) {
         
         this.screenMaskElement.style.backgroundColor = screenMaskFadeOutColor;
         this.screenMaskElement.style.opacity = 1;

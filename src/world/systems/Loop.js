@@ -11,7 +11,6 @@ class Loop {
 
         this._loopObject = loopObject;
         this.updatables = [];
-        this._timer.connect(document);
 
     }
 
@@ -24,8 +23,8 @@ class Loop {
     start(stats) {
 
         if (this._isLooping) return;
-
-        this.reset();
+        
+        this._timer.connect(document);
 
         this._loopObject.setAnimationLoop(() => {
 
@@ -52,6 +51,7 @@ class Loop {
 
     stop() {
 
+        this.reset();        
         this._loopObject.setAnimationLoop(null);
         this._isLooping = false;
 
@@ -94,7 +94,6 @@ class Loop {
 
         this._timer.disconnect();
         this._timer = new Timer();
-        this._timer.connect(document);
 
     }
 

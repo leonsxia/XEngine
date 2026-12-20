@@ -502,9 +502,13 @@ class WorldScene {
         const { physics } = this.setup;
         GLOBALS.CURRENT_PHYSICS = physics;
 
-        if (tpcIdx == -1 && icIdx == -1) {
+        if (tpcIdx == - 1 && icIdx == - 1) {
 
             this.controls.enableDefControl();
+
+        } else if (tpcIdx !== - 1) {
+
+            this.thirdPersonCamera.connect();
 
         }
 
@@ -741,6 +745,8 @@ class WorldScene {
         // the gui will disable all cameras which will enable default camera again
         this.controls.enableDefControl(false);
 
+        if (this.thirdPersonCamera.enabled) this.thirdPersonCamera.disconnect();
+
     }
 
     suspend() {
@@ -760,6 +766,8 @@ class WorldScene {
 
         // must disable current scene default control, otherwise it will jump backward to last scene
         this.controls.enableDefControl(false);
+
+        if (this.thirdPersonCamera.enabled) this.thirdPersonCamera.disconnect();
 
         this.isRunning = false;
 
@@ -842,7 +850,7 @@ class WorldScene {
         
         // this.scene.add(this.world.screenMask.mesh);
         this.stop(false);
-        this.world.screenMask.screenMaskFadeIn(() => this.render(), () => {
+        this.world.screenMask.screenMaskFadeIn(null, () => {
 
             onComplete?.();
         
@@ -2048,7 +2056,7 @@ class WorldScene {
 
                 triggerPostProcess(GUI_STRINGS.disable);              
 
-            }            
+            }
 
         }
 

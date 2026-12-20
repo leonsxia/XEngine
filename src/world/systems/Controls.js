@@ -24,6 +24,7 @@ class WorldControls {
 
         this.controls = new OrbitControls(camera, canvas);
         this.camera = camera;
+        this.canvas = canvas;
     
         // damping and auto rotation require
         // the controls to be updated each frame
@@ -32,7 +33,7 @@ class WorldControls {
         this.controls.update();
     
         this.resetTick();
-        this.controls.enabled = false;
+        this.enableDefControl(false);
 
     }
 
@@ -67,6 +68,9 @@ class WorldControls {
         // this.controls.enablePan = enable;
         // this.controls.enableRotate = enable;
         // this.controls.enableZoom = enable;
+
+        if (enable) this.controls.connect(this.canvas);
+        else this.controls.disconnect();
 
     }
 
