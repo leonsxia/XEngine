@@ -767,7 +767,8 @@ class WorldScene {
         // must disable current scene default control, otherwise it will jump backward to last scene
         this.controls.enableDefControl(false);
 
-        if (this.thirdPersonCamera.enabled) this.thirdPersonCamera.disconnect();
+        if (this.thirdPersonCamera?.enabled)
+            this.thirdPersonCamera.disconnect();
 
         this.isRunning = false;
 
@@ -2048,9 +2049,12 @@ class WorldScene {
 
             }
 
+            this.picker.addTransformControls();
+
         } else {
             
             this.clearPickedObject();
+            this.picker.removeTransformControls();
 
             if (!this.postProcessOn) {
 

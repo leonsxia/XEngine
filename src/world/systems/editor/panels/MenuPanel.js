@@ -354,7 +354,7 @@ export default class MenuPanel extends Panel {
     addPickerControls() {
 
         const { $scope, $scene, $guiMaker, folders, controllers } = this.domain;
-        if (!$scene.picker.isUnavailable) {
+        if ($scene.picker.available) {
 
             const pickerActions = {
                 [GUI_OPTIONS.ENABLE_DISABLE[0]]: $scene.enablePicking.bind($scene)

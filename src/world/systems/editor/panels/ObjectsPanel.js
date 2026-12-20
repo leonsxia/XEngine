@@ -35,7 +35,12 @@ export default class ObjectsPanel extends Panel {
 
     buildPanel(objects = []) {
 
-        const { $scope } = this.domain;
+        const { $scope, $scene } = this.domain;
+        this.updatePickerFn = () => {
+
+            $scene.picker.updateDummy({ reload: true });
+
+        }
 
         for (let i = 0, il = objects.length; i < il; i++) {
 
@@ -68,14 +73,24 @@ export default class ObjectsPanel extends Panel {
 
             }
 
+            const changeFn = () => {
+
+                postChangeFn();
+                this.updatePickerFn();
+
+            }
+
+            $scene.picker.on('positionChanged', postChangeFn);
+            $scene.picker.on('rotationChanged', postChangeFn);
+
             // 1. basic position controls
-            this.buildPositionControls(object, postChangeFn);
+            this.buildPositionControls(object, changeFn);
 
             // 2. rotation.y for simple physics objects
-            this.buildSimplePhysicsRotationControls(object, postChangeFn);
+            this.buildSimplePhysicsRotationControls(object, changeFn);
 
             // 3. rotation for rapier physics objects
-            this.buildRapierPhysicsRotationControls(object, postChangeFn);
+            this.buildRapierPhysicsRotationControls(object, changeFn);
 
             // 4. LWall controls
             this.buildLWallControls(object);
@@ -105,10 +120,13 @@ export default class ObjectsPanel extends Panel {
             this.buildTerrainControls(object);
 
             // 13. rotatable ladder controls
-            this.buildRotatableLadderControls(object, postChangeFn);
+            this.buildRotatableLadderControls(object, changeFn);
 
             // 14. rotation controls for weapon and scene model
-            this.buildWeaponOrSceneModelRotationControls(object, postChangeFn);
+            this.buildWeaponOrSceneModelRotationControls(object, changeFn);
+
+            // 15. tofu controls
+            this.buildTofuControls(object);
 
             // 'lock' and 'apply' at the bottom
             this.buildBottomControls(object);
@@ -162,6 +180,12 @@ export default class ObjectsPanel extends Panel {
             const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
+            const { $scene } = this.domain;
+
+            $scene.picker.rotationXEnabled = false;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = false;
+            $scene.picker.rotationEEnabled = false;
 
             this.folder.add(object.father, 'rotationYDegree', min, max, steps)
                 .name('rotation.y')
@@ -184,6 +208,12 @@ export default class ObjectsPanel extends Panel {
             const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
+            const { $scene } = this.domain;
+
+            $scene.picker.rotationXEnabled = true;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = true;
+            $scene.picker.rotationEEnabled = true;
 
             this.folder.add(object.father, 'rotationXDegree', min, max, steps)
                 .name('rotation.x')
@@ -232,30 +262,75 @@ export default class ObjectsPanel extends Panel {
         const max = GUI_MEASURES.SCALE_MAX;
         const steps = GUI_MEASURES.PICKED_NUMBER_STEPS;
         const target = object.father || object.sceneObject;
+        const { $scene } = this.domain;
 
         if (objectFilter(target)) {
 
+            $scene.picker.originScale.set(...target.scale);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.scaleX = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
+                target.scaleZ = $scene.picker.dummy.scale.z * $scene.picker.originScale.z;
+
+            });
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = true;
+            $scene.picker.scaleZEnabled = true;
+            $scene.picker.scaleEnabled = true;
+
             this.folder.add(target, 'scaleX', min, max, steps)
                 .name('scale.x')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.x = value / $scene.picker.originScale.x;
+                });
 
             this.folder.add(target, 'scaleY', min, max, steps)
                 .name('scale.y')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.y = value / $scene.picker.originScale.y;
+                });
 
             this.folder.add(target, 'scaleZ', min, max, steps)
                 .name('scale.z')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.z = value / $scene.picker.originScale.z;
+                });
 
         } else if (objectFilter2(target)) {  // cylinder shape like
 
+            $scene.picker.originScale.set(...target.scale);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.scaleR = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
+
+            });            
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = true;
+            $scene.picker.scaleZEnabled = false;
+            $scene.picker.scaleEnabled = true;
+
             this.folder.add(target, 'scaleR', min, max, steps)
                 .name('scale.r')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    const r = value / $scene.picker.originScale.x;
+                    $scene.picker.dummy.scale.x = r;
+                    $scene.picker.dummy.scale.z = r;
+                });
 
             this.folder.add(target, 'scaleY', min, max, steps)
                 .name('scale.y')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.y = value / $scene.picker.originScale.y;
+                });
 
         }
 
@@ -295,6 +370,20 @@ export default class ObjectsPanel extends Panel {
 
             }
 
+            const { $scene } = this.domain;
+            $scene.picker.originScale.set(...target.scale);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.scaleX = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
+
+            });
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = true;
+            $scene.picker.scaleZEnabled = false;
+            $scene.picker.scaleEnabled = true;
+
             this.folder.add(target, 'scaleX', min, max, steps)
                 .name('scale.x')
                 .listen()
@@ -304,6 +393,8 @@ export default class ObjectsPanel extends Panel {
                         target.material.uniforms.uScale.value.x = event.value;
 
                     }
+
+                    $scene.picker.dummy.scale.x = event.value / $scene.picker.originScale.x;
                 };
 
             this.folder.add(target, 'scaleY', min, max, steps)
@@ -315,6 +406,8 @@ export default class ObjectsPanel extends Panel {
                         target.material.uniforms.uScale.value.y = event.value;
 
                     }
+
+                    $scene.picker.dummy.scale.y = event.value / $scene.picker.originScale.y;
                 };
 
         }
@@ -332,18 +425,25 @@ export default class ObjectsPanel extends Panel {
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
             const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
-            const changeFn = () => {
+            const { $scene } = this.domain;
+            const fn = () => {
 
                 target.updateOBB();
+                this.updatePickerFn();
 
             }
 
             if (target.isFloor) {
 
+                $scene.picker.rotationXEnabled = false;
+                $scene.picker.rotationYEnabled = true;
+                $scene.picker.rotationZEnabled = false;
+                $scene.picker.rotationEEnabled = false;
+
                 this.folder.add(target, 'rotationZDegree', min, max, steps)
                     .name('rotation.z')
                     .listen()
-                    .onChange(() => changeFn());
+                    .changeFn = fn;
 
             }
 
@@ -351,24 +451,37 @@ export default class ObjectsPanel extends Panel {
 
                 if (target.isOBB) {
 
+                    $scene.picker.rotationXEnabled = false;
+                    $scene.picker.rotationYEnabled = true;
+                    $scene.picker.rotationZEnabled = false;
+                    $scene.picker.rotationEEnabled = false;
+
                     this.folder.add(target, 'rotationZDegree', min, max, steps)
                         .name('rotation.z')
                         .listen()
-                        .onChange(() => changeFn());
+                        .changeFn = fn;
 
                 } else {
 
+                    $scene.picker.rotationXEnabled = true;
+                    $scene.picker.rotationYEnabled = true;
+                    $scene.picker.rotationZEnabled = true;
+                    $scene.picker.rotationEEnabled = true;
+
                     this.folder.add(target, 'rotationXDegree', min, max, steps)
                         .name('rotation.x')
-                        .listen();
+                        .listen()
+                        .changeFn = this.updatePickerFn;
 
                     this.folder.add(target, 'rotationYDegree', min, max, steps)
                         .name('rotation.y')
-                        .listen();
+                        .listen()
+                        .changeFn = this.updatePickerFn;
 
                     this.folder.add(target, 'rotationZDegree', min, max, steps)
                         .name('rotation.x')
-                        .listen();
+                        .listen()
+                        .changeFn = this.updatePickerFn;
 
                 }
 
@@ -389,27 +502,34 @@ export default class ObjectsPanel extends Panel {
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
             const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
+            const { $scene } = this.domain;
             const changeFn = () => {
 
                 target.updateOBB?.();
                 target.updateOBBs?.();
+                this.updatePickerFn();
 
             };
+
+            $scene.picker.rotationXEnabled = true;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = true;
+            $scene.picker.rotationEEnabled = true;
 
             this.folder.add(target, 'rotationXDegree', min, max, steps)
                 .name('rotation.x')
                 .listen()
-                .onChange(() => changeFn());
+                .changeFn = changeFn;
 
             this.folder.add(target, 'rotationYDegree', min, max, steps)
                 .name('rotation.y')
                 .listen()
-                .onChange(() => changeFn());
+                .changeFn = changeFn;
 
-            this.folder.add(target, 'rotationYDegree', min, max, steps)
-                .name('rotation.y')
+            this.folder.add(target, 'rotationZDegree', min, max, steps)
+                .name('rotation.z')
                 .listen()
-                .onChange(() => changeFn());
+                .changeFn = changeFn;
 
         }
 
@@ -426,20 +546,48 @@ export default class ObjectsPanel extends Panel {
             const min = GUI_MEASURES.SCALE_MIN;
             const max = GUI_MEASURES.SCALE_MAX;
             const steps = GUI_MEASURES.PICKED_NUMBER_STEPS;
+            const { $scene } = this.domain;
+
+            $scene.picker.originScale.set(...target.scale);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.scaleX = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
+                
+                if (target.isWaterCube)
+                    target.scaleZ = $scene.picker.dummy.scale.z * $scene.picker.originScale.z;
+
+            });
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = true;
+            $scene.picker.scaleZEnabled = false;
+            $scene.picker.scaleEnabled = true;
 
             this.folder.add(target, 'scaleX', min, max, steps)
                 .name('scale.x')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.x = value / $scene.picker.originScale.x;
+                });
 
             this.folder.add(target, 'scaleY', min, max, steps)
                 .name('scale.y')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.y = value / $scene.picker.originScale.y;
+                });
 
             if (target.isWaterCube) {
 
+                $scene.picker.scaleZEnabled = true;
+
                 this.folder.add(target, 'scaleZ', min, max, steps)
                     .name('scale.z')
-                    .listen();
+                    .listen()
+                    .onChange(value => {
+                        $scene.picker.dummy.scale.z = value / $scene.picker.originScale.z;
+                    });
 
             }
 
@@ -475,19 +623,47 @@ export default class ObjectsPanel extends Panel {
             let min = GUI_MEASURES.SCALE_MIN;
             let max = GUI_MEASURES.SCALE_MAX;
             let steps = GUI_MEASURES.PICKED_NUMBER_STEPS;
+            const { $scene } = this.domain;
+
+            $scene.picker.originScale.set(...target.scale);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.scaleX = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
+                target.scaleZ = $scene.picker.dummy.scale.z * $scene.picker.originScale.z;
+
+            });
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = true;
+            $scene.picker.scaleZEnabled = true;
+            $scene.picker.scaleEnabled = true;
 
             this.folder.add(target, 'scaleX', min, max, steps)
                 .name('scale.x')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.x = value / $scene.picker.originScale.x;
+                });
 
-            this.folder.add(target, 'scaleX', min, max, steps)
+            this.folder.add(target, 'scaleY', min, max, steps)
                 .name('scale.Y')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.y = value / $scene.picker.originScale.y;
+                });
 
-            this.folder.add(target, 'scaleX', min, max, steps)
+            this.folder.add(target, 'scaleZ', min, max, steps)
                 .name('scale.z')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.z = value / $scene.picker.originScale.z;
+                });
 
+            /**
+             * to debug camera position and target
+             * set 'Fixed IC' to 'yes', and disable 'Damping'.
+             */
             min = - GUI_MEASURES.DEFALUT_GRID_WIDTH;
             max = GUI_MEASURES.DEFALUT_GRID_WIDTH;
 
@@ -552,14 +728,34 @@ export default class ObjectsPanel extends Panel {
 
             const steps = GUI_MEASURES.PICKED_NUMBER_STEPS;
             const terrain_folder = this.folder.addFolder('Terrain');
+            const { $scene } = this.domain;
+
+            $scene.picker.originScale.set(target.specs.width, 1, target.specs.depth);
+            $scene.picker.on('scaleChanged', () => {
+
+                target.specs.width = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
+                target.specs.depth = $scene.picker.dummy.scale.z * $scene.picker.originScale.z;
+
+            });
+
+            $scene.picker.scaleXEnabled = true;
+            $scene.picker.scaleYEnabled = false;
+            $scene.picker.scaleZEnabled = true;
+            $scene.picker.scaleEnabled = true;
 
             terrain_folder.add(target.specs, 'width', 1, 500, .1)
                 .name('width')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.x = value / $scene.picker.originScale.x;
+                });
 
             terrain_folder.add(target.specs, 'depth', 1, 500, .1)
                 .name('depth')
-                .listen();
+                .listen()
+                .onChange(value => {
+                    $scene.picker.dummy.scale.z = value / $scene.picker.originScale.z;
+                });
 
             terrain_folder.add(target.specs, 'height', 0.1, 2, steps)
                 .name('height')
@@ -606,6 +802,12 @@ export default class ObjectsPanel extends Panel {
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
             const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
+            const { $scene } = this.domain;
+
+            $scene.picker.rotationXEnabled = false;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = false;
+            $scene.picker.rotationEEnabled = false;
 
             this.folder.add(target, 'rotationXDegree', min, max, steps)
                 .name('rotation.x')
@@ -631,6 +833,14 @@ export default class ObjectsPanel extends Panel {
             const min = - GUI_MEASURES.MAX_RADIUS;
             const max = GUI_MEASURES.MAX_RADIUS;
             const steps = GUI_MEASURES.RADIUS_STEPS;
+            const { $scene } = this.domain;
+
+            $scene.picker.rotationXEnabled = true;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = true;
+            $scene.picker.rotationEEnabled = true;
+
+            $scene.picker.scaleEnabled = false;
 
             this.folder.add(object.rotation, 'x', min, max, steps)
                 .name('rotation.x')
@@ -646,6 +856,26 @@ export default class ObjectsPanel extends Panel {
                 .name('rotation.z')
                 .listen()
                 .onChange(() => changeFn());
+
+        }
+
+    }
+
+    /**
+     * 15. tofu controls
+     */
+    buildTofuControls(object) {
+
+        if (object.isTofu) {
+
+            const { $scene } = this.domain;
+
+            $scene.picker.rotationXEnabled = false;
+            $scene.picker.rotationYEnabled = true;
+            $scene.picker.rotationZEnabled = false;
+            $scene.picker.rotationEEnabled = false;
+
+            $scene.picker.scaleEnabled = false;
 
         }
 
@@ -668,7 +898,7 @@ export default class ObjectsPanel extends Panel {
         if ($scene.physics?.isRapierWorld) {
 
             this.folder.add({
-                'apply': () => {
+                'apply': () => {                    
                     object.father ?
                     object.father.syncRapierWorld?.() :
                     object.sceneObject?.syncRapierWorld?.();
