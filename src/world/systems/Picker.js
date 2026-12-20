@@ -252,19 +252,16 @@ class Picker extends EventEmitter {
 
             this.transformControls.setMode('translate');
             this.setupTransformControls();
-            this.update();
 
         } else if (event.key === 'r') {
 
             this.transformControls.setMode('rotate');
             this.setupTransformControls();
-            this.update();
 
         } else if (event.key === 's' && this.scaleEnabled) {
 
             this.transformControls.setMode('scale');
             this.setupTransformControls();
-            this.update();
 
         } else if (event.key === 'z') {
 
