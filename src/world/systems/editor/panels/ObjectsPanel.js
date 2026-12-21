@@ -845,17 +845,17 @@ export default class ObjectsPanel extends Panel {
             this.folder.add(object.rotation, 'x', min, max, steps)
                 .name('rotation.x')
                 .listen()
-                .onChange(() => changeFn());
+                .onChange(changeFn);
 
             this.folder.add(object.rotation, 'y', min, max, steps)
                 .name('rotation.y')
                 .listen()
-                .onChange(() => changeFn());
+                .onChange(changeFn);
 
             this.folder.add(object.rotation, 'z', min, max, steps)
                 .name('rotation.z')
                 .listen()
-                .onChange(() => changeFn());
+                .onChange(changeFn);
 
         }
 
