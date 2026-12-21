@@ -123,7 +123,7 @@ export default class ObjectsPanel extends Panel {
             this.buildRotatableLadderControls(object, changeFn);
 
             // 14. rotation controls for weapon and scene model
-            this.buildWeaponOrSceneModelRotationControls(object, changeFn);
+            this.buildWeaponOrSceneModelRotationControls(object, postChangeFn);
 
             // 15. tofu controls
             this.buildTofuControls(object);
@@ -898,7 +898,7 @@ export default class ObjectsPanel extends Panel {
         if ($scene.physics?.isRapierWorld) {
 
             this.folder.add({
-                'apply': () => {                    
+                'apply': () => {
                     object.father ?
                     object.father.syncRapierWorld?.() :
                     object.sceneObject?.syncRapierWorld?.();
