@@ -1,5 +1,5 @@
 import { Vector2, Vector3 } from 'three';
-import { Water } from 'three/addons/objects/Water2.js';
+import { Water } from '../libs/legacy/Water2';
 import { BasicObject } from './BasicObject';
 import { loadedTextures } from '../../systems/resources/helpers/TextureHelper';
 import {TEXTURE_NAMES} from '../../systems/resources/configs/textures';

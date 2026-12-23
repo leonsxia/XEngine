@@ -170,7 +170,7 @@ const CAMERAS = {
 
 // post-processing
 const OUTLINE = 'outline';
-const SSAO = 'ssao';
+// const SSAO = 'ssao';
 const FXAA = 'fxaa';
 const SSAA = 'ssaa';
 const BLOOM = 'bloom';
@@ -385,7 +385,7 @@ export {
     CAMERAS,
 
     OUTLINE,
-    SSAO,
+    // SSAO,
     FXAA,
     SSAA,
     BLOOM,

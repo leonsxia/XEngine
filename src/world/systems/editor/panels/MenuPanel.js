@@ -437,32 +437,32 @@ export default class MenuPanel extends Panel {
                 });
 
             // SSAO
-            folders.folder_postProcessor_ssao = folders.folder_postProcessor.addFolder(GUI_CONFIG.POST_PROCESS_SSAO).close();
-            controllers.ctl_post_ssao = folders.folder_postProcessor_ssao
-                .add({
-                    // step 1. the onChange callback will be fired on click, after the function executes
-                    [GUI_OPTIONS.ENABLE_DISABLE[0]]: () => {
-                        const value = $guiMaker.controllerIsActive(controllers.ctl_post_ssao) ? GUI_OPTIONS.ENABLE_DISABLE[0] : GUI_OPTIONS.ENABLE_DISABLE[1];
-                        $scene.enableSSAO.call($scene, value);
-                    }
-                }, GUI_OPTIONS.ENABLE_DISABLE[0])
-                .name(GUI_OPTIONS.ENABLE_DISABLE[0])
-                .onChange(() => {
+            // folders.folder_postProcessor_ssao = folders.folder_postProcessor.addFolder(GUI_CONFIG.POST_PROCESS_SSAO).close();
+            // controllers.ctl_post_ssao = folders.folder_postProcessor_ssao
+            //     .add({
+            //         // step 1. the onChange callback will be fired on click, after the function executes
+            //         [GUI_OPTIONS.ENABLE_DISABLE[0]]: () => {
+            //             const value = $guiMaker.controllerIsActive(controllers.ctl_post_ssao) ? GUI_OPTIONS.ENABLE_DISABLE[0] : GUI_OPTIONS.ENABLE_DISABLE[1];
+            //             $scene.enableSSAO.call($scene, value);
+            //         }
+            //     }, GUI_OPTIONS.ENABLE_DISABLE[0])
+            //     .name(GUI_OPTIONS.ENABLE_DISABLE[0])
+            //     .onChange(() => {
 
-                    $guiMaker.switchControllerState(controllers.ctl_post_ssao);
+            //         $guiMaker.switchControllerState(controllers.ctl_post_ssao);
 
-                });
+            //     });
 
-            controllers.ctl_post_ssao_output = folders.folder_postProcessor_ssao
-                .add({ SSAOOutput: 'Default' }, 'SSAOOutput')
-                .options(['Default', 'SSAO Only', 'SSAO+Blur Only', 'Depth', 'Normal'])
-                .name('Output')
-                // step 3
-                .onChange(value => {
+            // controllers.ctl_post_ssao_output = folders.folder_postProcessor_ssao
+            //     .add({ SSAOOutput: 'Default' }, 'SSAOOutput')
+            //     .options(['Default', 'SSAO Only', 'SSAO+Blur Only', 'Depth', 'Normal'])
+            //     .name('Output')
+            //     // step 3
+            //     .onChange(value => {
 
-                    $scene.changeSSAOOutput.call($scene, value);
+            //         $scene.changeSSAOOutput.call($scene, value);
 
-                });
+            //     });
 
             // Bloom
             const enableBloom = $scene.setup.postProcessing?.bloomEnable;

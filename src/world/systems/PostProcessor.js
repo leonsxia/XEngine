@@ -4,11 +4,11 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
+// import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { SSAARenderPass } from 'three/addons/postprocessing/SSAARenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OUTLINE, SSAO, FXAA, SSAA, BLOOM, REPEAT_WRAPPING, BLOOM_SCENE_LAYER } from '../components/utils/constants';
+import { OUTLINE, FXAA, SSAA, BLOOM, REPEAT_WRAPPING, BLOOM_SCENE_LAYER } from '../components/utils/constants';
 import { SHADER_NAMES } from './resources/configs/shaders';
 import { TEXTURE_NAMES } from './resources/configs/textures';
 import { loadedShaders } from './resources/helpers/ShaderHelper';
@@ -26,21 +26,21 @@ const DEFAULT_OUTLINE = {
     enabled: false
 };
 
-const DEFAULT_SSAO = {
-    kernelRadius: 8,
-    minDistance: .005,
-    maxDistance: .1,
-    output: SSAOPass.OUTPUT.Default,
-    enabled: false
-}
+// const DEFAULT_SSAO = {
+//     kernelRadius: 8,
+//     minDistance: .005,
+//     maxDistance: .1,
+//     output: SSAOPass.OUTPUT.Default,
+//     enabled: false
+// }
 
-const SSAO_OUTPUT = {
-    Default: SSAOPass.OUTPUT.Default,
-    SSAOOnly: SSAOPass.OUTPUT.SSAO,
-    SSAOBlur: SSAOPass.OUTPUT.Blur,
-    Depth: SSAOPass.OUTPUT.Depth,
-    Normal: SSAOPass.OUTPUT.Normal
-}
+// const SSAO_OUTPUT = {
+//     Default: SSAOPass.OUTPUT.Default,
+//     SSAOOnly: SSAOPass.OUTPUT.SSAO,
+//     SSAOBlur: SSAOPass.OUTPUT.Blur,
+//     Depth: SSAOPass.OUTPUT.Depth,
+//     Normal: SSAOPass.OUTPUT.Normal
+// }
 
 const DEFAULT_SSAA = {
     unbiased: true,
@@ -82,7 +82,7 @@ class PostProcessor {
 
     // config
     #outlineConfig = {};
-    #ssaoConfig = {};
+    // #ssaoConfig = {};
     #ssaaConfig = {};
     #bloomConfig = {};
 
@@ -106,7 +106,7 @@ class PostProcessor {
         this.composer = new EffectComposer(renderer);
 
         Object.assign(this.#outlineConfig, DEFAULT_OUTLINE);
-        Object.assign(this.#ssaoConfig, DEFAULT_SSAO);
+        // Object.assign(this.#ssaoConfig, DEFAULT_SSAO);
         Object.assign(this.#ssaaConfig, DEFAULT_SSAA);
         Object.assign(this.#bloomConfig, DEFAULT_BLOOM);
         
@@ -129,18 +129,18 @@ class PostProcessor {
         this.renderPass = new RenderPass(this.#scene, this.#camera);
         this.outputPass = new OutputPass();
         this.outlinePass = new OutlinePass(new Vector2(this.renderTargetWidth, this.renderTargetHeight), this.#scene, this.#camera);
-        this.ssaoPass = new SSAOPass(this.#scene, this.#camera, this.renderTargetWidth, this.renderTargetHeight);
+        // this.ssaoPass = new SSAOPass(this.#scene, this.#camera, this.renderTargetWidth, this.renderTargetHeight);
         this.effectFXAA = new ShaderPass( FXAAShader );
         this.ssaaPass = new SSAARenderPass(this.#scene, this.#camera);
         this.initBloomPass();
 
-        this.effects = [this.ssaaPass, this.outlinePass, this.ssaoPass, this.effectFXAA, this.bloomMixedPass];
+        this.effects = [this.ssaaPass, this.outlinePass, this.effectFXAA, this.bloomMixedPass];
         this.disableAllEffects();
 
         this.composer.addPass(this.renderPass);
         this.composer.addPass(this.ssaaPass);
         this.composer.addPass(this.outlinePass);
-        this.composer.addPass(this.ssaoPass);
+        // this.composer.addPass(this.ssaoPass);
         this.composer.addPass(this.bloomMixedPass);
         this.composer.addPass(this.outputPass);
         this.composer.addPass(this.effectFXAA);
@@ -334,7 +334,7 @@ class PostProcessor {
     reset() {
 
         this.resetOutline();
-        this.resetSSAO();
+        // this.resetSSAO();
         this.resetFXAA();
         this.resetSSAA();
         this.resetBloom();
@@ -359,11 +359,11 @@ class PostProcessor {
 
     }
 
-    resetSSAO() {
+    // resetSSAO() {
 
-        this.ssaoPass?.setSize(this.renderTargetWidth, this.renderTargetHeight);
+    //     this.ssaoPass?.setSize(this.renderTargetWidth, this.renderTargetHeight);
 
-    }
+    // }
 
     resetBloom() {
 
@@ -448,32 +448,32 @@ class PostProcessor {
                 }
                 break;
 
-            case SSAO:
-                {
-                    const { 
-                        enabled = this.#ssaoConfig.enabled,
-                        kernelRadius = this.#ssaoConfig.kernelRadius,
-                        minDistance = this.#ssaoConfig.minDistance,
-                        maxDistance = this.#ssaoConfig.maxDistance,
-                        output = this.#ssaoConfig.output
-                    } = specs;
+            // case SSAO:
+            //     {
+            //         const { 
+            //             enabled = this.#ssaoConfig.enabled,
+            //             kernelRadius = this.#ssaoConfig.kernelRadius,
+            //             minDistance = this.#ssaoConfig.minDistance,
+            //             maxDistance = this.#ssaoConfig.maxDistance,
+            //             output = this.#ssaoConfig.output
+            //         } = specs;
 
-                    this.#ssaoConfig.enabled = enabled;
-                    this.#ssaoConfig.kernelRadius = kernelRadius;
-                    this.#ssaoConfig.minDistance = minDistance;
-                    this.#ssaoConfig.maxDistance = maxDistance;
-                    this.#ssaoConfig.output = output;
+            //         this.#ssaoConfig.enabled = enabled;
+            //         this.#ssaoConfig.kernelRadius = kernelRadius;
+            //         this.#ssaoConfig.minDistance = minDistance;
+            //         this.#ssaoConfig.maxDistance = maxDistance;
+            //         this.#ssaoConfig.output = output;
 
-                    this.resetSSAO();
-                    this.ssaoPass.kernelRadius = kernelRadius;
-                    this.ssaoPass.minDistance = minDistance;
-                    this.ssaoPass.maxDistance = maxDistance;
-                    this.ssaoPass.output = output;
+            //         this.resetSSAO();
+            //         this.ssaoPass.kernelRadius = kernelRadius;
+            //         this.ssaoPass.minDistance = minDistance;
+            //         this.ssaoPass.maxDistance = maxDistance;
+            //         this.ssaoPass.output = output;
 
-                    this.ssaoPass.enabled = enabled;
+            //         this.ssaoPass.enabled = enabled;
 
-                }
-                break;
+            //     }
+            //     break;
 
             case FXAA:
                 {
@@ -523,4 +523,4 @@ class PostProcessor {
 
 }
 
-export { PostProcessor, SSAO_OUTPUT, DEFAULT_BLOOM };
+export { PostProcessor, DEFAULT_BLOOM };

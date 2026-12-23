@@ -6,8 +6,8 @@ import { createScene } from '../components/scene.js';
 import { WorldControls } from '../systems/Controls.js';
 import { Resizer } from '../systems/Resizer.js';
 import { Loop } from '../systems/Loop.js';
-import { PostProcessor, SSAO_OUTPUT } from '../systems/PostProcessor.js';
-import { FXAA, OUTLINE, SSAO, SSAA, BLOOM, WEAPONS, CAMERAS, PHYSICS_TYPES, TONE_MAPPING } from '../components/utils/constants.js';
+import { PostProcessor } from '../systems/PostProcessor.js';
+import { FXAA, OUTLINE, SSAA, BLOOM, WEAPONS, CAMERAS, PHYSICS_TYPES, TONE_MAPPING } from '../components/utils/constants.js';
 import { GUI_CONFIG, GUI_STRINGS } from '../systems/editor/editorConfig.js';
 import Editor from '../systems/editor/Editor.js';
 import UpdatableQueue from '../components/updatables/UpdatableQueue.js';
@@ -2133,47 +2133,7 @@ class WorldScene {
 
         this.setEffect(SSAA, { sampleLevel });
 
-    }
-
-    enableSSAO(enable) {
-
-        const e = enable === GUI_STRINGS.enable;
-
-        this.setEffect(SSAO, { enabled: e });
-
-    }
-
-    changeSSAOOutput(name) {
-
-        let output;
-
-        switch (name) {
-
-            case 'SSAO Only':
-                output = SSAO_OUTPUT.SSAOOnly;
-                break;
-
-            case 'SSAO+Blur Only':
-                output = SSAO_OUTPUT.SSAOBlur;
-                break;
-
-            case 'Depth':
-                output = SSAO_OUTPUT.Depth;
-                break;
-
-            case 'Normal':
-                output = SSAO_OUTPUT.Normal;
-                break;
-
-            default:
-                output = SSAO_OUTPUT.Default;
-                break;
-
-        }
-
-        this.setEffect(SSAO, { output });
-
-    }
+    } 
 
     enableBloom(enable) {
 
