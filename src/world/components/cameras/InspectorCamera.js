@@ -5,6 +5,7 @@ const _v1 = new Vector3();
 const _v2 = new Vector3();
 const _m0 = new Matrix4();
 const _q0 = new Quaternion();
+const _q1 = new Quaternion();
 
 class InspectorCamera {
 
@@ -207,13 +208,26 @@ class InspectorCamera {
 
             // this.camera.lookAt(direction);
 
+            // support parent hierarchy for camera
+            this.camera.getWorldQuaternion(_q1);
             _m0.lookAt(_v1, _v2, this.camera.up);
             _q0.setFromRotationMatrix(_m0);
 
             const alpha = MathUtils.damp(0, 1, dampingSpeed, delta);
-            this.camera.quaternion.slerp(_q0, alpha);
+            _q1.slerp(_q0, alpha);
 
-            this.camera.getWorldDirection(_v0);
+            if (this.camera.parent && !this.camera.parent.isScene) {
+
+                this.camera.parent.getWorldQuaternion(_q0);
+                this.camera.quaternion.copy(_q0).invert().multiply(_q1);
+
+            } else {
+
+                this.camera.quaternion.copy(_q1);
+
+            }
+
+            _v0.set(0, 0, - 1).applyQuaternion(_q1);
             direction = _v0.add(_v1);
 
         } else {
