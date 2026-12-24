@@ -1986,23 +1986,11 @@ class WorldScene {
         const e = enable === GUI_STRINGS.enable;
 
         this.enablePostProcessing(e);
-
         this.postProcessOn = e;
 
-        if (!e) {
-
-            this.clearPickedObject();
+        if (!this.postProcessOn) {
         
-        }
-
-        this.objectLocked = false;
-
-        if (this.enablePick && !this.postProcessOn) {
-        
-            // new editor controller
-            this.editor.guiMaker.switchControllerState(this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_picker);
-
-            this.enablePick = false;
+            this.clearPicking();
 
         }
 
