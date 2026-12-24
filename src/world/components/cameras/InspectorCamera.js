@@ -188,13 +188,13 @@ class InspectorCamera {
 
             this.camera.getWorldDirection(_v0);
             direction = _v0.add(_v1);
-            // direction.add(_v2.sub(direction).normalize().multiplyScalar(dampingSpeed * delta));            
+            // direction.add(_v2.sub(direction).normalize().multiplyScalar(dampingSpeed * delta));
             // const alpha = dampingSpeed * delta / direction.distanceTo(_v2);
 
             // damping slowdown
             // direction.add(_v2.sub(direction).multiplyScalar(dampingSpeed * delta * this.dampingScale));
             const alpha = dampingSpeed * delta * this.dampingScale;
-            direction.lerp(_v2, alpha);
+            direction.lerp(_v2, Math.min(alpha, 1));
 
         }
 
