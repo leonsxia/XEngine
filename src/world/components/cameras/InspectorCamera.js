@@ -1,8 +1,10 @@
-import { Vector3 } from "three";
+import { Vector3, Matrix4, Quaternion, MathUtils } from 'three';
 
 const _v0 = new Vector3();
 const _v1 = new Vector3();
 const _v2 = new Vector3();
+const _m0 = new Matrix4();
+const _q0 = new Quaternion();
 
 class InspectorCamera {
 
@@ -10,7 +12,6 @@ class InspectorCamera {
     target = new Vector3();
     damping = true;
     dampingSpeed = 1.5;
-    dampingScale = 0.2;
     icFollowPlayer = false;
     _currentArea = null;
 
@@ -186,21 +187,43 @@ class InspectorCamera {
 
         if (this.damping) {
 
+            // // construct current focus point whose distance to camera is 1
+            // this.camera.getWorldDirection(_v0);
+            // direction = _v0.add(_v1);
+
+            // // nomalize target to get unit target point
+            // const unitTarget = _v2.sub(_v1);
+            // if (unitTarget.lengthSq() > 1e-8) {
+
+            //     unitTarget.normalize().add(_v1);
+
+            //     // frame rate independent damping
+            //     const alpha = MathUtils.damp(0, 1, dampingSpeed, delta);
+
+            //     // lerp between 2 points with equal distances
+            //     direction.lerp(unitTarget, alpha);
+
+            // }
+
+            // this.camera.lookAt(direction);
+
+            _m0.lookAt(_v1, _v2, this.camera.up);
+            _q0.setFromRotationMatrix(_m0);
+
+            const alpha = MathUtils.damp(0, 1, dampingSpeed, delta);
+            this.camera.quaternion.slerp(_q0, alpha);
+
             this.camera.getWorldDirection(_v0);
             direction = _v0.add(_v1);
-            // direction.add(_v2.sub(direction).normalize().multiplyScalar(dampingSpeed * delta));
-            // const alpha = dampingSpeed * delta / direction.distanceTo(_v2);
 
-            // damping slowdown
-            // direction.add(_v2.sub(direction).multiplyScalar(dampingSpeed * delta * this.dampingScale));
-            const alpha = dampingSpeed * delta * this.dampingScale;
-            direction.lerp(_v2, Math.min(alpha, 1));
+        } else {
+
+            this.camera.lookAt(direction);
 
         }
 
-        this.camera.lookAt(direction);
+        // update targets
         this.target.copy(direction);
-
         this.#control.target.copy(this.target);
 
     }
