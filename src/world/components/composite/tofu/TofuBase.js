@@ -525,21 +525,15 @@ class TofuBase extends Moveable2D {
 
     }
 
-    get worldPosition() {
-
-        return this.boundingBoxMesh.getWorldPosition(new Vector3());
-
-    }
-
     getWorldPosition(target) {
 
-        return this.boundingBoxMesh.getWorldPosition(target);
+        return this.group.getWorldPosition(target);
 
     }
 
     get bottomY() {
 
-        this.boundingBoxMesh.getWorldPosition(_v1);
+        this.group.getWorldPosition(_v1);
 
         return _v1.y - this.height * .5;
 
@@ -547,7 +541,7 @@ class TofuBase extends Moveable2D {
 
     get topY() {
 
-        this.boundingBoxMesh.getWorldPosition(_v1);
+        this.group.getWorldPosition(_v1);
 
         return _v1.y + this.height * .5;
 

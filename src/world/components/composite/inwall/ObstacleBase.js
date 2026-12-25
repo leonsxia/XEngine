@@ -169,12 +169,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
-    get worldPosition() {
-
-        return this.group.getWorldPosition(new Vector3());
-
-    }
-
     getWorldPosition(target) {
 
         return this.group.getWorldPosition(target);

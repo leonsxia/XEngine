@@ -362,12 +362,6 @@ class BasicObject extends EventDispatcher {
 
     }
 
-    get worldPosition() {
-
-        return this.mesh.getWorldPosition(new Vector3());
-
-    }
-
     getWorldPosition(target) {
 
         return this.mesh.getWorldPosition(target);

@@ -810,6 +810,7 @@ class Moveable2D {
         const stoodRotateRad = stoodRotateVel * delta;
         const worldY = $self.worldYDirection;
         $self.getWorldPosition(_v1);
+        _v2.copy(_v1);
 
         if(this.#isQuickTuring || this.#isAimTurning || this.#isClimbingUp || this.#isClimbingForward) {
 
@@ -862,7 +863,7 @@ class Moveable2D {
 
         }
 
-        _v1.sub(_v2.set(0, 0, 0).applyMatrix4(group.matrixWorld));
+        _v1.sub(_v2);
 
         return new Vector3().set(_v1.x, 0, _v1.z);
 
