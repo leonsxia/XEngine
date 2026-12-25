@@ -2250,7 +2250,7 @@ class WorldScene {
                 const idx = updatables.findIndex(f => f === this.controls.defControl);
                 updatables.splice(idx, 1);
                 updatables.push(this.inspectorCamera);
-                this.inspectorCamera.update();
+                this.inspectorCamera.ready = true;
 
                 this.controls.enableDefControl(false);
 
@@ -2261,6 +2261,7 @@ class WorldScene {
             const idx = updatables.findIndex(f => f === this.inspectorCamera);
             updatables.splice(idx, 1);
             updatables.push(this.controls.defControl);
+            this.inspectorCamera.ready = false;
 
             this.controls.enableDefControl();
 

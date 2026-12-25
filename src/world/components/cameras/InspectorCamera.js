@@ -21,6 +21,8 @@ class InspectorCamera {
     roomAreas = {};
     attachTo;
 
+    _ready = false;
+
     isInspectorCamera = true;
 
     constructor(specs) {
@@ -135,7 +137,7 @@ class InspectorCamera {
 
         this._icFollowPlayer = val;
 
-        if (!val && !this.damping) {
+        if (!val && !this.damping && this.ready) {
 
             this.updateCamera(this._currentArea, true);
 
@@ -143,9 +145,17 @@ class InspectorCamera {
 
     }
 
-    update() {
+    get ready() {
 
-        this.checkIntersection(true);
+        return this._ready;
+
+    }
+
+    set ready(val) {
+
+        this._ready = val;
+        if (val)
+            this.checkIntersection(true);
 
     }
 
