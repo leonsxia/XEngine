@@ -13,7 +13,7 @@ class InspectorCamera {
     target = new Vector3();
     damping = true;
     dampingSpeed = 1.5;
-    icFollowPlayer = false;
+    _icFollowPlayer = false;
     _currentArea = null;
 
     #player;
@@ -26,7 +26,7 @@ class InspectorCamera {
     constructor(specs) {
 
         const { defaultCamera, ICFollowPlayer, attachTo } = specs;
-        this.icFollowPlayer = ICFollowPlayer;
+        this._icFollowPlayer = ICFollowPlayer;
         
         this.camera = defaultCamera.camera;
         this.target.copy(defaultCamera.target);
@@ -63,7 +63,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraPosition[0] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     },
                     cameraPositionY: {
@@ -72,7 +72,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraPosition[1] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     },
                     cameraPositionZ: {
@@ -81,7 +81,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraPosition[2] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     },
                     cameraTargetX: {
@@ -90,7 +90,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraTarget[0] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     },
                     cameraTargetY: {
@@ -99,7 +99,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraTarget[1] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     },
                     cameraTargetZ: {
@@ -108,7 +108,7 @@ class InspectorCamera {
                         },
                         set(val) {
                             cameraTarget[2] = val;
-                            $this.updateCamera(area);
+                            $this.updateCamera(area, true);
                         }
                     }
                 });
@@ -125,7 +125,31 @@ class InspectorCamera {
 
     }
 
-    checkIntersection(delta) {
+    get icFollowPlayer() {
+
+        return this._icFollowPlayer;
+
+    }
+
+    set icFollowPlayer(val) {
+
+        this._icFollowPlayer = val;
+
+        if (!val && !this.damping) {
+
+            this.updateCamera(this._currentArea, true);
+
+        }
+
+    }
+
+    update() {
+
+        this.checkIntersection(true);
+
+    }
+
+    checkIntersection(force = false, delta) {
 
         const intersects = [];
         const roomAreas = this.roomAreas[this.attachTo.currentRoom.roomId];
@@ -150,12 +174,12 @@ class InspectorCamera {
 
             if (intersects[0].object?.isMesh) {
 
-                this.updateCamera(intersects[0].object.father.attachTo, delta);
+                this.updateCamera(intersects[0].object.father.attachTo, force, delta);
 
             } else if (intersects[0].isAreaBlock) {
 
                 intersects.sort((a, b) => a.index - b.index);
-                this.updateCamera(intersects[0], delta);
+                this.updateCamera(intersects[0], force, delta);
 
             }                      
 
@@ -163,7 +187,7 @@ class InspectorCamera {
 
     }
 
-    updateCamera(area, delta = 0) {
+    updateCamera(area, forceLookAt = false, delta = 0) {
 
         const { box, cameraPosition, cameraTarget } = area;
         let { dampingSpeed } = area;
@@ -232,7 +256,8 @@ class InspectorCamera {
 
         } else {
 
-            this.camera.lookAt(direction);
+            if (this.icFollowPlayer || forceLookAt)
+                this.camera.lookAt(direction);
 
         }
 
@@ -246,7 +271,7 @@ class InspectorCamera {
 
         if (!this.roomAreas[this.attachTo.currentRoom.roomId]) return;
 
-        this.checkIntersection(delta);
+        this.checkIntersection(false, delta);
 
     }
 
