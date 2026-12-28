@@ -15,6 +15,7 @@ class InspectorCamera {
     dampingSpeed = 1.5;
     _icFollowPlayer = false;
     _currentArea = null;
+    _currentDist;
 
     #player;
     #control;
@@ -218,6 +219,9 @@ class InspectorCamera {
             this._currentArea = area;
             this.camera.lookAt(direction);
 
+            if (this.damping && !this.icFollowPlayer)
+                this._currentDist = _v2.distanceTo(_v1);
+
         }
 
         if (this.damping) {
@@ -261,7 +265,10 @@ class InspectorCamera {
 
             }
 
-            _v0.set(0, 0, - 1).applyQuaternion(_q1);
+            if (this.icFollowPlayer)
+                this._currentDist = _v2.distanceTo(_v1);
+
+            _v0.set(0, 0, - this._currentDist).applyQuaternion(_q1);
             direction = _v0.add(_v1);
 
         } else {
