@@ -24,7 +24,7 @@ class WoodenWhiteDoor2 extends Door {
     update(needToUpdateOBBnRay = true) {
 
         // update cBox scale
-        this._cBox.setScale(this.scale);
+        this._cBox?.setScale(this.scale);
 
         // update gltf scale
         const modelScale = [this.scale[2] * this._gltfScale[0], this.scale[1] * this._gltfScale[1], this.scale[0] * this._gltfScale[2]];
