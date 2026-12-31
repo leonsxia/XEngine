@@ -55,7 +55,7 @@ class OBBBox extends Box {
 
         if (needUpdateMatrixWorld) {
 
-            this.mesh.updateWorldMatrix(true, true);
+            this.mesh.updateWorldMatrix(true, false);
 
         }
 

@@ -4,6 +4,7 @@ import { Plane } from '../../Models';
 import { white } from '../../basic/colorBase';
 
 class OBBPlane extends Plane {
+
     size;
     isOBB = true;
 
@@ -53,7 +54,9 @@ class OBBPlane extends Plane {
     updateOBB(needUpdateMatrixWorld = true) {
 
         if (needUpdateMatrixWorld) {
-            this.mesh.updateWorldMatrix(true, true);
+
+            this.mesh.updateWorldMatrix(true, false);
+
         }
 
         const { matrixWorld, geometry: { userData } } = this.mesh;
