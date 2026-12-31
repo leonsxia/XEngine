@@ -1,4 +1,4 @@
-import UpdatableBase from "./UpdatableBase";
+import UpdatableBase from './UpdatableBase';
 
 export default class AnimeMixer extends UpdatableBase {
 
@@ -26,7 +26,11 @@ export default class AnimeMixer extends UpdatableBase {
 
             const player = this.players[i];
 
-            if (!player.disposed) player.animationMixerTick?.(delta);
+            if (!player.disposed && player.isActive) {
+
+                player.animationMixerTick?.(delta);
+
+            }
 
         }
 
@@ -34,7 +38,11 @@ export default class AnimeMixer extends UpdatableBase {
 
             const enemy = this.enemies[i];
 
-            if (!enemy.disposed && enemy.currentRoom === this.currentRoom.name) enemy.animationMixerTick?.(delta);
+            if (!enemy.disposed && enemy.currentRoom === this.currentRoom.name && enemy.isActive) {
+
+                enemy.animationMixerTick?.(delta);
+
+            }
 
         }
 
@@ -42,7 +50,11 @@ export default class AnimeMixer extends UpdatableBase {
 
             const obj = this.pickables[i];
 
-            if (obj.isPickableItem && !obj.isPicked && obj.currentRoom === this.currentRoom.name) obj.tick(delta);
+            if (obj.isPickableItem && !obj.isPicked && obj.currentRoom === this.currentRoom.name) {
+
+                obj.tick(delta);
+
+            }
 
         }
 

@@ -1143,32 +1143,28 @@ class WorldScene {
                     .showPlayerPushingBox(cmdHide)
                     .showPlayerArrows(cmdHide)
                     .showPlayerNavigationArrow(cmdHide)
-                    .showPlayerSkeleton(cmdHide)
+                    .showPlayerSkeleton(cmdHide);
 
                 this.physics.removeActivePlayers(this.player.name);
-
                 this.scene.remove(this.player.group);
-
-                this.player.resetAnimation?.();
                 this.player.DAW?.stopAll();
 
                 this.disablePlayerPda();
                 this.switchPlayerEvents(false);
 
                 const oldPlayerBoxHelper = this.scene.getObjectByName(this.player.boundingBoxHelper.name);
-                if (oldPlayerBoxHelper) this.scene.remove(oldPlayerBoxHelper);
+                if (oldPlayerBoxHelper)
+                    this.scene.remove(oldPlayerBoxHelper);
 
             }
 
             this.player = find;
 
-            this.player.isActive = !this.player.dead;
             this.player.showHealth(this.enablePlayerHealth);
 
             --this.loadSequence;
+            // 'changeRoom' will add player to physics back and set 'isActive' to true
             this.focusNext(forceStaticRender);
-
-            this.physics.addActivePlayers(name);
 
             this.scene.add(this.player.group);
 
@@ -1180,6 +1176,14 @@ class WorldScene {
             }
 
             this.switchPlayerEvents(true);
+
+            // update gui display
+            const ctl = this.editor?.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_selectRole_role;
+            if (ctl) {
+
+                ctl.object['Role'] = this.player.name;
+
+            }
 
         }
 

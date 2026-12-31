@@ -55,7 +55,8 @@ class Tofu extends TofuBase {
             // resurrection
             this.resetAnimation();
             // only when die animation over will `isActive` be set to false, otherwise there will be duplicated
-            if (!this.isActive) this.adjustCharacterControllerInstance();
+            if (!this.isActive)
+                this.adjustCharacterControllerInstance();
             this.isActive = true;
             this.setAllBoundingBoxLayers(true);
 
