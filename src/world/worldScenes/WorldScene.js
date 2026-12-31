@@ -321,8 +321,17 @@ class WorldScene {
                 const player = this.players[i];
                 if (player.isCustomizedCombatTofu) {
 
-                    player.onBeforeCollisionBoxChanged.push(this.onBeforePlayerCBoxChanged.bind(this));
-                    player.onCollisionBoxChanged.push(this.onPlayerCBoxChanged.bind(this));
+                    player.on('beforeCollisonBoxChanged', () => {
+
+                        this.onBeforePlayerCBoxChanged(player);
+
+                    });
+
+                    player.on('collisionBoxChanged', () => {
+
+                        this.onPlayerCBoxChanged(player);
+
+                    });
 
                     player.pda.onVisibleChanged.push((val) => {
 
@@ -368,6 +377,18 @@ class WorldScene {
 
                     }
 
+                    // player deactivated events
+                    player.on('deactivated', () => {
+
+                        for (let j = 0, jl = this.enemies.length; j < jl; j++) {
+
+                            const enemy = this.enemies[j];
+                            enemy.removeInSightTarget(player);
+
+                        }
+
+                    });
+
                 }
 
             }
@@ -383,17 +404,43 @@ class WorldScene {
 
                 if (enemy.isActive) {
 
-                    enemy.onBeforeCollisionBoxChanged.push(this.onBeforeEnemyCBoxChanged.bind(this));
-                    enemy.onCollisionBoxChanged.push(this.onEnemyCBoxChanged.bind(this));
+                    enemy.on('beforeCollisonBoxChanged', () => {
+
+                        this.onBeforeEnemyCBoxChanged(enemy);
+
+                    });
+
+                    enemy.on('collisionBoxChanged', () => {
+
+                        this.onEnemyCBoxChanged(enemy);
+
+                    });
 
                 }
 
-                for (let j = 0, jl = this.players.length; j < jl; j++) {
+                // enemy disposed events
+                enemy.on('disposed', () => {
 
-                    const player = this.players[j];
-                    enemy.onDisposed.push(player.onTargetDisposed.bind(player));
+                    for (let j = 0, jl = this.players.length; j < jl; j++) {
 
-                }
+                        const player = this.players[j];
+                        player.onTargetDisposed(enemy);
+
+                    }
+
+                });
+
+                // enemy deactivated events
+                enemy.on('deactivated', () => {
+
+                    for (let j = 0, jl = this.players.length; j < jl; j++) {
+
+                        const player = this.players[j];
+                        player.removeInSightTarget(enemy);
+
+                    }
+
+                });
 
                 // update enemy HP state
                 const { currentHP } = this.sceneSetupCopy.enemies.find(e => e.name === enemy.name);
@@ -1083,6 +1130,7 @@ class WorldScene {
                 firstLoad = false;
 
                 this.player.isActive = false;
+                this.player.trigger('deactivated');
 
                 // remove old player.
                 const cmdHide = 'hide';
@@ -1094,6 +1142,7 @@ class WorldScene {
                     .showPlayerCBoxArrows(cmdHide)
                     .showPlayerPushingBox(cmdHide)
                     .showPlayerArrows(cmdHide)
+                    .showPlayerNavigationArrow(cmdHide)
                     .showPlayerSkeleton(cmdHide)
 
                 this.physics.removeActivePlayers(this.player.name);

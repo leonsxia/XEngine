@@ -59,9 +59,23 @@ class SimplePhysics {
             const player = players[i];
             if (player.isCustomizedCombatTofu) {
 
-                player.onBeforeCollisionBoxChanged.push(this.onBeforeTofuCollisionBoxChanged.bind(this));
-                player.onCollisionBoxChanged.push(this.onTofuCollisionBoxChanged.bind(this));
-                player.onDisposed.push(this.onTofuDisposed.bind(this));
+                player.on('beforeCollisonBoxChanged', () => {
+
+                    this.onBeforeTofuCollisionBoxChanged(player);
+
+                });
+
+                player.on('collisionBoxChanged', () => {
+
+                    this.onTofuCollisionBoxChanged(player);
+
+                });
+                
+                player.on('disposed', () => {
+
+                    this.onTofuDisposed(player);
+
+                });
 
             }
 
@@ -72,9 +86,23 @@ class SimplePhysics {
             const enemy = enemies[i];
             if (enemy.isCustomizedCreatureTofu) {
 
-                enemy.onBeforeCollisionBoxChanged.push(this.onBeforeTofuCollisionBoxChanged.bind(this));
-                enemy.onCollisionBoxChanged.push(this.onTofuCollisionBoxChanged.bind(this));
-                enemy.onDisposed.push(this.onTofuDisposed.bind(this));
+                enemy.on('beforeCollisonBoxChanged', () => {
+
+                    this.onBeforeTofuCollisionBoxChanged(enemy);
+
+                });
+
+                enemy.on('collisionBoxChanged', () => {
+
+                    this.onTofuCollisionBoxChanged(enemy);
+
+                });
+
+                enemy.on('disposed', () => {
+
+                    this.onTofuDisposed(enemy);
+
+                });
 
             }
 
@@ -351,7 +379,7 @@ class SimplePhysics {
 
     checkOutOfRotatableLadderRangeLocal(avatar, plane) {
 
-        let result = false;
+        let result;
         const rotatableLadder = plane.belongTo;
         const { box } = rotatableLadder;
         

@@ -2,6 +2,7 @@ import { Matrix4, Object3D, Vector3 } from 'three';
 import { COR_DEF, FACE_DEF } from '../physics/SimplePhysics';
 import { Logger } from '../../systems/Logger';
 import { resetObject3D } from '../utils/objectHelper';
+import EventEmitter from '../../systems/EventEmitter';
 
 const COOLING_TIME = .4;
 const DEBUG = true;
@@ -10,7 +11,8 @@ const _m1 = new Matrix4();
 const _v1 = new Vector3();
 const _v2 = new Vector3();
 
-class Moveable2D {
+class Moveable2D extends EventEmitter {
+
     #movingLeft = false;
     #movingRight = false;
     #movingForward = false;
@@ -64,6 +66,9 @@ class Moveable2D {
     locked = false;
 
     constructor() {
+
+        super();
+
         this.leftCorIntersects = false;
         this.rightCorIntersects = false;
         this.backLeftCorIntersects = false;
@@ -72,9 +77,11 @@ class Moveable2D {
         this.backFaceIntersects = false;
         this.leftFaceIntersects = false;
         this.rightFaceIntersects = false;
+
     }
 
     resetIntersectStatus() {
+
         this.leftCorIntersects = false;
         this.rightCorIntersects = false;
         this.backLeftCorIntersects = false;
@@ -83,6 +90,7 @@ class Moveable2D {
         this.backFaceIntersects = false;
         this.leftFaceIntersects = false;
         this.rightFaceIntersects = false;
+
     }
 
     resetCollisionInfo() {

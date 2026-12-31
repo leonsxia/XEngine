@@ -64,7 +64,12 @@ class RapierWorld {
 
                 }
 
-                player.onDisposed.push(this.onTofuDisposed.bind(this));                
+                player.on('disposed', () => {
+
+                    this.onTofuDisposed(player);
+
+                });
+
                 player.addRapierInstances();
                 this.addCharacterController(player);
                 this.bindObjectSyncEvents(player);
@@ -86,7 +91,12 @@ class RapierWorld {
 
                 }
 
-                enemy.onDisposed.push(this.onTofuDisposed.bind(this));
+                enemy.on('disposed', () => {
+
+                    this.onTofuDisposed(enemy);
+
+                });
+
                 enemy.addRapierInstances();
                 this.addCharacterController(enemy);
                 this.bindObjectSyncEvents(enemy);

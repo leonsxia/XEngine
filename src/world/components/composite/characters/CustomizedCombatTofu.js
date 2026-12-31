@@ -20,10 +20,6 @@ class CustomizedCombatTofu extends Tofu {
     boundingBoxMap = new Map();
     pushingBoxMap = new Map();
 
-    onBeforeCollisionBoxChanged = [];
-    onCollisionBoxChanged = [];
-    onDisposed = [];
-
     #logger = new Logger(DEBUG, 'CustomizedCombatTofu');
 
     constructor(specs) {
@@ -417,7 +413,7 @@ class CustomizedCombatTofu extends Tofu {
 
         if (this.collisionBoxMap.size === 0) return;
 
-        if (forceEvent) this.doBeforeCollisionBoxChangedEvents();
+        if (forceEvent) this.trigger('beforeCollisonBoxChanged');
 
         const cbox = this.collisionBoxMap.get(weaponType).get(action);
 
@@ -433,29 +429,7 @@ class CustomizedCombatTofu extends Tofu {
         this.group.add(cbox.group);
         this.collisionBox = cbox;        
 
-        if (forceEvent) this.doCollisionBoxChangedEvents();
-
-    }
-
-    doBeforeCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onBeforeCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onBeforeCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
-    doCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onCollisionBoxChanged[i];
-            event(this);
-
-        }
+        if (forceEvent) this.trigger('collisionBoxChanged');
 
     }
 
@@ -608,23 +582,10 @@ class CustomizedCombatTofu extends Tofu {
 
     }
 
-    doDisposedEvents() {
-
-        for (let i = 0, il = this.onDisposed.length; i < il; i++) {
-
-            const event = this.onDisposed[i];
-            event(this);
-
-        }
-
-    }
-
     destroy() {
 
-        this.doDisposedEvents();
-        this.onBeforeCollisionBoxChanged.length = 0;
-        this.onCollisionBoxChanged.length = 0;
-        this.onDisposed.length = 0;
+        this.off('beforeCollisonBoxChanged');
+        this.off('collisionBoxChanged');
         super.destroy();
 
     }

@@ -14,10 +14,6 @@ class CustomizedCreatureTofu extends Tofu {
     boundingBoxes = new Map();
     boundingFaces = new Map();
 
-    onBeforeCollisionBoxChanged = [];
-    onCollisionBoxChanged = [];
-    onDisposed = [];
-
     constructor(specs) {
 
         super(specs);
@@ -301,7 +297,7 @@ class CustomizedCreatureTofu extends Tofu {
 
         if (this.collisionBoxes.size === 0) return;
 
-        if (forceEvent) this.doBeforeCollisionBoxChangedEvents();
+        if (forceEvent) this.trigger('beforeCollisonBoxChanged');
 
         const cbox = this.collisionBoxes.get(action);
 
@@ -317,7 +313,7 @@ class CustomizedCreatureTofu extends Tofu {
         this.group.add(cbox.group);
         this.collisionBox = cbox;
 
-        if (forceEvent) this.doCollisionBoxChangedEvents();
+        if (forceEvent) this.trigger('collisionBoxChanged');
 
     }
 
@@ -393,39 +389,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    doBeforeCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onBeforeCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onBeforeCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
-    doCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
-    doDisposedEvents() {
-
-        for (let i = 0, il = this.onDisposed.length; i < il; i++) {
-
-            const event = this.onDisposed[i];
-            event(this);
-
-        }
-
-    }
-
     switchHelperComponents(forceEvent = true) {
 
         const action = this.currentAction;
@@ -444,10 +407,8 @@ class CustomizedCreatureTofu extends Tofu {
 
     destroy() {
 
-        this.doDisposedEvents();
-        this.onBeforeCollisionBoxChanged.length = 0;
-        this.onCollisionBoxChanged.length = 0;
-        this.onDisposed.length = 0;
+        this.off('beforeCollisonBoxChanged');
+        this.off('collisionBoxChanged');
         super.destroy();
 
     }

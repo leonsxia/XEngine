@@ -120,8 +120,10 @@ class CombatPlayerBase extends CustomizedCombatTofu {
 
         this.DAW = new AudioWorkstation();
         // stop and dispose all sounds when disposed
-        this.onDisposed.push(() => {
+        this.on('disposed', () => {
+
             this.DAW.dispose();
+
         });
 
         this.trackResources();
