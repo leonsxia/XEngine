@@ -30,7 +30,6 @@ class WorldControls {
         // the controls to be updated each frame
         // controls.autoRotate = true;
         this.controls.enableDamping = this.enableDamping;
-        this.controls.update();
     
         this.resetTick();
         this.enableDefControl(false);
@@ -74,12 +73,6 @@ class WorldControls {
 
     }
 
-    resetCamera() {
-
-        this.controls.reset();
-
-    }
-
     setPanelState(disabled) {
 
         this.gui?.setPanelState(disabled);
@@ -97,75 +90,6 @@ class WorldControls {
             this.controls.update();
 
         };
-
-    }
-
-    initPreCoordinates() {
-
-        this.setPreCoordinates(this.controls.target, this.camera.position);
-
-    }
-
-    setPreCoordinates(target, camPos) {
-
-        this.preTarget = target.clone();
-        this.preCamPos = camPos.clone();
-
-        this.preTarget.x = this.preTarget.x.toFixed(4);
-        this.preTarget.y = this.preTarget.y.toFixed(4);
-        this.preTarget.z = this.preTarget.z.toFixed(4);
-        this.preCamPos.x = this.preCamPos.x.toFixed(4);
-        this.preCamPos.y = this.preCamPos.y.toFixed(4);
-        this.preCamPos.z = this.preCamPos.z.toFixed(4);
-
-    }
-
-    coordinatesEqual(coord0, coord1) {
-
-        return coord0.x === coord1.x && coord0.y === coord1.y && coord0.z === coord1.z;
-
-    }
-
-    moveCamera(dist) {
-
-        this.setPanelState(true);
-        this.controls.enabled = false;
-        this.controls.enableDamping = false;
-
-        this.controls.tick = (delta) => {
-
-            if (this.length < dist) {
-
-                const dist = velPerSecond * delta;
-                this.length += dist;
-                this.camera.position.x += dist;
-                this.camera.position.y += dist;
-                this.camera.position.z += dist;
-                this.controls.target.x += dist;
-                this.controls.target.y += dist;
-                this.controls.target.z += dist;
-
-                this.controls.update();
-
-            } else {
-
-                this.resetTick();
-                this.setPanelState(false);
-
-            }
-
-        };
-
-    }
-
-    moveCameraStatic(dist) {
-
-        const movingVec3 = new Vector3(dist, dist, dist);
-
-        this.controls.target.add(movingVec3);
-        this.camera.position.add(movingVec3);
-
-        this.controls.update();
 
     }
     

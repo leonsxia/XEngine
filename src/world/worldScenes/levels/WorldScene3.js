@@ -169,8 +169,6 @@ class WorldScene3 extends WorldScene {
             this.setup.actions = [
                 'start',
                 'stop',
-                'moveCamera',
-                'resetCamera',
                 'focusNext'
             ];
             this.editor = new Editor(this);

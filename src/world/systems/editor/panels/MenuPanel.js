@@ -128,17 +128,9 @@ export default class MenuPanel extends Panel {
 
                 actionObjects[action] = $scene.resetCurrentPlayer.bind($scene);
 
-            } else if (action === 'resetCamera') {
-
-                actionObjects[action] = $scene.resetCamera.bind($scene, false);
-
             } else if (action === 'focusNext') {
 
                 actionObjects[action] = $scene.focusNext.bind($scene, false);
-
-            } else if (action === 'moveCamera') {
-
-                actionObjects[action] = $scene.moveCamera.bind($scene, false);
 
             } else {
 
