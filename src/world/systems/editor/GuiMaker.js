@@ -144,7 +144,14 @@ export default class GuiMaker {
 
     setControlValue(controller, value) {
 
-        controller.setValue(value);
+        controller?.setValue(value);
+
+    }
+
+    updateControlDisplay(controller, property, value) {
+
+        if (controller)
+            controller.object[property] = value;
 
     }
 
