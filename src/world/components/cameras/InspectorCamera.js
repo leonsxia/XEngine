@@ -146,6 +146,12 @@ class InspectorCamera {
 
     }
 
+    get roomAreasReady() {
+
+        return this.roomAreas[this.attachTo.currentRoom.roomId] !== undefined;
+
+    }
+
     get ready() {
 
         return this._ready;
@@ -155,7 +161,8 @@ class InspectorCamera {
     set ready(val) {
 
         this._ready = val;
-        if (val)
+
+        if (val && this.roomAreasReady)
             this.checkIntersection(true);
 
     }
@@ -286,7 +293,7 @@ class InspectorCamera {
 
     tick(delta) {
 
-        if (!this.roomAreas[this.attachTo.currentRoom.roomId]) return;
+        if (!this.roomAreasReady) return;
 
         this.checkIntersection(false, delta);
 
