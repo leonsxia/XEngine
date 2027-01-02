@@ -350,8 +350,6 @@ class Picker extends EventEmitter {
                 this.postProcessor.addOutlineObjects([selectedObject]);
                 this.pickedObject = selectedObject;
 
-                this.off('scaleChanged');
-
                 // attach object to transform controls
                 this.transformControls.setMode('translate');
                 this.attachCleanObject();
